@@ -1,12 +1,11 @@
 {
-  "id": "/",
+  "id": "/my-ai-school/",
   "name": "My AI School",
   "short_name": "AI School",
-  "description": "AI-powered learning app for students. Learn in Bangla and English.",
+  "description": "My AI School is an AI-powered educational app for students. Ask questions and learn in Bangla and English.",
   "start_url": "/my-ai-school/",
   "scope": "/my-ai-school/",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#080D18",
   "theme_color": "#101A2B",
   "lang": "bn"
