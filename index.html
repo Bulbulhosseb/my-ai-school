@@ -1,207 +1,150 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101a2b">
-  <meta name="description" content="My AI School - AI powered learning platform">
-  <title>My AI School</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a2b">
+<meta name="description" content="My AI School - AI powered learning platform">
+<title>My AI School</title>
+<link rel="manifest" href="manifest.json">
 
-  <link rel="manifest" href="manifest.json">
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #080d18;
-      color: white;
-      min-height: 100vh;
-    }
-
-    header {
-      background: #101a2b;
-      padding: 22px 15px;
-      text-align: center;
-      border-bottom: 1px solid #26364d;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 27px;
-      color: #ffffff;
-    }
-
-    header p {
-      color: #aabbd0;
-      margin-bottom: 0;
-    }
-
-    main {
-      max-width: 750px;
-      margin: 30px auto;
-      padding: 15px;
-    }
-
-    .welcome {
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    .welcome h2 {
-      color: #66b5ff;
-    }
-
-    .chat-box {
-      background: #101a2b;
-      border: 1px solid #26364d;
-      border-radius: 15px;
-      padding: 18px;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 110px;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid #344760;
-      background: #080d18;
-      color: white;
-      font-size: 16px;
-      resize: vertical;
-      outline: none;
-    }
-
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 12px;
-      border: none;
-      border-radius: 10px;
-      background: #1685e8;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    #answer {
-      white-space: pre-wrap;
-      line-height: 1.7;
-      margin-top: 18px;
-      padding: 15px;
-      border-radius: 10px;
-      background: #080d18;
-      min-height: 50px;
-      overflow-wrap: anywhere;
-    }
-
-    footer {
-      text-align: center;
-      padding: 28px 15px;
-      margin-top: 40px;
-      border-top: 1px solid #26364d;
-      color: #aabbd0;
-      line-height: 1.8;
-    }
-
-    footer strong {
-      color: white;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#080d18;
+  color:white;
+  min-height:100vh;
+}
+header{
+  background:#101a2b;
+  padding:24px 15px;
+  text-align:center;
+  border-bottom:1px solid #26364d;
+}
+header h1{margin:0;font-size:28px}
+header p{color:#aabbd0;margin-bottom:0}
+main{
+  max-width:750px;
+  margin:30px auto;
+  padding:15px;
+}
+.welcome{text-align:center;margin-bottom:25px}
+.welcome h2{color:#66b5ff}
+.chat-box{
+  background:#101a2b;
+  border:1px solid #26364d;
+  border-radius:15px;
+  padding:18px;
+}
+textarea{
+  width:100%;
+  min-height:110px;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #344760;
+  background:#080d18;
+  color:white;
+  font-size:16px;
+  resize:vertical;
+}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:0;
+  border-radius:10px;
+  background:#1685e8;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+}
+#answer{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.7;
+  margin-top:18px;
+  padding:15px;
+  border-radius:10px;
+  background:#080d18;
+}
+footer{
+  text-align:center;
+  padding:28px 15px;
+  margin-top:40px;
+  border-top:1px solid #26364d;
+  color:#aabbd0;
+  line-height:1.8;
+}
+footer strong{color:white}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>MY AI SCHOOL</h1>
-    <p>Learn Smarter with Artificial Intelligence</p>
-  </header>
+<header>
+  <h1>MY AI SCHOOL</h1>
+  <p>Learn Smarter with Artificial Intelligence</p>
+</header>
 
-  <main>
-    <section class="welcome">
-      <h2>স্বাগতম My AI School-এ</h2>
-      <p>তোমার যেকোনো প্রশ্ন করো এবং AI-এর সাহায্যে শেখো।</p>
-    </section>
+<main>
+  <section class="welcome">
+    <h2>স্বাগতম My AI School-এ</h2>
+    <p>তোমার যেকোনো প্রশ্ন করো এবং AI-এর সাহায্যে শেখো।</p>
+  </section>
 
-    <section class="chat-box">
-      <h3>AI Assistant</h3>
+  <section class="chat-box">
+    <h3>AI Assistant</h3>
+    <textarea id="question" placeholder="তোমার প্রশ্ন এখানে লেখো..."></textarea>
+    <button id="askButton" onclick="askAI()">প্রশ্ন পাঠাও</button>
+    <div id="answer">এখানে AI-এর উত্তর দেখাবে।</div>
+  </section>
+</main>
 
-      <textarea
-        id="question"
-        placeholder="তোমার প্রশ্ন এখানে লেখো..."
-      ></textarea>
+<footer>
+  <strong>Founder & CEO: Bulbul Ahmed</strong>
+  <br>
+  Gazipur, Dhaka, Bangladesh
+  <br>
+  © 2026 My AI School. All rights reserved.
+</footer>
 
-      <button id="askButton" onclick="askAI()">
-        প্রশ্ন পাঠাও
-      </button>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbydr3IfbQq5docD37PIbVOP-bLjRs0_zdqRgYnhDgpcrcYZ6P1E-49yCfjZT68wtIqtng/exec";
 
-      <div id="answer">এখানে AI-এর উত্তর দেখাবে।</div>
-    </section>
-  </main>
+async function askAI(){
+  const question=document.getElementById("question").value.trim();
+  const answer=document.getElementById("answer");
+  const button=document.getElementById("askButton");
 
-  <footer>
-    <strong>Founder & CEO: Bulbul Ahmed</strong>
-    <br>
-    Gazipur, Dhaka, Bangladesh
-    <br>
-    © 2026 My AI School. All rights reserved.
-  </footer>
+  if(!question){
+    answer.textContent="আগে একটি প্রশ্ন লেখো।";
+    return;
+  }
 
-  <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbydr3IfbQq5docD37PIbVOP-bLjRs0_zdqRgYnhDgpcrcYZ6P1E-49yCfjZT68wtIqtng/exec";
+  button.disabled=true;
+  button.textContent="উত্তর তৈরি হচ্ছে...";
+  answer.textContent="একটু অপেক্ষা করো...";
 
-    async function askAI() {
-      const question = document.getElementById("question").value.trim();
-      const answer = document.getElementById("answer");
-      const button = document.getElementById("askButton");
+  try{
+    const response=await fetch(API_URL,{
+      method:"POST",
+      body:JSON.stringify({question:question})
+    });
 
-      if (!question) {
-        answer.textContent = "আগে একটি প্রশ্ন লেখো।";
-        return;
-      }
+    if(!response.ok) throw new Error("Server error");
 
-      button.disabled = true;
-      button.textContent = "উত্তর তৈরি হচ্ছে...";
-      answer.textContent = "একটু অপেক্ষা করো...";
+    const data=await response.json();
+    answer.textContent=data.answer||data.response||data.text||"উত্তর পাওয়া যায়নি।";
+  }catch(error){
+    answer.textContent="দুঃখিত! উত্তর পাওয়া যায়নি। ইন্টারনেট বা সার্ভার পরীক্ষা করো।";
+  }
 
-      try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            question: question
-          })
-        });
-
-        if (!response.ok) {
-          throw new Error("Server error");
-        }
-
-        const data = await response.json();
-
-        answer.textContent =
-          data.answer ||
-          data.response ||
-          data.text ||
-          "উত্তর পাওয়া যায়নি।";
-
-      } catch (error) {
-        answer.textContent =
-          "দুঃখিত! উত্তর পাওয়া যায়নি। ইন্টারনেট বা সার্ভার পরীক্ষা করো।";
-      }
-
-      button.disabled = false;
-      button.textContent = "প্রশ্ন পাঠাও";
-    }
-  </script>
+  button.disabled=false;
+  button.textContent="প্রশ্ন পাঠাও";
+}
+</script>
 
 </body>
 </html>
