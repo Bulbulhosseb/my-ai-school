@@ -8,5 +8,19 @@
   "display": "standalone",
   "background_color": "#080D18",
   "theme_color": "#101A2B",
-  "lang": "bn"
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "/my-ai-school/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/my-ai-school/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
