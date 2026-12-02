@@ -32,11 +32,21 @@ main{
 }
 .welcome{text-align:center;margin-bottom:25px}
 .welcome h2{color:#66b5ff}
-.chat-box{
+.subject-box,.chat-box{
   background:#101a2b;
   border:1px solid #26364d;
   border-radius:15px;
   padding:18px;
+  margin-bottom:20px;
+}
+select{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #344760;
+  background:#080d18;
+  color:white;
+  font-size:16px;
 }
 textarea{
   width:100%;
@@ -60,6 +70,7 @@ button{
   font-size:16px;
   font-weight:bold;
 }
+button:disabled{opacity:.6}
 #answer{
   white-space:pre-wrap;
   overflow-wrap:anywhere;
@@ -91,12 +102,32 @@ footer strong{color:white}
 <main>
   <section class="welcome">
     <h2>স্বাগতম My AI School-এ</h2>
-    <p>তোমার যেকোনো প্রশ্ন করো এবং AI-এর সাহায্যে শেখো।</p>
+    <p>বিষয় নির্বাচন করো এবং AI-এর সাহায্যে শেখো।</p>
+  </section>
+
+  <section class="subject-box">
+    <h3>📚 তোমার বিষয় নির্বাচন করো</h3>
+    <select id="subject">
+      <option value="">বিষয় নির্বাচন করো</option>
+      <option>বাংলা</option>
+      <option>English</option>
+      <option>গণিত</option>
+      <option>সাধারণ বিজ্ঞান</option>
+      <option>পদার্থবিজ্ঞান</option>
+      <option>রসায়ন</option>
+      <option>জীববিজ্ঞান</option>
+      <option>তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</option>
+      <option>বাংলাদেশ ও বিশ্বপরিচয়</option>
+      <option>ইতিহাস</option>
+      <option>ভূগোল</option>
+      <option>ধর্ম ও নৈতিক শিক্ষা</option>
+    </select>
   </section>
 
   <section class="chat-box">
-    <h3>AI Assistant</h3>
-    <textarea id="question" placeholder="তোমার প্রশ্ন এখানে লেখো..."></textarea>
+    <h3>🤖 AI Teacher</h3>
+    <textarea id="question"
+      placeholder="তোমার প্রশ্ন এখানে লেখো..."></textarea>
     <button id="askButton" onclick="askAI()">প্রশ্ন পাঠাও</button>
     <div id="answer">এখানে AI-এর উত্তর দেখাবে।</div>
   </section>
@@ -115,8 +146,14 @@ const API_URL = "https://script.google.com/macros/s/AKfycbydr3IfbQq5docD37PIbVOP
 
 async function askAI(){
   const question=document.getElementById("question").value.trim();
+  const subject=document.getElementById("subject").value;
   const answer=document.getElementById("answer");
   const button=document.getElementById("askButton");
+
+  if(!subject){
+    answer.textContent="আগে একটি বিষয় নির্বাচন করো।";
+    return;
+  }
 
   if(!question){
     answer.textContent="আগে একটি প্রশ্ন লেখো।";
@@ -130,7 +167,9 @@ async function askAI(){
   try{
     const response=await fetch(API_URL,{
       method:"POST",
-      body:JSON.stringify({question:question})
+      body:JSON.stringify({
+        question:"বিষয়: "+subject+"\nপ্রশ্ন: "+question
+      })
     });
 
     if(!response.ok) throw new Error("Server error");
