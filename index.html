@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI School</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d18;
+ color:white;
+ min-height:100vh;
+}
+header{
+ background:#101a2b;
+ padding:22px 15px;
+ text-align:center;
+ border-bottom:1px solid #263750;
+}
+.logo{
+ font-size:28px;
+ font-weight:bold;
+ color:#55b7ff;
+}
+header p{color:#aabbd0;margin:8px 0 0}
+.container{
+ max-width:650px;
+ margin:25px auto;
+ padding:18px;
+}
+.card{
+ background:#111c2e;
+ border:1px solid #263750;
+ border-radius:16px;
+ padding:20px;
+}
+h2{color:#55b7ff;margin-top:0}
+label{display:block;margin:15px 0 8px}
+select,textarea{
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid #344963;
+ background:#0a1424;
+ color:white;
+ font-size:16px;
+}
+textarea{height:125px;resize:vertical}
+button{
+ width:100%;
+ margin-top:16px;
+ padding:15px;
+ border:0;
+ border-radius:10px;
+ background:#1688e8;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+}
+button:disabled{opacity:.6}
+#answer{
+ margin-top:20px;
+ padding:16px;
+ border-radius:10px;
+ background:#0a1424;
+ border:1px solid #344963;
+ line-height:1.7;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ min-height:55px;
+}
+footer{text-align:center;color:#8295ad;padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🎓 MY AI SCHOOL</div>
+ <p>Learn • Practice • Grow</p>
+</header>
+
+<div class="container">
+ <div class="card">
+  <h2>AI Study Assistant</h2>
+  <p>তোমার পড়াশোনার যেকোনো প্রশ্ন করো।</p>
+
+  <label>তোমার শ্রেণি নির্বাচন করো</label>
+  <select id="studentClass">
+   <option value="Class 6">ষষ্ঠ শ্রেণি</option>
+   <option value="Class 7">সপ্তম শ্রেণি</option>
+   <option value="Class 8">অষ্টম শ্রেণি</option>
+   <option value="Class 9">নবম শ্রেণি</option>
+   <option value="Class 10">দশম শ্রেণি</option>
+  </select>
+
+  <label>তোমার প্রশ্ন লিখো</label>
+  <textarea id="question" placeholder="এখানে প্রশ্ন লিখো..."></textarea>
+
+  <button id="askButton" onclick="askAI()">প্রশ্ন করো 🚀</button>
+
+  <h3>AI-এর উত্তর</h3>
+  <div id="answer">তোমার উত্তর এখানে দেখা যাবে।</div>
+ </div>
+</div>
+
+<footer>My AI School © 2026</footer>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyfMk8-Bc2nFwlWuLJZbLBETRMlj3EiF0oVOf_RXz7MKwuCAL7GY6z-D6uAB3n3gERWQg/exec";
+
+async function askAI(){
+ const question = document.getElementById("question").value.trim();
+ const studentClass = document.getElementById("studentClass").value;
+ const answer = document.getElementById("answer");
+ const button = document.getElementById("askButton");
+
+ if(!question){
+  answer.textContent = "আগে তোমার প্রশ্ন লিখো।";
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "উত্তর তৈরি হচ্ছে...";
+ answer.textContent = "একটু অপেক্ষা করো...";
+
+ try{
+  const response = await fetch(API_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"text/plain;charset=utf-8"
+   },
+   body:JSON.stringify({
+    question:question,
+    studentClass:studentClass
+   })
+  });
+
+  const data = await response.json();
+
+  if(data.answer){
+   answer.textContent = data.answer;
+  }else{
+   answer.textContent = data.error || "উত্তর পাওয়া যায়নি।";
+  }
+ }catch(error){
+  answer.textContent = "সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করো।";
+ }finally{
+  button.disabled = false;
+  button.textContent = "প্রশ্ন করো 🚀";
+ }
+}
+</script>
+
+</body>
+</html>
