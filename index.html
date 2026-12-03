@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1c">
 <title>MY AI SCHOOL</title>
+
 <style>
 *{box-sizing:border-box}
 :root{
@@ -124,6 +125,7 @@ nav button.active{color:var(--cyan)}
 @media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -132,6 +134,7 @@ nav button.active{color:var(--cyan)}
 </header>
 
 <main>
+
 <section id="home" class="page active">
  <div class="welcome">
   <div class="greeting">আসসালামু আলাইকুম</div>
@@ -141,21 +144,29 @@ nav button.active{color:var(--cyan)}
  </div>
 
  <h3 class="section-title">তোমার শেখার জগৎ</h3>
+
  <div class="grid">
   <button class="tile" onclick="go('ai')">
-   <div class="ico">🤖</div><strong>AI Assistant</strong>
+   <div class="ico">🤖</div>
+   <strong>AI Assistant</strong>
    <small>AI শিক্ষককে প্রশ্ন করো</small>
   </button>
+
   <button class="tile" onclick="go('subjects')">
-   <div class="ico">📚</div><strong>Subjects</strong>
+   <div class="ico">📚</div>
+   <strong>Subjects</strong>
    <small>বিভিন্ন বিষয় নির্বাচন</small>
   </button>
+
   <button class="tile" onclick="go('about')">
-   <div class="ico">🌐</div><strong>About Us</strong>
+   <div class="ico">🌐</div>
+   <strong>About Us</strong>
    <small>আমাদের সম্পর্কে জানো</small>
   </button>
+
   <button class="tile" onclick="go('settings')">
-   <div class="ico">⚙️</div><strong>Settings</strong>
+   <div class="ico">⚙️</div>
+   <strong>Settings</strong>
    <small>অ্যাপের তথ্য ও সেটিংস</small>
   </button>
  </div>
@@ -163,28 +174,47 @@ nav button.active{color:var(--cyan)}
  <div class="panel" style="margin-top:17px">
   <div class="status">● SYSTEM READY</div>
   <h2 style="margin-top:10px">Learn with AI</h2>
-  <p style="font-size:13px;margin-bottom:0">প্রযুক্তির সাহায্যে জ্ঞান অর্জনের নতুন অভিজ্ঞতা।</p>
+  <p style="font-size:13px;margin-bottom:0">
+   প্রযুক্তির সাহায্যে জ্ঞান অর্জনের নতুন অভিজ্ঞতা।
+  </p>
  </div>
 </section>
 
 <section id="ai" class="page">
  <button class="back" onclick="go('home')">← Home</button>
+
  <div class="panel">
   <h2>🤖 AI Assistant</h2>
   <p>তোমার প্রশ্ন লিখো। AI শিক্ষক উত্তর দেওয়ার চেষ্টা করবে।</p>
+
   <label for="subject">বিষয় নির্বাচন</label>
+
   <select id="subject">
-   <option>সাধারণ জ্ঞান</option><option>বাংলা</option>
-   <option>ইংরেজি</option><option>গণিত</option>
-   <option>বিজ্ঞান</option><option>পদার্থবিজ্ঞান</option>
-   <option>রসায়ন</option><option>জীববিজ্ঞান</option>
-   <option>আইসিটি</option><option>ইতিহাস</option>
-   <option>ভূগোল</option><option>ব্যবসায় শিক্ষা</option>
+   <option>সাধারণ জ্ঞান</option>
+   <option>বাংলা</option>
+   <option>ইংরেজি</option>
+   <option>গণিত</option>
+   <option>বিজ্ঞান</option>
+   <option>পদার্থবিজ্ঞান</option>
+   <option>রসায়ন</option>
+   <option>জীববিজ্ঞান</option>
+   <option>আইসিটি</option>
+   <option>ইতিহাস</option>
+   <option>ভূগোল</option>
+   <option>ব্যবসায় শিক্ষা</option>
   </select>
+
   <label for="question">তোমার প্রশ্ন</label>
+
   <textarea id="question" placeholder="এখানে প্রশ্ন লিখো..."></textarea>
-  <button class="primary" id="askButton" onclick="askAI()">✦ প্রশ্ন পাঠাও</button>
-  <div id="answer">AI শিক্ষকের উত্তর এখানে দেখা যাবে।</div>
+
+  <button class="primary" id="askButton" onclick="askAI()">
+   ✦ প্রশ্ন পাঠাও
+  </button>
+
+  <div id="answer">
+   AI শিক্ষকের উত্তর এখানে দেখা যাবে।
+  </div>
  </div>
 </section>
 
@@ -192,6 +222,7 @@ nav button.active{color:var(--cyan)}
  <button class="back" onclick="go('home')">← Home</button>
  <h2>📚 Subjects</h2>
  <p>তোমার পছন্দের বিষয় নির্বাচন করো।</p>
+
  <div class="grid">
   <button class="tile" onclick="selectSubject('বাংলা')"><div class="ico">📖</div><strong>বাংলা</strong></button>
   <button class="tile" onclick="selectSubject('ইংরেজি')"><div class="ico">🔤</div><strong>ইংরেজি</strong></button>
@@ -206,6 +237,7 @@ nav button.active{color:var(--cyan)}
 
 <section id="about" class="page">
  <button class="back" onclick="go('home')">← Home</button>
+
  <div class="panel about">
   <div class="about-logo">✦</div>
   <h2>MY AI SCHOOL</h2>
@@ -222,13 +254,17 @@ nav button.active{color:var(--cyan)}
 
 <section id="settings" class="page">
  <button class="back" onclick="go('home')">← Home</button>
+
  <div class="panel">
   <h2>⚙️ Settings</h2>
   <p>MY AI SCHOOL অ্যাপের তথ্য।</p>
-  <button class="primary" onclick="go('about')">About MY AI SCHOOL</button>
+  <button class="primary" onclick="go('about')">
+   About MY AI SCHOOL
+  </button>
   <p class="muted">App Version: 1.0.0</p>
  </div>
 </section>
+
 </main>
 
 <nav>
@@ -239,26 +275,34 @@ nav button.active{color:var(--cyan)}
 </nav>
 
 <script>
+
 const API_URL = "https://script.google.com/macros/s/AKfycbxR751qCgeZHDRnFBdCRsS5GJqYiiitozSXN2k8cyMJV_PGI2S8IACUYGegW7YdRJapfw/exec";
 
 let currentPage = "home";
 
 function displayPage(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
  const selected=document.getElementById(page);
  if(!selected)return;
+
  selected.classList.add("active");
  currentPage=page;
+
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
  const navIndex={home:0,ai:1,subjects:2,about:3};
+
  if(navIndex[page]!==undefined){
   document.querySelectorAll("nav button")[navIndex[page]].classList.add("active");
  }
+
  window.scrollTo(0,0);
 }
 
 function go(page){
  if(page===currentPage)return;
+
  history.pushState({page:page},"","#"+page);
  displayPage(page);
 }
@@ -274,21 +318,31 @@ function selectSubject(subject){
 }
 
 async function askAI(){
- const question=document.getElementById("question").value.trim();
+
+ const questionInput=document.getElementById("question");
+ const question=questionInput.value.trim();
+
  const subject=document.getElementById("subject").value;
  const answer=document.getElementById("answer");
  const button=document.getElementById("askButton");
 
  if(!question){
   answer.textContent="আগে তোমার প্রশ্ন লিখো।";
+  questionInput.focus();
   return;
  }
 
+ // Send বাটন বন্ধ
  button.disabled=true;
  button.textContent="উত্তর তৈরি হচ্ছে...";
+
+ // প্রশ্ন পাঠানোর সঙ্গে সঙ্গে ইনপুট খালি
+ questionInput.value="";
+
  answer.textContent="AI শিক্ষক তোমার প্রশ্নের উত্তর তৈরি করছেন...";
 
  try{
+
   const response=await fetch(API_URL,{
    method:"POST",
    headers:{"Content-Type":"text/plain;charset=utf-8"},
@@ -298,17 +352,29 @@ async function askAI(){
   });
 
   const data=await response.json();
+
   if(!response.ok || data.success===false){
    throw new Error(data.error || "সার্ভার সমস্যা হয়েছে।");
   }
+
   answer.textContent=data.answer || "উত্তর পাওয়া যায়নি।";
+
  }catch(error){
+
   answer.textContent="সমস্যা হয়েছে: "+error.message;
+
  }finally{
+
+  // আবার নতুন প্রশ্ন করার সুযোগ
   button.disabled=false;
   button.textContent="✦ প্রশ্ন পাঠাও";
+
+  questionInput.focus();
  }
+
 }
+
 </script>
+
 </body>
 </html>
