@@ -5,496 +5,731 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>MY AI SCHOOL</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
-header{background:white;padding:16px;text-align:center;font-size:23px;font-weight:bold;color:#2563eb;box-shadow:0 2px 10px #0001}
-main{padding:16px;padding-bottom:90px;max-width:750px;margin:auto}
-h2{font-size:21px}
-p{line-height:1.6}
-.card{background:white;padding:17px;border-radius:16px;margin:12px 0;box-shadow:0 3px 12px #0000000c}
-button{border:0;border-radius:12px;padding:12px 16px;background:#2563eb;color:white;font-size:15px;margin:5px;cursor:pointer}
-button.secondary{background:#e8efff;color:#2455b5}
-input,textarea,select{width:100%;padding:13px;border:1px solid #dce2ec;border-radius:10px;margin:8px 0;font-size:15px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 3px;box-shadow:0 -3px 15px #0001;z-index:5}
-nav button{background:white;color:#475569;font-size:12px;padding:8px 5px;margin:0}
-nav button.active{color:#2563eb;font-weight:bold}
+:root{
+ --blue:#2563eb;
+ --blue-light:#eff6ff;
+ --text:#172033;
+ --muted:#64748b;
+ --border:#e8edf5;
+ --bg:#f7f9fc;
+}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+header{
+ position:sticky;
+ top:0;
+ z-index:10;
+ background:#fff;
+ padding:16px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--border);
+}
+.brand{
+ font-size:21px;
+ font-weight:800;
+ color:var(--blue);
+ letter-spacing:.3px;
+}
+.header-small{font-size:11px;color:var(--muted)}
+main{
+ max-width:760px;
+ margin:auto;
+ padding:17px;
+ padding-bottom:100px;
+}
 .screen{display:none}
 .screen.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tile{background:white;border-radius:15px;padding:17px;text-align:center;box-shadow:0 2px 10px #0001;cursor:pointer}
-.bigletter{font-size:75px;color:#2563eb;font-weight:bold;text-align:center;margin:15px}
-.answer{background:#eff6ff;padding:14px;border-radius:12px;margin-top:12px;line-height:1.7;white-space:pre-wrap}
-img.preview{width:100%;max-height:280px;object-fit:contain;border-radius:12px;margin-top:10px}
-.small{font-size:13px;color:#64748b}
-.picture-word{font-size:23px;color:#2563eb;font-weight:bold}
-@media(max-width:360px){nav button{font-size:10px;padding:7px 2px}.grid{gap:7px}}
+h2{font-size:21px;margin:8px 0 15px}
+h3{font-size:17px}
+p{line-height:1.7}
+.card{
+ background:#fff;
+ padding:18px;
+ border:1px solid var(--border);
+ border-radius:18px;
+ margin:13px 0;
+ box-shadow:0 4px 16px #17203308;
+}
+.welcome{
+ background:linear-gradient(135deg,#fff,#eff6ff);
+ border:1px solid #dce8ff;
+ padding:23px;
+ border-radius:22px;
+ margin-bottom:20px;
+}
+.welcome h2{font-size:24px;color:#1d4ed8;margin:0 0 8px}
+.welcome p{color:#64748b;margin:0}
+.section-title{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:22px 0 10px;
+}
+.section-title h3{margin:0}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.tile{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:18px 12px;
+ text-align:left;
+ cursor:pointer;
+ min-height:105px;
+ box-shadow:0 3px 12px #00000006;
+}
+.tile:active{transform:scale(.98)}
+.tile-icon{
+ width:39px;height:39px;
+ border-radius:12px;
+ background:var(--blue-light);
+ color:var(--blue);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:20px;
+ margin-bottom:10px;
+ font-weight:bold;
+}
+.tile strong{display:block;font-size:15px}
+.tile small{color:var(--muted);display:block;margin-top:5px}
+button{
+ border:0;
+ border-radius:12px;
+ padding:13px 17px;
+ background:var(--blue);
+ color:white;
+ font-size:15px;
+ font-weight:600;
+ cursor:pointer;
+ margin:4px 2px;
+}
+button.secondary{
+ background:var(--blue-light);
+ color:#1d4ed8;
+}
+button.light{
+ background:#f1f5f9;
+ color:#334155;
+}
+button.danger{background:#fee2e2;color:#b91c1c}
+button:disabled{opacity:.5}
+input,textarea,select{
+ width:100%;
+ padding:14px;
+ border:1px solid #dce3ed;
+ border-radius:12px;
+ margin:8px 0;
+ font-size:15px;
+ background:white;
+ color:var(--text);
+ outline:none;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:#60a5fa;
+ box-shadow:0 0 0 3px #dbeafe;
+}
+textarea{min-height:110px;resize:vertical}
+.answer{
+ background:#f1f6ff;
+ border:1px solid #dce8ff;
+ border-radius:14px;
+ padding:16px;
+ margin-top:13px;
+ line-height:1.8;
+ white-space:pre-wrap;
+}
+.small{font-size:13px;color:var(--muted)}
+nav{
+ position:fixed;
+ bottom:0;left:0;right:0;
+ background:#fff;
+ border-top:1px solid var(--border);
+ display:flex;
+ justify-content:space-around;
+ padding:8px 2px calc(8px + env(safe-area-inset-bottom));
+ z-index:20;
+}
+nav button{
+ background:transparent;
+ color:#64748b;
+ font-size:11px;
+ padding:8px 5px;
+ margin:0;
+ flex:1;
+ border-radius:10px;
+}
+nav button.active{
+ color:var(--blue);
+ background:#eff6ff;
+}
+.nav-icon{display:block;font-size:19px;margin-bottom:4px}
+.bigletter{
+ font-size:76px;
+ font-weight:bold;
+ text-align:center;
+ color:var(--blue);
+ margin:15px;
+}
+.word-list{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.word-item{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:15px;
+ text-align:center;
+ cursor:pointer;
+}
+.word-item strong{
+ display:block;
+ font-size:24px;
+ color:var(--blue);
+ margin-bottom:6px;
+}
+.word-item span{font-size:14px;color:#475569}
+.lesson{text-align:center;padding:18px}
+.lesson-word{font-size:27px;color:var(--blue);font-weight:bold;margin:10px}
+.lesson-text{font-size:17px;line-height:1.9}
+.preview{
+ width:100%;max-height:260px;
+ object-fit:contain;
+ border-radius:12px;
+ margin-top:10px;
+}
+.badge{
+ display:inline-block;
+ background:#eff6ff;
+ color:#2563eb;
+ padding:6px 10px;
+ border-radius:20px;
+ font-size:12px;
+}
+.item-row{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:13px;
+ margin:9px 0;
+}
+.profile-head{text-align:center;padding:20px}
+.avatar{
+ width:75px;height:75px;
+ border-radius:50%;
+ background:#eff6ff;
+ color:#2563eb;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:30px;
+ font-weight:bold;
+ margin:auto auto 12px;
+}
+hr{border:0;border-top:1px solid var(--border);margin:16px 0}
+@media(max-width:360px){
+ main{padding:12px}
+ .grid{gap:8px}
+ .tile{padding:14px 10px}
+ nav button{font-size:10px}
+}
 </style>
 </head>
+
 <body>
 
-<header>MY AI SCHOOL</header>
+<header>
+ <div>
+  <div class="brand">MY AI SCHOOL</div>
+  <div class="header-small">Smart Learning Platform</div>
+ </div>
+ <span class="badge">STUDY APP</span>
+</header>
 
 <main>
+
+<!-- HOME -->
 <section id="home" class="screen active">
- <div class="card">
-  <h2>স্বাগতম MY AI SCHOOL-এ</h2>
-  <p>এখানে সহজভাবে পড়াশোনা করো, ছবি দেখে শেখো এবং কুইজে নিজের জ্ঞান যাচাই করো।</p>
+ <div class="welcome">
+  <h2>স্বাগতম MY AI SCHOOL-এ!</h2>
+  <p>প্রযুক্তির সাহায্যে শেখো নতুন কিছু, প্রতিদিন।</p>
+  <br>
+  <button onclick="showScreen('study')">পড়াশোনা শুরু করো →</button>
  </div>
+
+ <div class="section-title"><h3>তোমার পড়াশোনা</h3></div>
  <div class="grid">
-  <div class="tile" onclick="showScreen('study')">AI Study Tutor</div>
-  <div class="tile" onclick="showScreen('picture')">Picture Book</div>
-  <div class="tile" onclick="showScreen('imageTutor')">AI ছবি টিউটর</div>
-  <div class="tile" onclick="showScreen('quiz')">কুইজ</div>
-  <div class="tile" onclick="showScreen('notes')">আমার নোট</div>
-  <div class="tile" onclick="showScreen('history')">স্টাডি হিস্টোরি</div>
+  <div class="tile" onclick="showScreen('study')">
+   <div class="tile-icon">AI</div>
+   <strong>AI Study Tutor</strong>
+   <small>প্রশ্ন করো, উত্তর শেখো</small>
+  </div>
+  <div class="tile" onclick="showScreen('picture')">
+   <div class="tile-icon">অ</div>
+   <strong>Picture Book</strong>
+   <small>বর্ণ ও শব্দ শেখো</small>
+  </div>
+  <div class="tile" onclick="showScreen('imageTutor')">
+   <div class="tile-icon">◎</div>
+   <strong>AI Image Tutor</strong>
+   <small>ছবি দিয়ে পড়াশোনা</small>
+  </div>
+  <div class="tile" onclick="showScreen('quiz')">
+   <div class="tile-icon">?</div>
+   <strong>Quiz</strong>
+   <small>নিজেকে যাচাই করো</small>
+  </div>
+  <div class="tile" onclick="showScreen('notes')">
+   <div class="tile-icon">✎</div>
+   <strong>My Notes</strong>
+   <small>নিজের নোট সংরক্ষণ</small>
+  </div>
+  <div class="tile" onclick="showScreen('history')">
+   <div class="tile-icon">◷</div>
+   <strong>Study History</strong>
+   <small>আগের পড়া দেখো</small>
+  </div>
  </div>
 </section>
 
+<!-- AI STUDY -->
 <section id="study" class="screen">
+ <h2>AI Study Tutor</h2>
+ <p class="small">যেকোনো পড়াশোনার প্রশ্ন করো। AI তোমাকে বুঝিয়ে বলবে।</p>
  <div class="card">
-  <h2>AI Study Tutor</h2>
-  <p>তোমার পড়াশোনার প্রশ্ন লিখো।</p>
-  <textarea id="question" rows="4" placeholder="তোমার প্রশ্ন এখানে লিখো..."></textarea>
-  <button onclick="askAI()">উত্তর জানো</button>
-  <div id="studyAnswer" class="answer" style="display:none"></div>
-  <button class="secondary" onclick="speakText(document.getElementById('studyAnswer').innerText)">উত্তর শুনো</button>
+  <label>তোমার প্রশ্ন লিখো</label>
+  <textarea id="question" placeholder="যেমন: পানি কীভাবে বাষ্প হয়?"></textarea>
+  <button onclick="askAI()" id="askButton">উত্তর জানো</button>
+  <button class="secondary" onclick="clearQuestion()">মুছে ফেলো</button>
+  <div id="aiAnswer" class="answer" style="display:none"></div>
+  <button class="secondary" id="speakAnswer" style="display:none" onclick="speakText(document.getElementById('aiAnswer').innerText)">🔊 উত্তর শুনো</button>
  </div>
 </section>
 
+<!-- PICTURE BOOK -->
 <section id="picture" class="screen">
+ <h2>Picture Book</h2>
+ <p class="small">বর্ণ, শব্দ ও বাক্য শুনে শেখো। এখানে শুধু লেখা থাকবে, কোনো ছবি বা ইমোজি নয়।</p>
  <div class="card">
-  <h2>Picture Book</h2>
-  <p>একটি বিষয় নির্বাচন করো।</p>
-  <div class="grid" id="pictureCategories"></div>
+  <label>বিষয় নির্বাচন করো</label>
+  <select id="pictureCategory" onchange="showPictureCategory()">
+   <option value="bangla">বাংলা বর্ণমালা</option>
+   <option value="english">English Alphabet</option>
+   <option value="number">সংখ্যা</option>
+   <option value="fruit">ফল</option>
+   <option value="animal">প্রাণী</option>
+  </select>
  </div>
- <div class="card" id="pictureContent" style="display:none">
-  <h2 id="categoryTitle"></h2>
-  <div class="grid" id="pictureItems"></div>
-  <div id="pictureLesson"></div>
+ <div id="pictureWords" class="word-list"></div>
+ <div id="pictureLesson" class="card lesson" style="display:none">
+  <div class="bigletter" id="lessonLetter"></div>
+  <div class="lesson-word" id="lessonWord"></div>
+  <div class="lesson-text" id="lessonText"></div>
+  <button onclick="speakText(currentLesson)">🔊 শুনে শেখো</button>
+  <button class="secondary" onclick="stopSpeaking()">বন্ধ করো</button>
  </div>
 </section>
 
+<!-- IMAGE TUTOR -->
 <section id="imageTutor" class="screen">
+ <h2>AI Image Tutor</h2>
+ <p class="small">পড়াশোনার ছবি নির্বাচন করে AI-এর সাহায্যে বুঝে নাও।</p>
  <div class="card">
-  <h2>AI ছবি টিউটর</h2>
-  <p>বইয়ের পৃষ্ঠা বা পড়ার ছবি নির্বাচন করো।</p>
-  <label>ক্যামেরা দিয়ে ছবি তোলো</label>
-  <input type="file" id="cameraImage" accept="image/*" capture="environment" onchange="previewStudyImage(this)">
-  <label>গ্যালারি থেকে ছবি নাও</label>
-  <input type="file" id="galleryImage" accept="image/*" onchange="previewStudyImage(this)">
+  <input type="file" id="studyImage" accept="image/*" capture="environment" onchange="previewImage()">
   <img id="imagePreview" class="preview" style="display:none">
-  <button onclick="analyzeStudyImage()">ছবি দেখে পড়া শুরু করো</button>
+  <button onclick="analyzeStudyImage()" id="imageButton">ছবিটি বুঝিয়ে দাও</button>
   <div id="imageAnswer" class="answer" style="display:none"></div>
-  <button class="secondary" onclick="speakText(document.getElementById('imageAnswer').innerText)">পড়ে শুনো</button>
-  <p class="small" id="imageStatus"></p>
+  <button class="secondary" id="imageSpeak" style="display:none" onclick="speakText(document.getElementById('imageAnswer').innerText)">🔊 উত্তর শুনো</button>
  </div>
 </section>
 
+<!-- QUIZ -->
 <section id="quiz" class="screen">
+ <h2>Quiz</h2>
  <div class="card">
-  <h2>ছোট্ট কুইজ</h2>
-  <p id="quizQuestion"></p>
-  <div id="quizOptions"></div>
-  <p id="quizResult"></p>
-  <button onclick="nextQuiz()">পরের প্রশ্ন</button>
+  <div id="quizArea"></div>
+  <div id="quizResult"></div>
+  <button onclick="nextQuestion()" id="nextQuiz">পরের প্রশ্ন</button>
  </div>
 </section>
 
+<!-- NOTES -->
 <section id="notes" class="screen">
+ <h2>My Notes</h2>
  <div class="card">
-  <h2>আমার নোট</h2>
-  <textarea id="noteInput" rows="5" placeholder="এখানে তোমার পড়ার নোট লেখো..."></textarea>
-  <button onclick="saveNote()">নোট সংরক্ষণ</button>
-  <div id="notesList"></div>
+  <input id="noteTitle" placeholder="নোটের শিরোনাম">
+  <textarea id="noteText" placeholder="তোমার নোট লিখো..."></textarea>
+  <button onclick="saveNote()">নোট সংরক্ষণ করো</button>
  </div>
+ <div id="notesList"></div>
 </section>
 
+<!-- HISTORY -->
 <section id="history" class="screen">
+ <h2>Study History</h2>
+ <div id="historyList"></div>
+ <button class="danger" onclick="clearHistory()">History মুছে ফেলো</button>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="screen">
+ <h2>My Profile</h2>
+ <div class="card profile-head">
+  <div class="avatar">M</div>
+  <h3 id="profileName">Student</h3>
+  <p class="small">MY AI SCHOOL Student</p>
+ </div>
  <div class="card">
-  <h2>স্টাডি হিস্টোরি</h2>
-  <div id="historyList"></div>
-  <button class="secondary" onclick="clearHistory()">হিস্টোরি মুছুন</button>
+  <h3>তোমার নাম</h3>
+  <input id="studentName" placeholder="তোমার নাম লিখো">
+  <button onclick="saveProfile()">Save Profile</button>
+ </div>
+ <div class="card">
+  <h3>About MY AI SCHOOL</h3>
+  <p>MY AI SCHOOL একটি স্মার্ট লার্নিং প্ল্যাটফর্ম। এখানে শিক্ষার্থীরা AI-এর সাহায্যে পড়াশোনা করতে পারবে।</p>
+  <hr>
+  <p><strong>Founder & CEO</strong></p>
+  <p>Mohammad Bulbul Ahmed</p>
+  <span class="badge">MY AI SCHOOL</span>
  </div>
 </section>
 
-<section id="profile" class="screen">
- <div class="card">
-  <h2>প্রোফাইল</h2>
-  <input id="studentName" placeholder="তোমার নাম">
-  <button onclick="saveProfile()">নাম সংরক্ষণ</button>
-  <p id="profileMessage"></p>
- </div>
- <div class="card">
-  <h2>MY AI SCHOOL সম্পর্কে</h2>
-  <p>MY AI SCHOOL একটি শিক্ষামূলক অ্যাপ। এখানে শিক্ষার্থীরা AI-এর সাহায্যে পড়াশোনা, ছবি দেখে শেখা, কুইজ ও নোট সংরক্ষণের সুবিধা পাবে।</p>
-  <p><b>Founder & CEO:</b> Mohammad Bulbul Ahmed</p>
- </div>
-</section>
 </main>
 
 <nav>
- <button class="active" onclick="showScreen('home',this)">Home</button>
- <button onclick="showScreen('study',this)">AI Study</button>
- <button onclick="showScreen('picture',this)">Picture</button>
- <button onclick="showScreen('quiz',this)">Quiz</button>
- <button onclick="showScreen('profile',this)">Profile</button>
+ <button class="active" onclick="showScreen('home',this)">
+  <span class="nav-icon">⌂</span>Home
+ </button>
+ <button onclick="showScreen('study',this)">
+  <span class="nav-icon">AI</span>Study
+ </button>
+ <button onclick="showScreen('picture',this)">
+  <span class="nav-icon">অ</span>Book
+ </button>
+ <button onclick="showScreen('quiz',this)">
+  <span class="nav-icon">?</span>Quiz
+ </button>
+ <button onclick="showScreen('profile',this)">
+  <span class="nav-icon">○</span>Profile
+ </button>
 </nav>
 
 <script>
 const API_URL="https://script.google.com/macros/s/AKfycbxR751qCgeZHDRnFBdCRsS5GJqYiiitozSXN2k8cyMJV_PGI2S8IACUYGegW7YdRJapfw/exec";
 
 function showScreen(id,btn){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- if(id==="notes")loadNotes();
- if(id==="history")loadHistory();
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else{
+  const navBtn=[...document.querySelectorAll('nav button')].find(b=>b.getAttribute('onclick').includes("'"+id+"'"));
+  if(navBtn)navBtn.classList.add('active');
+ }
+ window.scrollTo(0,0);
+ if(id==='picture')showPictureCategory();
+ if(id==='notes')loadNotes();
+ if(id==='history')loadHistory();
+ if(id==='quiz')renderQuiz();
 }
 
 function speakText(text){
- if(!text||!("speechSynthesis" in window)){
-  alert("এই ডিভাইসে ভয়েস সুবিধা পাওয়া যাচ্ছে না।");
+ if(!text)return;
+ if(!('speechSynthesis' in window)){
+  alert('এই ব্রাউজারে ভয়েস সাপোর্ট পাওয়া যাচ্ছে না।');
   return;
  }
- const synth=window.speechSynthesis;
- synth.cancel();
-
+ speechSynthesis.cancel();
  const msg=new SpeechSynthesisUtterance(text);
- msg.lang="bn-BD";
+ msg.lang='bn-BD';
  msg.rate=0.78;
  msg.pitch=1;
- msg.volume=1;
+ speechSynthesis.speak(msg);
+}
+function stopSpeaking(){
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+}
 
- const voices=synth.getVoices();
- const bnVoice=voices.find(v=>v.lang.toLowerCase().startsWith("bn"));
- if(bnVoice)msg.voice=bnVoice;
+function escapeHTML(text){
+ return String(text).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
 
- synth.speak(msg);
+function saveHistory(question,answer){
+ let data=JSON.parse(localStorage.getItem('mySchoolHistory')||'[]');
+ data.unshift({question,answer,date:new Date().toLocaleString('bn-BD')});
+ localStorage.setItem('mySchoolHistory',JSON.stringify(data.slice(0,50)));
 }
 
 async function askAI(){
- const q=document.getElementById("question").value.trim();
- const out=document.getElementById("studyAnswer");
- if(!q){alert("প্রথমে প্রশ্ন লেখো।");return;}
- out.style.display="block";
- out.innerText="উত্তর তৈরি হচ্ছে...";
+ const q=document.getElementById('question').value.trim();
+ if(!q){alert('প্রথমে প্রশ্ন লিখো');return}
+ const btn=document.getElementById('askButton');
+ const output=document.getElementById('aiAnswer');
+ btn.disabled=true;btn.innerText='উত্তর তৈরি হচ্ছে...';
+ output.style.display='block';output.innerText='অপেক্ষা করো...';
+ document.getElementById('speakAnswer').style.display='none';
  try{
   const res=await fetch(API_URL,{
-   method:"POST",
-   body:JSON.stringify({action:"askAI",question:q})
+   method:'POST',
+   body:JSON.stringify({action:'askAI',question:q})
   });
   const data=await res.json();
-  const answer=data.answer||data.response||data.text||"উত্তর পাওয়া যায়নি।";
-  out.innerText=answer;
-  saveHistory("AI Study: "+q);
+  const answer=data.answer||data.response||data.text||'উত্তর পাওয়া যায়নি।';
+  output.innerText=answer;
+  document.getElementById('speakAnswer').style.display='inline-block';
+  saveHistory(q,answer);
  }catch(e){
-  out.innerText="দুঃখিত, এখন উত্তর পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করো।";
+  output.innerText='দুঃখিত, সংযোগ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করো।';
  }
+ btn.disabled=false;btn.innerText='উত্তর জানো';
+}
+function clearQuestion(){
+ document.getElementById('question').value='';
+ document.getElementById('aiAnswer').style.display='none';
+ document.getElementById('speakAnswer').style.display='none';
 }
 
-/* TEXT ONLY PICTURE BOOK */
+/* PICTURE BOOK */
 const categories={
- "বাংলা বর্ণমালা":[
- ["অ","অজগর"],["আ","আম"],["ই","ইঁদুর"],["ঈ","ঈগল"],
- ["উ","উট"],["ঋ","ঋষি"],["এ","একতারা"],["ঐ","ঐরাবত"],
- ["ও","ওল"],["ঔ","ঔষধ"],["ক","কলম"],["খ","খরগোশ"],
- ["গ","গরু"],["ঘ","ঘড়ি"],["ঙ","ব্যাঙ"],["চ","চাঁদ"],
- ["ছ","ছাতা"],["জ","জাহাজ"],["ঝ","ঝর্ণা"],["ঞ","জ্ঞানের কথা"],
- ["ট","টমেটো"],["ঠ","ঠেলাগাড়ি"],["ড","ডাব"],["ঢ","ঢাক"],
- ["ণ","হরিণ"],["ত","তরমুজ"],["থ","থালা"],["দ","দোয়েল"],
- ["ধ","ধান"],["ন","নৌকা"],["প","পাখি"],["ফ","ফুল"],
- ["ব","বই"],["ভ","ভালুক"],["ম","মাছ"],["য","যমুনা"],
- ["র","রথ"],["ল","লেবু"],["শ","শাপলা"],["ষ","ষাঁড়"],
- ["স","সাপ"],["হ","হাতি"],["ড়","আড়ং"],["ঢ়","আষাঢ়"],
- ["য়","খয়রাত"],["ৎ","উৎপল"],["ং","বাংলা"],["ঃ","দুঃখ"],
- ["ঁ","চাঁদ"]
+ bangla:[
+ ['অ','অজগর'],['আ','আম'],['ই','ইলিশ'],['ঈ','ঈগল'],
+ ['উ','উট'],['ঊ','ঊষা'],['ঋ','ঋষি'],['এ','একতারা'],
+ ['ঐ','ঐরাবত'],['ও','ওল'],['ঔ','ঔষধ'],
+ ['ক','কলম'],['খ','খরগোশ'],['গ','গরু'],['ঘ','ঘড়ি'],
+ ['ঙ','ব্যাঙ'],['চ','চশমা'],['ছ','ছাতা'],['জ','জাহাজ'],
+ ['ঝ','ঝুড়ি'],['ঞ','মিঞা'],['ট','টমেটো'],['ঠ','ঠেলা'],
+ ['ড','ডাব'],['ঢ','ঢাক'],['ণ','বর্ণ'],['ত','তরমুজ'],
+ ['থ','থালা'],['দ','দোয়েল'],['ধ','ধান'],['ন','নৌকা'],
+ ['প','পাখি'],['ফ','ফুল'],['ব','বই'],['ভ','ভালুক'],
+ ['ম','মাছ'],['য','যমুনা'],['র','রাজা'],['ল','লিচু'],
+ ['শ','শাপলা'],['ষ','ষাঁড়'],['স','সাপ'],['হ','হাতি'],
+ ['ড়','আষাঢ়'],['ঢ়','গাঢ়'],['য়','খেয়া']
  ],
- "English Alphabet":[
- ["A","Apple"],["B","Ball"],["C","Cat"],["D","Dog"],
- ["E","Elephant"],["F","Fish"],["G","Grapes"],["H","Hen"],
- ["I","Ice cream"],["J","Jug"],["K","Kite"],["L","Lion"],
- ["M","Mango"],["N","Nest"],["O","Orange"],["P","Parrot"],
- ["Q","Queen"],["R","Rose"],["S","Sun"],["T","Tiger"],
- ["U","Umbrella"],["V","Van"],["W","Watch"],["X","Xylophone"],
- ["Y","Yak"],["Z","Zebra"]
+ english:[
+ ['A','Apple'],['B','Ball'],['C','Cat'],['D','Dog'],
+ ['E','Elephant'],['F','Fish'],['G','Goat'],['H','Hat'],
+ ['I','Ice'],['J','Jug'],['K','Kite'],['L','Lion'],
+ ['M','Mango'],['N','Nest'],['O','Orange'],['P','Pen'],
+ ['Q','Queen'],['R','Rose'],['S','Sun'],['T','Tiger'],
+ ['U','Umbrella'],['V','Van'],['W','Watch'],['X','Xylophone'],
+ ['Y','Yak'],['Z','Zebra']
  ],
- "সংখ্যা":[
- ["১","এক"],["২","দুই"],["৩","তিন"],["৪","চার"],
- ["৫","পাঁচ"],["৬","ছয়"],["৭","সাত"],["৮","আট"],
- ["৯","নয়"],["১০","দশ"]
+ number:[
+ ['১','এক'],['২','দুই'],['৩','তিন'],['৪','চার'],['৫','পাঁচ'],
+ ['৬','ছয়'],['৭','সাত'],['৮','আট'],['৯','নয়'],['১০','দশ']
  ],
- "ফলমূল":[
- ["আম","আম"],["কলা","কলা"],["আপেল","আপেল"],
- ["কমলা","কমলা"],["আঙুর","আঙুর"],["তরমুজ","তরমুজ"],
- ["লেবু","লেবু"],["আনারস","আনারস"]
+ fruit:[
+ ['আম','আম একটি মিষ্টি ফল।'],['কলা','কলা একটি পুষ্টিকর ফল।'],
+ ['আপেল','আপেল একটি সুস্বাদু ফল।'],['কমলা','কমলা রসালো ফল।'],
+ ['লিচু','লিচু একটি মিষ্টি ফল।'],['পেয়ারা','পেয়ারা একটি ফল।']
  ],
- "প্রাণী ও পাখি":[
- ["গরু","গরু"],["বাঘ","বাঘ"],["হাতি","হাতি"],
- ["সিংহ","সিংহ"],["বিড়াল","বিড়াল"],["কুকুর","কুকুর"],
- ["দোয়েল","দোয়েল"],["ময়না","ময়না"]
+ animal:[
+ ['গরু','গরু একটি গৃহপালিত প্রাণী।'],
+ ['বাঘ','বাঘ একটি বন্য প্রাণী।'],
+ ['হাতি','হাতি একটি বড় প্রাণী।'],
+ ['সিংহ','সিংহকে বনের রাজা বলা হয়।'],
+ ['বিড়াল','বিড়াল একটি গৃহপালিত প্রাণী।'],
+ ['কুকুর','কুকুর মানুষের বন্ধু।']
  ]
 };
 
-/* বাংলা বর্ণের সম্পূর্ণ শেখার বাক্য */
 const banglaLessons={
- "অ":"অ... অ-তে অজগর। অজগর একটি বড় সাপ।",
- "আ":"আ... আ-তে আম। আম একটি মিষ্টি ফল।",
- "ই":"ই... ই-তে ইঁদুর। ইঁদুর একটি ছোট প্রাণী।",
- "ঈ":"ঈ... ঈ-তে ঈগল। ঈগল একটি বড় পাখি।",
- "উ":"উ... উ-তে উট। উট মরুভূমিতে চলতে পারে।",
- "ঋ":"ঋ... ঋ-তে ঋষি। ঋষি জ্ঞানী ব্যক্তি।",
- "এ":"এ... এ-তে একতারা। একতারা একটি বাদ্যযন্ত্র।",
- "ঐ":"ঐ... ঐ-তে ঐরাবত।",
- "ও":"ও... ও-তে ওল। ওল একটি সবজি।",
- "ঔ":"ঔ... ঔ-তে ঔষধ। ঔষধ আমাদের অসুস্থতায় কাজে লাগে।",
- "ক":"ক... ক-তে কলম। কলম দিয়ে আমরা লিখি।",
- "খ":"খ... খ-তে খরগোশ। খরগোশ একটি প্রাণী।",
- "গ":"গ... গ-তে গরু। গরু আমাদের দুধ দেয়।",
- "ঘ":"ঘ... ঘ-তে ঘড়ি। ঘড়ি দিয়ে আমরা সময় দেখি।",
- "ঙ":"ঙ... ঙ বর্ণটি ব্যাঙ শব্দের মাঝে আছে।",
- "চ":"চ... চ-তে চাঁদ। রাতে আকাশে চাঁদ দেখা যায়।",
- "ছ":"ছ... ছ-তে ছাতা। বৃষ্টি হলে আমরা ছাতা ব্যবহার করি।",
- "জ":"জ... জ-তে জাহাজ। জাহাজ পানিতে চলে।",
- "ঝ":"ঝ... ঝ-তে ঝর্ণা। ঝর্ণা দিয়ে পানি পড়ে।",
- "ঞ":"ঞ... ঞ বর্ণটি অনেক যুক্তবর্ণে ব্যবহৃত হয়।",
- "ট":"ট... ট-তে টমেটো। টমেটো একটি সবজি।",
- "ঠ":"ঠ... ঠ-তে ঠেলাগাড়ি। ঠেলাগাড়ি ঠেলে চালানো হয়।",
- "ড":"ড... ড-তে ডাব। ডাবের পানি পান করা যায়।",
- "ঢ":"ঢ... ঢ-তে ঢাক। ঢাক একটি বাদ্যযন্ত্র।",
- "ণ":"ণ... ণ বর্ণটি হরিণ শব্দে আছে।",
- "ত":"ত... ত-তে তরমুজ। তরমুজ একটি রসালো ফল।",
- "থ":"থ... থ-তে থালা। থালায় আমরা খাবার খাই।",
- "দ":"দ... দ-তে দোয়েল। দোয়েল বাংলাদেশের জাতীয় পাখি।",
- "ধ":"ধ... ধ-তে ধান। ধান থেকে চাল পাওয়া যায়।",
- "ন":"ন... ন-তে নৌকা। নৌকা দিয়ে নদী পার হওয়া যায়।",
- "প":"প... প-তে পাখি। পাখি আকাশে উড়ে।",
- "ফ":"ফ... ফ-তে ফুল। ফুল দেখতে সুন্দর।",
- "ব":"ব... ব-তে বই। বই পড়ে আমরা জ্ঞান অর্জন করি।",
- "ভ":"ভ... ভ-তে ভালুক। ভালুক একটি বন্য প্রাণী।",
- "ম":"ম... ম-তে মাছ। মাছ পানিতে থাকে।",
- "য":"য... য-তে যমুনা। যমুনা একটি নদীর নাম।",
- "র":"র... র-তে রথ। রথ একটি যান।",
- "ল":"ল... ল-তে লেবু। লেবু টক স্বাদের ফল।",
- "শ":"শ... শ-তে শাপলা। শাপলা বাংলাদেশের জাতীয় ফুল।",
- "ষ":"ষ... ষ-তে ষাঁড়। ষাঁড় একটি গৃহপালিত প্রাণী।",
- "স":"স... স-তে সাপ। সাপ একটি সরীসৃপ প্রাণী।",
- "হ":"হ... হ-তে হাতি। হাতি একটি বড় প্রাণী।",
- "ড়":"ড় বর্ণটি আড়ং শব্দে আছে।",
- "ঢ়":"ঢ় বর্ণটি আষাঢ় শব্দে আছে।",
- "য়":"য় বর্ণটি খয়রাত শব্দে আছে।",
- "ৎ":"ৎ বর্ণটি হঠাৎ শব্দে আছে।",
- "ং":"ং-কে অনুস্বার বলা হয়। বাংলা শব্দে এটি ব্যবহৃত হয়।",
- "ঃ":"ঃ-কে বিসর্গ বলা হয়।",
- "ঁ":"ঁ-কে চন্দ্রবিন্দু বলা হয়। চাঁদ শব্দে এটি আছে।"
+ 'অ':['অ','অজগর','অ... অ-তে অজগর। অজগর একটি বড় সাপ।'],
+ 'আ':['আ','আম','আ... আ-তে আম। আম একটি মিষ্টি ফল।'],
+ 'ই':['ই','ইলিশ','ই... ই-তে ইলিশ। ইলিশ আমাদের জাতীয় মাছ।'],
+ 'ঈ':['ঈ','ঈগল','ঈ... ঈ-তে ঈগল। ঈগল একটি বড় পাখি।'],
+ 'উ':['উ','উট','উ... উ-তে উট। উট মরুভূমিতে চলে।'],
+ 'ঊ':['ঊ','ঊষা','ঊ... ঊ-তে ঊষা। ঊষা অর্থ ভোরের আলো।'],
+ 'ঋ':['ঋ','ঋষি','ঋ... ঋ-তে ঋষি।'],
+ 'এ':['এ','একতারা','এ... এ-তে একতারা। একতারা একটি বাদ্যযন্ত্র।'],
+ 'ঐ':['ঐ','ঐক্য','ঐ... ঐ-তে ঐক্য। ঐক্য মানে একসঙ্গে থাকা।'],
+ 'ও':['ও','ওল','ও... ও-তে ওল। ওল একটি সবজি।'],
+ 'ঔ':['ঔ','ঔষধ','ঔ... ঔ-তে ঔষধ। ঔষধ আমাদের অসুখে কাজে লাগে।'],
+ 'ক':['ক','কলম','ক... ক-তে কলম। কলম দিয়ে আমরা লিখি।'],
+ 'খ':['খ','খরগোশ','খ... খ-তে খরগোশ। খরগোশ দ্রুত দৌড়ায়।'],
+ 'গ':['গ','গরু','গ... গ-তে গরু। গরু আমাদের দুধ দেয়।'],
+ 'ঘ':['ঘ','ঘড়ি','ঘ... ঘ-তে ঘড়ি। ঘড়ি দিয়ে সময় দেখা যায়।'],
+ 'চ':['চ','চশমা','চ... চ-তে চশমা। চশমা চোখে পরা হয়।'],
+ 'ছ':['ছ','ছাতা','ছ... ছ-তে ছাতা। ছাতা বৃষ্টি থেকে রক্ষা করে।'],
+ 'জ':['জ','জাহাজ','জ... জ-তে জাহাজ। জাহাজ পানিতে চলে।'],
+ 'ট':['ট','টমেটো','ট... ট-তে টমেটো। টমেটো একটি সবজি।'],
+ 'ড':['ড','ডাব','ড... ড-তে ডাব। ডাবের পানি পান করা যায়।'],
+ 'ত':['ত','তরমুজ','ত... ত-তে তরমুজ। তরমুজ একটি রসালো ফল।'],
+ 'দ':['দ','দোয়েল','দ... দ-তে দোয়েল। দোয়েল বাংলাদেশের জাতীয় পাখি।'],
+ 'ন':['ন','নৌকা','ন... ন-তে নৌকা। নৌকা দিয়ে নদী পার হওয়া যায়।'],
+ 'প':['প','পাখি','প... প-তে পাখি। পাখি আকাশে উড়ে।'],
+ 'ফ':['ফ','ফুল','ফ... ফ-তে ফুল। ফুল দেখতে সুন্দর।'],
+ 'ব':['ব','বই','ব... ব-তে বই। বই পড়ে আমরা জ্ঞান অর্জন করি।'],
+ 'ম':['ম','মাছ','ম... ম-তে মাছ। মাছ পানিতে থাকে।'],
+ 'র':['র','রাজা','র... র-তে রাজা।'],
+ 'ল':['ল','লিচু','ল... ল-তে লিচু। লিচু একটি মিষ্টি ফল।'],
+ 'শ':['শ','শাপলা','শ... শ-তে শাপলা। শাপলা বাংলাদেশের জাতীয় ফুল।'],
+ 'স':['স','সাপ','স... স-তে সাপ। সাপ একটি সরীসৃপ প্রাণী।'],
+ 'হ':['হ','হাতি','হ... হ-তে হাতি। হাতি একটি বড় প্রাণী।']
 };
 
-const categoryBox=document.getElementById("pictureCategories");
-
-Object.keys(categories).forEach(name=>{
- const div=document.createElement("div");
- div.className="tile";
- div.textContent=name;
- div.onclick=()=>showPictureCategory(name);
- categoryBox.appendChild(div);
-});
-
-function showPictureCategory(name){
- document.getElementById("pictureContent").style.display="block";
- document.getElementById("categoryTitle").innerText=name;
-
- const box=document.getElementById("pictureItems");
- box.innerHTML="";
-
- categories[name].forEach(item=>{
-  const div=document.createElement("div");
-  div.className="tile";
-
-  div.innerHTML=
-   '<div class="picture-word">'+escapeHTML(item[0])+'</div>'+
-   '<div>'+escapeHTML(item[1])+'</div>';
-
-  div.onclick=()=>showPictureLesson(name,item);
-  box.appendChild(div);
+let currentLesson='';
+function showPictureCategory(){
+ const cat=document.getElementById('pictureCategory').value;
+ const list=categories[cat]||[];
+ const area=document.getElementById('pictureWords');
+ area.innerHTML='';
+ document.getElementById('pictureLesson').style.display='none';
+ list.forEach(item=>{
+  const div=document.createElement('div');
+  div.className='word-item';
+  div.innerHTML='<strong>'+escapeHTML(item[0])+'</strong><span>'+escapeHTML(item[1])+'</span>';
+  div.onclick=()=>showPictureLesson(cat,item);
+  area.appendChild(div);
  });
-
- document.getElementById("pictureLesson").innerHTML="";
 }
-
-function showPictureLesson(category,item){
- let lesson="";
-
- if(category==="বাংলা বর্ণমালা"){
-  lesson=banglaLessons[item[0]]||
-   item[0]+"... "+item[0]+"-তে "+item[1]+"।";
+function showPictureLesson(cat,item){
+ let letter=item[0],word=item[1],sentence='';
+ if(cat==='bangla'){
+  const lesson=banglaLessons[letter]||[
+   letter,word,letter+'... '+letter+'-তে '+word+'। '+word+' সম্পর্কে আমরা শিখছি।'
+  ];
+  letter=lesson[0];word=lesson[1];sentence=lesson[2];
+ }else if(cat==='english'){
+  sentence=letter+' for '+word+'. This is the letter '+letter+'.';
+ }else if(cat==='number'){
+  sentence=letter+' অর্থ '+word+'।';
+ }else{
+  sentence=word;
  }
- else if(category==="English Alphabet"){
-  lesson=item[0]+"... "+item[0]+" for "+item[1]+".";
- }
- else if(category==="সংখ্যা"){
-  lesson="সংখ্যা "+item[0]+"। কথায় "+item[1]+"।";
- }
- else if(category==="ফলমূল"){
-  lesson=item[1]+"। এটি একটি ফল।";
- }
- else{
-  lesson=item[1]+"। এটি একটি প্রাণী বা পাখি।";
- }
-
- const area=document.getElementById("pictureLesson");
- area.innerHTML="";
-
- const box=document.createElement("div");
- box.className="answer";
-
- const letter=document.createElement("div");
- letter.className="bigletter";
- letter.textContent=item[0];
-
- const word=document.createElement("h2");
- word.style.textAlign="center";
- word.textContent=item[1];
-
- const sentence=document.createElement("p");
- sentence.textContent=lesson;
-
- const btn=document.createElement("button");
- btn.textContent="শুনে শেখো";
- btn.onclick=()=>speakText(lesson);
-
- box.append(letter,word,sentence,btn);
- area.appendChild(box);
-
- saveHistory("Picture Book: "+item[0]+" "+item[1]);
-}
-
-/* IMAGE TUTOR */
-function previewStudyImage(input){
- const file=input.files&&input.files[0];
- if(!file)return;
-
- window.selectedImageFile=file;
-
- const reader=new FileReader();
- reader.onload=e=>{
-  const img=document.getElementById("imagePreview");
-  img.src=e.target.result;
-  img.style.display="block";
- };
- reader.readAsDataURL(file);
-}
-
-/* HISTORY */
-function saveHistory(text){
- let h=JSON.parse(localStorage.getItem("mySchoolHistory")||"[]");
- h.unshift({text,time:new Date().toLocaleString("bn-BD")});
- localStorage.setItem("mySchoolHistory",JSON.stringify(h.slice(0,100)));
-}
-
-function loadHistory(){
- const h=JSON.parse(localStorage.getItem("mySchoolHistory")||"[]");
-
- document.getElementById("historyList").innerHTML=h.length?
- h.map(x=>'<div class="answer">'+escapeHTML(x.text)+'<br><span class="small">'+escapeHTML(x.time)+'</span></div>').join("")
- :"এখনো কোনো পড়ার ইতিহাস নেই।";
-}
-
-function clearHistory(){
- if(confirm("সব হিস্টোরি মুছে ফেলবে?")){
-  localStorage.removeItem("mySchoolHistory");
-  loadHistory();
- }
+ currentLesson=sentence;
+ document.getElementById('lessonLetter').innerText=letter;
+ document.getElementById('lessonWord').innerText=word;
+ document.getElementById('lessonText').innerText=sentence;
+ document.getElementById('pictureLesson').style.display='block';
+ document.getElementById('pictureLesson').scrollIntoView({behavior:'smooth'});
 }
 
 /* NOTES */
 function saveNote(){
- const value=document.getElementById("noteInput").value.trim();
-
- if(!value)return alert("আগে নোট লেখো।");
-
- let notes=JSON.parse(localStorage.getItem("mySchoolNotes")||"[]");
- notes.unshift(value);
-
- localStorage.setItem("mySchoolNotes",JSON.stringify(notes));
- document.getElementById("noteInput").value="";
+ const title=document.getElementById('noteTitle').value.trim();
+ const text=document.getElementById('noteText').value.trim();
+ if(!title||!text){alert('শিরোনাম ও নোট লিখো');return}
+ let notes=JSON.parse(localStorage.getItem('mySchoolNotes')||'[]');
+ notes.unshift({title,text,date:new Date().toLocaleDateString('bn-BD')});
+ localStorage.setItem('mySchoolNotes',JSON.stringify(notes));
+ document.getElementById('noteTitle').value='';
+ document.getElementById('noteText').value='';
  loadNotes();
+ alert('নোট সংরক্ষণ হয়েছে');
 }
-
 function loadNotes(){
- const notes=JSON.parse(localStorage.getItem("mySchoolNotes")||"[]");
-
- document.getElementById("notesList").innerHTML=notes.map((n,i)=>
- '<div class="answer">'+escapeHTML(n)+'<br><button class="secondary" onclick="deleteNote('+i+')">মুছুন</button></div>'
- ).join("");
+ const notes=JSON.parse(localStorage.getItem('mySchoolNotes')||'[]');
+ document.getElementById('notesList').innerHTML=notes.map((n,i)=>`
+ <div class="item-row">
+ <strong>${escapeHTML(n.title)}</strong>
+ <p>${escapeHTML(n.text)}</p>
+ <span class="small">${escapeHTML(n.date||'')}</span><br>
+ <button class="danger" onclick="deleteNote(${i})">মুছে ফেলো</button>
+ </div>`).join('')||'<p class="small">এখনো কোনো নোট নেই।</p>';
 }
-
 function deleteNote(i){
- let notes=JSON.parse(localStorage.getItem("mySchoolNotes")||"[]");
+ let notes=JSON.parse(localStorage.getItem('mySchoolNotes')||'[]');
  notes.splice(i,1);
- localStorage.setItem("mySchoolNotes",JSON.stringify(notes));
+ localStorage.setItem('mySchoolNotes',JSON.stringify(notes));
  loadNotes();
 }
 
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
+/* HISTORY */
+function loadHistory(){
+ const data=JSON.parse(localStorage.getItem('mySchoolHistory')||'[]');
+ document.getElementById('historyList').innerHTML=data.map(x=>`
+ <div class="item-row">
+ <strong>প্রশ্ন: ${escapeHTML(x.question)}</strong>
+ <p>${escapeHTML(x.answer)}</p>
+ <span class="small">${escapeHTML(x.date||'')}</span>
+ </div>`).join('')||'<p class="small">এখনো কোনো History নেই।</p>';
+}
+function clearHistory(){
+ if(confirm('সব History মুছে ফেলতে চাও?')){
+  localStorage.removeItem('mySchoolHistory');
+  loadHistory();
+ }
 }
 
 /* PROFILE */
 function saveProfile(){
- const name=document.getElementById("studentName").value.trim();
- localStorage.setItem("mySchoolStudentName",name);
- document.getElementById("profileMessage").innerText="নাম সংরক্ষণ হয়েছে।";
+ const name=document.getElementById('studentName').value.trim();
+ if(!name){alert('নাম লিখো');return}
+ localStorage.setItem('mySchoolStudentName',name);
+ updateProfile();
+ alert('Profile সংরক্ষণ হয়েছে');
 }
-
-document.getElementById("studentName").value=
- localStorage.getItem("mySchoolStudentName")||"";
+function updateProfile(){
+ const name=localStorage.getItem('mySchoolStudentName')||'Student';
+ document.getElementById('profileName').innerText=name;
+ document.getElementById('studentName').value=name==='Student'?'':name;
+}
 
 /* QUIZ */
-const quizData=[
- {q:"বাংলা বর্ণমালার প্রথম অক্ষর কোনটি?",o:["অ","ক","আ"],a:"অ"},
- {q:"আ-তে কী হয়?",o:["আম","কলা","বই"],a:"আম"},
- {q:"ইংরেজি Alphabet-এর প্রথম অক্ষর কোনটি?",o:["B","A","C"],a:"A"},
- {q:"২ এর পর কোন সংখ্যা?",o:["১","৪","৩"],a:"৩"},
- {q:"জাতীয় ফল কোনটি?",o:["আম","কাঁঠাল","কলা"],a:"কাঁঠাল"}
+const questions=[
+ {q:'বাংলাদেশের জাতীয় ফুল কোনটি?',a:['গোলাপ','শাপলা','জবা','বেলি'],correct:1},
+ {q:'২ + ৩ = কত?',a:['৪','৫','৬','৭'],correct:1},
+ {q:'বাংলা বর্ণমালার প্রথম স্বরবর্ণ কোনটি?',a:['আ','ই','অ','উ'],correct:2},
+ {q:'সূর্য কোন দিকে ওঠে?',a:['পশ্চিম','উত্তর','দক্ষিণ','পূর্ব'],correct:3},
+ {q:'বাংলাদেশের জাতীয় ফল কোনটি?',a:['আম','কাঁঠাল','লিচু','কলা'],correct:1}
 ];
-
-let quizIndex=0;
-
+let quizIndex=0,quizScore=0,quizAnswered=false;
 function renderQuiz(){
- const q=quizData[quizIndex];
-
- document.getElementById("quizQuestion").innerText=q.q;
- document.getElementById("quizResult").innerText="";
-
- document.getElementById("quizOptions").innerHTML=q.o.map(v=>
- '<button class="secondary" onclick="checkQuiz('+JSON.stringify(v).replace(/"/g,"&quot;")+')">'+v+'</button>'
- ).join("");
+ const q=questions[quizIndex];
+ if(!q)return;
+ quizAnswered=false;
+ document.getElementById('quizResult').innerText='';
+ document.getElementById('quizArea').innerHTML=`
+ <span class="badge">প্রশ্ন ${quizIndex+1}/${questions.length}</span>
+ <h3>${q.q}</h3>
+ ${q.a.map((a,i)=>`<button class="secondary" style="display:block;width:100%;text-align:left" onclick="answerQuiz(${i},this)">${a}</button>`).join('')}
+ `;
+ document.getElementById('nextQuiz').innerText=quizIndex===questions.length-1?'আবার শুরু':'পরের প্রশ্ন';
 }
-
-function checkQuiz(value){
- const correct=quizData[quizIndex].a;
-
- document.getElementById("quizResult").innerText=
- value===correct?"সঠিক উত্তর!":"আবার চেষ্টা করো। সঠিক উত্তর: "+correct;
-
- saveHistory("কুইজ: "+quizData[quizIndex].q+" উত্তর: "+value);
+function answerQuiz(i,btn){
+ if(quizAnswered)return;
+ quizAnswered=true;
+ const q=questions[quizIndex];
+ if(i===q.correct){
+  quizScore++;
+  document.getElementById('quizResult').innerText='সঠিক উত্তর!';
+ }else{
+  document.getElementById('quizResult').innerText='সঠিক উত্তর: '+q.a[q.correct];
+ }
 }
-
-function nextQuiz(){
- quizIndex=(quizIndex+1)%quizData.length;
+function nextQuestion(){
+ if(quizIndex===questions.length-1){
+  alert('তোমার স্কোর: '+quizScore+'/'+questions.length);
+  quizIndex=0;quizScore=0;
+ }else{
+  quizIndex++;
+ }
  renderQuiz();
 }
 
-renderQuiz();
+/* START */
+updateProfile();
+showPictureCategory();
 </script>
 
+<!-- FIREBASE AI IMAGE TUTOR -->
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {getAI,getGenerativeModel,GoogleAIBackend} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
@@ -505,7 +740,7 @@ const firebaseConfig={
  projectId:"my-ai-school",
  storageBucket:"my-ai-school.firebasestorage.app",
  messagingSenderId:"1095457577591",
- appId:"1:1095457577591:web:01524cabe70a016561c472",
+ appId:"1:109545757:web:01524cabe70a016561c472",
  measurementId:"G-DW71J9YTEM"
 };
 
@@ -514,61 +749,71 @@ try{
  const ai=getAI(app,{backend:new GoogleAIBackend()});
  const model=getGenerativeModel(ai,{model:"gemini-2.5-flash"});
 
+ window.previewImage=function(){
+  const file=document.getElementById('studyImage').files[0];
+  if(!file)return;
+  const img=document.getElementById('imagePreview');
+  img.src=URL.createObjectURL(file);
+  img.style.display='block';
+ };
+
  window.analyzeStudyImage=async function(){
-  const file=window.selectedImageFile||
-   document.getElementById("cameraImage").files[0]||
-   document.getElementById("galleryImage").files[0];
-
-  const status=document.getElementById("imageStatus");
-  const output=document.getElementById("imageAnswer");
-
-  if(!file){
-   alert("আগে একটি ছবি নির্বাচন করো।");
-   return;
-  }
-
-  status.innerText="ছবি বিশ্লেষণ করা হচ্ছে...";
-  output.style.display="block";
-  output.innerText="একটু অপেক্ষা করো...";
+  const file=document.getElementById('studyImage').files[0];
+  if(!file){alert('প্রথমে একটি ছবি নির্বাচন করো');return}
+  const button=document.getElementById('imageButton');
+  const output=document.getElementById('imageAnswer');
+  button.disabled=true;
+  button.innerText='ছবি বিশ্লেষণ হচ্ছে...';
+  output.style.display='block';
+  output.innerText='অপেক্ষা করো...';
+  document.getElementById('imageSpeak').style.display='none';
 
   try{
    const base64=await new Promise((resolve,reject)=>{
     const reader=new FileReader();
-    reader.onload=()=>resolve(reader.result.split(",")[1]);
+    reader.onload=()=>resolve(reader.result.split(',')[1]);
     reader.onerror=reject;
     reader.readAsDataURL(file);
    });
-
-   const prompt=`তুমি MY AI SCHOOL-এর একজন বন্ধুসুলভ বাংলা শিক্ষক।
-ছবিটি ভালোভাবে দেখো এবং শিক্ষার্থীকে সহজ বাংলায় শেখাও।
-বাংলা বর্ণ থাকলে অক্ষরটি আলাদা করে বলবে এবং উদাহরণ দেবে।
-যেমন: আ... আ-তে আম। আম একটি মিষ্টি ফল।
-শুধু আম আম বলবে না। অক্ষরের উচ্চারণ, শব্দ এবং ছোট বাক্য শেখাবে।
-অঙ্ক থাকলে ধাপে ধাপে বুঝিয়ে দেবে।
-ইংরেজি থাকলে সহজ বাংলায় অর্থ ও উচ্চারণ বোঝাবে।
-উত্তরটি ছোট ছোট পরিষ্কার বাক্যে দাও।`;
-
    const result=await model.generateContent([
-    {inlineData:{data:base64,mimeType:file.type||"image/jpeg"}},
-    {text:prompt}
+    {
+     inlineData:{
+      data:base64,
+      mimeType:file.type||'image/jpeg'
+     }
+    },
+    "তুমি MY AI SCHOOL-এর একজন শিক্ষকের মতো কাজ করবে। ছবিতে যা আছে তা বাংলায় সহজ ভাষায় ব্যাখ্যা করো। শিক্ষার্থীকে ধাপে ধাপে বুঝিয়ে দাও।"
    ]);
-
    const answer=result.response.text();
    output.innerText=answer;
-   status.innerText="পড়া তৈরি হয়েছে।";
-   saveHistory("AI ছবি টিউটর");
+   document.getElementById('imageSpeak').style.display='inline-block';
 
-  }catch(error){
-   output.innerText="ছবি বিশ্লেষণ করা যায়নি। Firebase AI সেটিংস, ইন্টারনেট এবং মডেল চালু আছে কি না পরীক্ষা করো।";
-   status.innerText="সমস্যা হয়েছে।";
-   console.error(error);
+   let history=JSON.parse(localStorage.getItem('mySchoolHistory')||'[]');
+   history.unshift({
+    question:'ছবি দিয়ে পড়াশোনা',
+    answer:answer,
+    date:new Date().toLocaleString('bn-BD')
+   });
+   localStorage.setItem('mySchoolHistory',JSON.stringify(history.slice(0,50)));
+  }catch(e){
+   output.innerText='ছবি বিশ্লেষণ করা যায়নি। Firebase AI সেটিংস, মডেল অ্যাক্সেস এবং ইন্টারনেট সংযোগ পরীক্ষা করো।';
+  }
+  button.disabled=false;
+  button.innerText='ছবিটি বুঝিয়ে দাও';
+ };
+}catch(e){
+ console.error('Firebase initialization error:',e);
+ window.analyzeStudyImage=()=>alert('Firebase চালু হয়নি। Firebase সেটিংস পরীক্ষা করো।');
+ window.previewImage=function(){
+  const file=document.getElementById('studyImage').files[0];
+  if(file){
+   const img=document.getElementById('imagePreview');
+   img.src=URL.createObjectURL(file);
+   img.style.display='block';
   }
  };
-
-}catch(error){
- console.error("Firebase initialization error:",error);
- window.analyzeStudyImage=async()=>alert("Firebase AI চালু করা যায়নি। Firebase সেটিংস পরীক্ষা করো।");
 }
 </script>
+
 </body>
 </html>
