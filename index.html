@@ -2,84 +2,38 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My AI School</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>MY AI SCHOOL</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#080d18;
- color:white;
- min-height:100vh;
-}
-header{
- background:#101a2b;
- padding:24px 15px;
- text-align:center;
- border-bottom:1px solid #263750;
-}
-.logo{
- font-size:29px;
- font-weight:bold;
- color:#58b9ff;
-}
-header p{color:#aabbd0;margin:8px 0 0}
-main{
- max-width:750px;
- margin:25px auto;
- padding:15px;
-}
-.card{
- background:#111d30;
- border:1px solid #263750;
- border-radius:16px;
- padding:20px;
-}
-h2{margin-top:0;color:#65c3ff}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
+header{background:#101a2b;padding:22px;text-align:center;border-bottom:1px solid #263750}
+.logo{font-size:27px;font-weight:bold;color:#58b9ff}
+header p{color:#aabbd0;margin-bottom:0}
+main{max-width:750px;margin:20px auto;padding:15px;padding-bottom:100px}
+.card{background:#111d30;border:1px solid #263750;border-radius:16px;padding:20px;margin-bottom:16px}
+h2{color:#65c3ff;margin-top:0}
+p{color:#c5d2e2;line-height:1.7}
 label{display:block;margin:17px 0 8px}
-select,textarea{
- width:100%;
- padding:14px;
- border-radius:10px;
- border:1px solid #354963;
- background:#091322;
- color:white;
- font-size:16px;
-}
+select,textarea{width:100%;padding:14px;border-radius:10px;border:1px solid #354963;background:#091322;color:white;font-size:16px}
 textarea{min-height:120px;resize:vertical}
-button{
- width:100%;
- padding:15px;
- margin-top:15px;
- border:0;
- border-radius:10px;
- background:#1689e8;
- color:white;
- font-size:17px;
- font-weight:bold;
- cursor:pointer;
-}
+button{padding:14px;border:0;border-radius:10px;background:#1689e8;color:white;font-size:16px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.6}
-#answer{
- margin-top:20px;
- padding:15px;
- background:#091322;
- border-radius:10px;
- border:1px solid #263750;
- white-space:pre-wrap;
- line-height:1.7;
- min-height:60px;
- overflow-wrap:anywhere;
-}
-footer{
- text-align:center;
- padding:25px 10px;
- color:#91a3ba;
- font-size:13px;
- line-height:1.8;
-}
+.full{width:100%;margin-top:15px}
+#answer{margin-top:20px;padding:15px;background:#091322;border-radius:10px;border:1px solid #263750;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere;min-height:60px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu button{background:#172b45;border:1px solid #354963}
+.page{display:none}
+.page.active{display:block}
+.about{text-align:center}
+.founder{color:#58b9ff;font-size:19px;font-weight:bold}
+.small{font-size:13px;color:#91a3ba}
+nav{position:fixed;bottom:0;left:0;width:100%;display:flex;background:#101a2b;border-top:1px solid #263750;padding:9px 3px;z-index:10}
+nav button{flex:1;margin:0 3px;padding:12px 3px;background:transparent;color:#aabbd0;font-size:12px}
+nav button.active{color:#58b9ff;background:#172b45}
+footer{text-align:center;padding:20px;color:#91a3ba;font-size:13px;line-height:1.8}
 </style>
 </head>
 
@@ -91,6 +45,26 @@ footer{
 </header>
 
 <main>
+
+<section id="home" class="page active">
+ <div class="card">
+  <h2>স্বাগতম MY AI SCHOOL-এ</h2>
+  <p>AI প্রযুক্তির সাহায্যে শেখো, জানো এবং নিজের জ্ঞান বৃদ্ধি করো।</p>
+  <div class="menu">
+   <button onclick="showPage('ai')">🤖 AI শিক্ষক</button>
+   <button onclick="showPage('about')">ℹ️ About</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>আমাদের সুবিধা</h2>
+  <p>📚 বিভিন্ন বিষয়ে প্রশ্নোত্তর</p>
+  <p>🤖 AI-এর মাধ্যমে শেখার সুযোগ</p>
+  <p>🌐 সহজ ও ব্যবহারবান্ধব ইন্টারফেস</p>
+ </div>
+</section>
+
+<section id="ai" class="page">
  <div class="card">
   <h2>AI শিক্ষককে প্রশ্ন করো</h2>
   <p>তোমার বিষয় নির্বাচন করে প্রশ্ন লিখো।</p>
@@ -114,61 +88,107 @@ footer{
   <label for="question">তোমার প্রশ্ন লিখো</label>
   <textarea id="question" placeholder="এখানে তোমার প্রশ্ন লেখো..."></textarea>
 
-  <button id="askButton" onclick="askAI()">প্রশ্ন পাঠাও</button>
-
+  <button class="full" id="askButton" onclick="askAI()">প্রশ্ন পাঠাও</button>
   <div id="answer">তোমার উত্তর এখানে দেখা যাবে।</div>
  </div>
-</main>
+</section>
+
+<section id="about" class="page">
+ <div class="card about">
+  <h2>MY AI SCHOOL</h2>
+  <p>AI-Powered Education Platform</p>
+  <p>শিক্ষাকে সহজ, আধুনিক ও প্রযুক্তিনির্ভর করাই আমাদের লক্ষ্য।</p>
+  <hr style="border-color:#263750">
+  <p>Founder &amp; CEO</p>
+  <div class="founder">Mohammad Bulbul Ahmed</div>
+  <p>Gazipur, Dhaka, Bangladesh</p>
+  <p class="small">Version 1.0.0</p>
+  <p class="small">© 2026 MY AI SCHOOL. All Rights Reserved.</p>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <div class="card">
+  <h2>Settings</h2>
+  <p>MY AI SCHOOL-এর সেটিংস</p>
+  <button class="full" onclick="showPage('about')">About MY AI SCHOOL</button>
+  <button class="full" onclick="showPage('home')">Home-এ ফিরে যাও</button>
+ </div>
+</section>
 
 <footer>
- <div>MY AI SCHOOL</div>
- <div>Founder &amp; CEO: Bulbul Ahmed</div>
- <div>Gazipur, Dhaka, Bangladesh</div>
- <div>© 2026 My AI School</div>
+ MY AI SCHOOL<br>
+ AI-Powered Education Platform
 </footer>
+
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">🏠 Home</button>
+ <button onclick="showPage('ai',this)">🤖 AI Teacher</button>
+ <button onclick="showPage('about',this)">ℹ️ About</button>
+ <button onclick="showPage('settings',this)">⚙️ Settings</button>
+</nav>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbxR751qCgeZHDRnFBdCRsS5GJqYiiitozSXN2k8cyMJV_PGI2S8IACUYGegW7YdRJapfw/exec";
 
+function showPage(page,button){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+ document.getElementById(page).classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ if(button){
+  button.classList.add("active");
+ }else{
+  const index={home:0,ai:1,about:2,settings:3}[page];
+  document.querySelectorAll("nav button")[index].classList.add("active");
+ }
+ window.scrollTo(0,0);
+}
+
 async function askAI(){
- const question = document.getElementById("question").value.trim();
- const subject = document.getElementById("subject").value;
- const answer = document.getElementById("answer");
- const button = document.getElementById("askButton");
+ const question=document.getElementById("question").value.trim();
+ const subject=document.getElementById("subject").value;
+ const answer=document.getElementById("answer");
+ const button=document.getElementById("askButton");
 
  if(!question){
-  answer.textContent = "আগে তোমার প্রশ্ন লিখো।";
+  answer.textContent="আগে তোমার প্রশ্ন লিখো।";
   return;
  }
 
- button.disabled = true;
- button.textContent = "উত্তর খোঁজা হচ্ছে...";
- answer.textContent = "AI শিক্ষক তোমার প্রশ্নের উত্তর তৈরি করছেন...";
+ button.disabled=true;
+ button.textContent="উত্তর খোঁজা হচ্ছে...";
+ answer.textContent="AI শিক্ষক তোমার প্রশ্নের উত্তর তৈরি করছেন...";
 
  try{
-  const response = await fetch(API_URL,{
+  const response=await fetch(API_URL,{
    method:"POST",
-   headers:{
-    "Content-Type":"text/plain;charset=utf-8"
-   },
+   headers:{"Content-Type":"text/plain;charset=utf-8"},
    body:JSON.stringify({
     question:"বিষয়: "+subject+"\nপ্রশ্ন: "+question
    })
   });
 
-  const data = await response.json();
+  const data=await response.json();
 
-  if(!response.ok || data.success === false){
+  if(!response.ok || data.success===false){
    throw new Error(data.error || "সার্ভার সমস্যা হয়েছে।");
   }
 
-  answer.textContent = data.answer || "উত্তর পাওয়া যায়নি।";
+  answer.textContent=data.answer || "উত্তর পাওয়া যায়নি।";
 
  }catch(error){
-  answer.textContent = "সমস্যা হয়েছে: "+error.message;
+  answer.textContent="সমস্যা হয়েছে: "+error.message;
  }finally{
-  button.disabled = false;
-  button.textContent = "প্রশ্ন পাঠাও";
+  button.disabled=false;
+  button.textContent="প্রশ্ন পাঠাও";
  }
 }
 </script>
