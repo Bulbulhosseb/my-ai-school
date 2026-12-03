@@ -2,154 +2,275 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d18">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
 <title>MY AI SCHOOL</title>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
-header{background:#101a2b;padding:22px;text-align:center;border-bottom:1px solid #263750}
-.logo{font-size:27px;font-weight:bold;color:#58b9ff}
-header p{color:#aabbd0;margin-bottom:0}
-main{max-width:750px;margin:20px auto;padding:15px;padding-bottom:100px}
-.card{background:#111d30;border:1px solid #263750;border-radius:16px;padding:20px;margin-bottom:16px}
-h2{color:#65c3ff;margin-top:0}
-p{color:#c5d2e2;line-height:1.7}
-label{display:block;margin:17px 0 8px}
-select,textarea{width:100%;padding:14px;border-radius:10px;border:1px solid #354963;background:#091322;color:white;font-size:16px}
-textarea{min-height:120px;resize:vertical}
-button{padding:14px;border:0;border-radius:10px;background:#1689e8;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6}
-.full{width:100%;margin-top:15px}
-#answer{margin-top:20px;padding:15px;background:#091322;border-radius:10px;border:1px solid #263750;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere;min-height:60px}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.menu button{background:#172b45;border:1px solid #354963}
-.page{display:none}
+:root{
+ --bg:#080d1c;--panel:#111b32;--cyan:#38d9ff;
+ --purple:#9270ff;--text:#f4f7ff;--muted:#9eacc8;
+}
+body{
+ margin:0;background:
+ radial-gradient(circle at 10% 0%,#192b55 0,transparent 35%),
+ radial-gradient(circle at 100% 30%,#25194b 0,transparent 32%),var(--bg);
+ color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+ padding:17px 18px;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid #293653;
+ background:#0c1428cc;backdrop-filter:blur(15px);
+ position:sticky;top:0;z-index:5;
+}
+.brand{
+ font-size:19px;font-weight:800;letter-spacing:1px;
+ background:linear-gradient(90deg,#42ddff,#a38aff);
+ -webkit-background-clip:text;color:transparent;
+}
+.header-icon{
+ width:38px;height:38px;border-radius:12px;
+ background:#192846;display:grid;place-items:center;font-size:19px;
+}
+main{max-width:720px;margin:auto;padding:17px 15px 95px}
+.page{display:none;animation:appear .25s ease}
 .page.active{display:block}
-.about{text-align:center}
-.founder{color:#58b9ff;font-size:19px;font-weight:bold}
-.small{font-size:13px;color:#91a3ba}
-nav{position:fixed;bottom:0;left:0;width:100%;display:flex;background:#101a2b;border-top:1px solid #263750;padding:9px 3px;z-index:10}
-nav button{flex:1;margin:0 3px;padding:12px 3px;background:transparent;color:#aabbd0;font-size:12px}
-nav button.active{color:#58b9ff;background:#172b45}
-footer{text-align:center;padding:20px;color:#91a3ba;font-size:13px;line-height:1.8}
+@keyframes appear{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.welcome{
+ padding:21px;border:1px solid #38517b;border-radius:19px;
+ background:linear-gradient(135deg,#142c50,#25204b);
+ position:relative;overflow:hidden;
+}
+.welcome:after{
+ content:"✦";position:absolute;right:20px;top:15px;
+ font-size:65px;color:#8b82ff;opacity:.2;
+}
+.greeting{color:var(--cyan);font-size:18px;font-weight:bold}
+.welcome h1{font-size:25px;margin:12px 0 7px}
+.welcome p{color:#c2cce2;font-size:14px;line-height:1.6;margin:0}
+.tag{
+ display:inline-block;margin-top:15px;padding:7px 11px;
+ border-radius:20px;background:#ffffff12;color:#a9eaff;
+ font-size:11px;letter-spacing:1px;
+}
+.section-title{font-size:17px;margin:23px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{
+ border:1px solid #344361;background:linear-gradient(145deg,#152440,#10172b);
+ border-radius:16px;padding:17px 14px;min-height:112px;
+ cursor:pointer;transition:.2s;color:white;text-align:left;
+}
+.tile:active{transform:scale(.97)}
+.tile .ico{
+ width:42px;height:42px;display:grid;place-items:center;
+ border-radius:13px;font-size:22px;margin-bottom:12px;
+ background:linear-gradient(135deg,#174b72,#44306f);
+}
+.tile strong{font-size:15px}
+.tile small{display:block;color:var(--muted);margin-top:6px;font-size:12px}
+.panel{
+ background:#111b32e8;border:1px solid #30405f;border-radius:17px;
+ padding:19px;margin-bottom:14px;box-shadow:0 12px 35px #0003;
+}
+h2{font-size:20px;margin:0 0 10px}
+p{color:#b9c6dd;line-height:1.7}
+label{display:block;margin:16px 0 8px;font-size:14px}
+select,textarea{
+ width:100%;padding:13px;background:#091426;color:white;
+ border:1px solid #354969;border-radius:11px;font-size:15px;outline:none;
+}
+textarea{min-height:115px;resize:vertical}
+select:focus,textarea:focus{border-color:var(--cyan)}
+.primary{
+ width:100%;padding:14px;border:0;border-radius:11px;color:#071322;
+ background:linear-gradient(90deg,#38d9ff,#9472ff);
+ font-size:16px;font-weight:bold;margin-top:15px;cursor:pointer;
+}
+.primary:disabled{opacity:.55}
+#answer{
+ margin-top:17px;padding:14px;min-height:55px;border:1px solid #30405f;
+ background:#091426;border-radius:12px;white-space:pre-wrap;
+ overflow-wrap:anywhere;line-height:1.7;color:#e3ecff;
+}
+.back{
+ background:#1a2944;border:1px solid #344969;color:#d8e8ff;
+ border-radius:10px;padding:9px 13px;margin-bottom:15px;cursor:pointer;
+}
+.about{text-align:center;padding:28px 18px}
+.about-logo{
+ width:75px;height:75px;margin:0 auto 16px;border-radius:23px;
+ display:grid;place-items:center;font-size:35px;
+ background:linear-gradient(135deg,#1b9bd0,#7553d9);
+ box-shadow:0 0 30px #4a8dff44;
+}
+.founder{color:var(--cyan);font-weight:bold;font-size:18px}
+.muted{color:var(--muted);font-size:12px}
+nav{
+ position:fixed;bottom:0;left:0;width:100%;display:flex;
+ justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+ background:#0d1629ee;backdrop-filter:blur(16px);
+ border-top:1px solid #293653;z-index:10;
+}
+nav button{
+ flex:1;background:transparent;border:0;color:#91a2c0;
+ font-size:11px;padding:7px 2px;cursor:pointer;
+}
+nav button span{display:block;font-size:19px;margin-bottom:4px}
+nav button.active{color:var(--cyan)}
+.status{font-size:12px;color:#75e4b0}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">MY AI SCHOOL</div>
- <p>তোমার AI শিক্ষাসঙ্গী</p>
+ <div class="brand">MY AI SCHOOL</div>
+ <div class="header-icon">✦</div>
 </header>
 
 <main>
-
 <section id="home" class="page active">
- <div class="card">
-  <h2>স্বাগতম MY AI SCHOOL-এ</h2>
-  <p>AI প্রযুক্তির সাহায্যে শেখো, জানো এবং নিজের জ্ঞান বৃদ্ধি করো।</p>
-  <div class="menu">
-   <button onclick="showPage('ai')">🤖 AI শিক্ষক</button>
-   <button onclick="showPage('about')">ℹ️ About</button>
-  </div>
+ <div class="welcome">
+  <div class="greeting">আসসালামু আলাইকুম</div>
+  <h1>স্বাগতম MY AI SCHOOL-এ</h1>
+  <p>তোমার AI শিক্ষাসঙ্গী প্রস্তুত। নতুন কিছু শেখা শুরু করো আজই।</p>
+  <div class="tag">✦ AI POWERED EDUCATION</div>
  </div>
 
- <div class="card">
-  <h2>আমাদের সুবিধা</h2>
-  <p>📚 বিভিন্ন বিষয়ে প্রশ্নোত্তর</p>
-  <p>🤖 AI-এর মাধ্যমে শেখার সুযোগ</p>
-  <p>🌐 সহজ ও ব্যবহারবান্ধব ইন্টারফেস</p>
+ <h3 class="section-title">তোমার শেখার জগৎ</h3>
+ <div class="grid">
+  <button class="tile" onclick="go('ai')">
+   <div class="ico">🤖</div><strong>AI Assistant</strong>
+   <small>AI শিক্ষককে প্রশ্ন করো</small>
+  </button>
+  <button class="tile" onclick="go('subjects')">
+   <div class="ico">📚</div><strong>Subjects</strong>
+   <small>বিভিন্ন বিষয় নির্বাচন</small>
+  </button>
+  <button class="tile" onclick="go('about')">
+   <div class="ico">🌐</div><strong>About Us</strong>
+   <small>আমাদের সম্পর্কে জানো</small>
+  </button>
+  <button class="tile" onclick="go('settings')">
+   <div class="ico">⚙️</div><strong>Settings</strong>
+   <small>অ্যাপের তথ্য ও সেটিংস</small>
+  </button>
+ </div>
+
+ <div class="panel" style="margin-top:17px">
+  <div class="status">● SYSTEM READY</div>
+  <h2 style="margin-top:10px">Learn with AI</h2>
+  <p style="font-size:13px;margin-bottom:0">প্রযুক্তির সাহায্যে জ্ঞান অর্জনের নতুন অভিজ্ঞতা।</p>
  </div>
 </section>
 
 <section id="ai" class="page">
- <div class="card">
-  <h2>AI শিক্ষককে প্রশ্ন করো</h2>
-  <p>তোমার বিষয় নির্বাচন করে প্রশ্ন লিখো।</p>
-
-  <label for="subject">বিষয় নির্বাচন করো</label>
+ <button class="back" onclick="go('home')">← Home</button>
+ <div class="panel">
+  <h2>🤖 AI Assistant</h2>
+  <p>তোমার প্রশ্ন লিখো। AI শিক্ষক উত্তর দেওয়ার চেষ্টা করবে।</p>
+  <label for="subject">বিষয় নির্বাচন</label>
   <select id="subject">
-   <option>সাধারণ জ্ঞান</option>
-   <option>বাংলা</option>
-   <option>ইংরেজি</option>
-   <option>গণিত</option>
-   <option>বিজ্ঞান</option>
-   <option>পদার্থবিজ্ঞান</option>
-   <option>রসায়ন</option>
-   <option>জীববিজ্ঞান</option>
-   <option>আইসিটি</option>
-   <option>ইতিহাস</option>
-   <option>ভূগোল</option>
-   <option>ব্যবসায় শিক্ষা</option>
+   <option>সাধারণ জ্ঞান</option><option>বাংলা</option>
+   <option>ইংরেজি</option><option>গণিত</option>
+   <option>বিজ্ঞান</option><option>পদার্থবিজ্ঞান</option>
+   <option>রসায়ন</option><option>জীববিজ্ঞান</option>
+   <option>আইসিটি</option><option>ইতিহাস</option>
+   <option>ভূগোল</option><option>ব্যবসায় শিক্ষা</option>
   </select>
+  <label for="question">তোমার প্রশ্ন</label>
+  <textarea id="question" placeholder="এখানে প্রশ্ন লিখো..."></textarea>
+  <button class="primary" id="askButton" onclick="askAI()">✦ প্রশ্ন পাঠাও</button>
+  <div id="answer">AI শিক্ষকের উত্তর এখানে দেখা যাবে।</div>
+ </div>
+</section>
 
-  <label for="question">তোমার প্রশ্ন লিখো</label>
-  <textarea id="question" placeholder="এখানে তোমার প্রশ্ন লেখো..."></textarea>
-
-  <button class="full" id="askButton" onclick="askAI()">প্রশ্ন পাঠাও</button>
-  <div id="answer">তোমার উত্তর এখানে দেখা যাবে।</div>
+<section id="subjects" class="page">
+ <button class="back" onclick="go('home')">← Home</button>
+ <h2>📚 Subjects</h2>
+ <p>তোমার পছন্দের বিষয় নির্বাচন করো।</p>
+ <div class="grid">
+  <button class="tile" onclick="selectSubject('বাংলা')"><div class="ico">📖</div><strong>বাংলা</strong></button>
+  <button class="tile" onclick="selectSubject('ইংরেজি')"><div class="ico">🔤</div><strong>ইংরেজি</strong></button>
+  <button class="tile" onclick="selectSubject('গণিত')"><div class="ico">➗</div><strong>গণিত</strong></button>
+  <button class="tile" onclick="selectSubject('বিজ্ঞান')"><div class="ico">🔬</div><strong>বিজ্ঞান</strong></button>
+  <button class="tile" onclick="selectSubject('আইসিটি')"><div class="ico">💻</div><strong>আইসিটি</strong></button>
+  <button class="tile" onclick="selectSubject('সাধারণ জ্ঞান')"><div class="ico">🌍</div><strong>সাধারণ জ্ঞান</strong></button>
+  <button class="tile" onclick="selectSubject('ইতিহাস')"><div class="ico">🏛️</div><strong>ইতিহাস</strong></button>
+  <button class="tile" onclick="selectSubject('ব্যবসায় শিক্ষা')"><div class="ico">📊</div><strong>ব্যবসায় শিক্ষা</strong></button>
  </div>
 </section>
 
 <section id="about" class="page">
- <div class="card about">
+ <button class="back" onclick="go('home')">← Home</button>
+ <div class="panel about">
+  <div class="about-logo">✦</div>
   <h2>MY AI SCHOOL</h2>
   <p>AI-Powered Education Platform</p>
   <p>শিক্ষাকে সহজ, আধুনিক ও প্রযুক্তিনির্ভর করাই আমাদের লক্ষ্য।</p>
-  <hr style="border-color:#263750">
-  <p>Founder &amp; CEO</p>
+  <hr style="border-color:#30405f;margin:23px 0">
+  <p>FOUNDER &amp; CEO</p>
   <div class="founder">Mohammad Bulbul Ahmed</div>
   <p>Gazipur, Dhaka, Bangladesh</p>
-  <p class="small">Version 1.0.0</p>
-  <p class="small">© 2026 MY AI SCHOOL. All Rights Reserved.</p>
+  <p class="muted">Version 1.0.0</p>
+  <p class="muted">© 2026 MY AI SCHOOL</p>
  </div>
 </section>
 
 <section id="settings" class="page">
- <div class="card">
-  <h2>Settings</h2>
-  <p>MY AI SCHOOL-এর সেটিংস</p>
-  <button class="full" onclick="showPage('about')">About MY AI SCHOOL</button>
-  <button class="full" onclick="showPage('home')">Home-এ ফিরে যাও</button>
+ <button class="back" onclick="go('home')">← Home</button>
+ <div class="panel">
+  <h2>⚙️ Settings</h2>
+  <p>MY AI SCHOOL অ্যাপের তথ্য।</p>
+  <button class="primary" onclick="go('about')">About MY AI SCHOOL</button>
+  <p class="muted">App Version: 1.0.0</p>
  </div>
 </section>
-
-<footer>
- MY AI SCHOOL<br>
- AI-Powered Education Platform
-</footer>
-
 </main>
 
 <nav>
- <button class="active" onclick="showPage('home',this)">🏠 Home</button>
- <button onclick="showPage('ai',this)">🤖 AI Teacher</button>
- <button onclick="showPage('about',this)">ℹ️ About</button>
- <button onclick="showPage('settings',this)">⚙️ Settings</button>
+ <button class="active" onclick="go('home')"><span>⌂</span>Home</button>
+ <button onclick="go('ai')"><span>✦</span>AI</button>
+ <button onclick="go('subjects')"><span>▤</span>Subjects</button>
+ <button onclick="go('about')"><span>ⓘ</span>About</button>
 </nav>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbxR751qCgeZHDRnFBdCRsS5GJqYiiitozSXN2k8cyMJV_PGI2S8IACUYGegW7YdRJapfw/exec";
 
-function showPage(page,button){
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
- document.getElementById(page).classList.add("active");
+let currentPage = "home";
 
- document.querySelectorAll("nav button").forEach(b=>{
-  b.classList.remove("active");
- });
-
- if(button){
-  button.classList.add("active");
- }else{
-  const index={home:0,ai:1,about:2,settings:3}[page];
-  document.querySelectorAll("nav button")[index].classList.add("active");
+function displayPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const selected=document.getElementById(page);
+ if(!selected)return;
+ selected.classList.add("active");
+ currentPage=page;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ const navIndex={home:0,ai:1,subjects:2,about:3};
+ if(navIndex[page]!==undefined){
+  document.querySelectorAll("nav button")[navIndex[page]].classList.add("active");
  }
  window.scrollTo(0,0);
+}
+
+function go(page){
+ if(page===currentPage)return;
+ history.pushState({page:page},"","#"+page);
+ displayPage(page);
+}
+
+window.addEventListener("popstate",function(){
+ const page=location.hash.replace("#","");
+ displayPage(document.getElementById(page)?page:"home");
+});
+
+function selectSubject(subject){
+ document.getElementById("subject").value=subject;
+ go("ai");
 }
 
 async function askAI(){
@@ -164,7 +285,7 @@ async function askAI(){
  }
 
  button.disabled=true;
- button.textContent="উত্তর খোঁজা হচ্ছে...";
+ button.textContent="উত্তর তৈরি হচ্ছে...";
  answer.textContent="AI শিক্ষক তোমার প্রশ্নের উত্তর তৈরি করছেন...";
 
  try{
@@ -177,21 +298,17 @@ async function askAI(){
   });
 
   const data=await response.json();
-
   if(!response.ok || data.success===false){
    throw new Error(data.error || "সার্ভার সমস্যা হয়েছে।");
   }
-
   answer.textContent=data.answer || "উত্তর পাওয়া যায়নি।";
-
  }catch(error){
   answer.textContent="সমস্যা হয়েছে: "+error.message;
  }finally{
   button.disabled=false;
-  button.textContent="প্রশ্ন পাঠাও";
+  button.textContent="✦ প্রশ্ন পাঠাও";
  }
 }
 </script>
-
 </body>
 </html>
