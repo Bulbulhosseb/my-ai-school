@@ -158,16 +158,20 @@ function speakText(text){
   alert("এই ডিভাইসে ভয়েস সুবিধা পাওয়া যাচ্ছে না।");
   return;
  }
- speechSynthesis.cancel();
+ const synth=window.speechSynthesis;
+ synth.cancel();
+
  const msg=new SpeechSynthesisUtterance(text);
  msg.lang="bn-BD";
  msg.rate=0.78;
  msg.pitch=1;
  msg.volume=1;
- const voices=speechSynthesis.getVoices();
+
+ const voices=synth.getVoices();
  const bnVoice=voices.find(v=>v.lang.toLowerCase().startsWith("bn"));
  if(bnVoice)msg.voice=bnVoice;
- speechSynthesis.speak(msg);
+
+ synth.speak(msg);
 }
 
 async function askAI(){
@@ -190,16 +194,16 @@ async function askAI(){
  }
 }
 
-/* TEXT-ONLY PICTURE BOOK */
+/* TEXT ONLY PICTURE BOOK */
 const categories={
  "বাংলা বর্ণমালা":[
  ["অ","অজগর"],["আ","আম"],["ই","ইঁদুর"],["ঈ","ঈগল"],
  ["উ","উট"],["ঋ","ঋষি"],["এ","একতারা"],["ঐ","ঐরাবত"],
  ["ও","ওল"],["ঔ","ঔষধ"],["ক","কলম"],["খ","খরগোশ"],
- ["গ","গরু"],["ঘ","ঘড়ি"],["ঙ","ঙকার"],["চ","চাঁদ"],
- ["ছ","ছাতা"],["জ","জাহাজ"],["ঝ","ঝর্ণা"],["ঞ","ঞ-ফলা"],
+ ["গ","গরু"],["ঘ","ঘড়ি"],["ঙ","ব্যাঙ"],["চ","চাঁদ"],
+ ["ছ","ছাতা"],["জ","জাহাজ"],["ঝ","ঝর্ণা"],["ঞ","জ্ঞানের কথা"],
  ["ট","টমেটো"],["ঠ","ঠেলাগাড়ি"],["ড","ডাব"],["ঢ","ঢাক"],
- ["ণ","ণত্ব বিধান"],["ত","তরমুজ"],["থ","থালা"],["দ","দোয়েল"],
+ ["ণ","হরিণ"],["ত","তরমুজ"],["থ","থালা"],["দ","দোয়েল"],
  ["ধ","ধান"],["ন","নৌকা"],["প","পাখি"],["ফ","ফুল"],
  ["ব","বই"],["ভ","ভালুক"],["ম","মাছ"],["য","যমুনা"],
  ["র","রথ"],["ল","লেবু"],["শ","শাপলা"],["ষ","ষাঁড়"],
@@ -233,40 +237,61 @@ const categories={
  ]
 };
 
+/* বাংলা বর্ণের সম্পূর্ণ শেখার বাক্য */
 const banglaLessons={
- "অ":"অ। অ-তে অজগর। অজগর একটি সাপ।",
- "আ":"আ। আ-তে আম। আম একটি মিষ্টি ফল।",
- "ই":"ই। ই-তে ইঁদুর। ইঁদুর একটি ছোট প্রাণী।",
- "ঈ":"ঈ। ঈ-তে ঈগল। ঈগল একটি বড় পাখি।",
- "উ":"উ। উ-তে উট। উট মরুভূমিতে থাকে।",
- "ঋ":"ঋ। ঋ-তে ঋষি।",
- "এ":"এ। এ-তে একতারা।",
- "ঐ":"ঐ। ঐ-তে ঐরাবত।",
- "ও":"ও। ও-তে ওল।",
- "ঔ":"ঔ। ঔ-তে ঔষধ।",
- "ক":"ক। ক-তে কলম।",
- "খ":"খ। খ-তে খরগোশ।",
- "গ":"গ। গ-তে গরু।",
- "ঘ":"ঘ। ঘ-তে ঘড়ি।",
- "চ":"চ। চ-তে চাঁদ।",
- "ছ":"ছ। ছ-তে ছাতা।",
- "জ":"জ। জ-তে জাহাজ।",
- "ঝ":"ঝ। ঝ-তে ঝর্ণা।",
- "ট":"ট। ট-তে টমেটো।",
- "ড":"ড। ড-তে ডাব।",
- "ত":"ত। ত-তে তরমুজ।",
- "দ":"দ। দ-তে দোয়েল।",
- "ন":"ন। ন-তে নৌকা।",
- "প":"প। প-তে পাখি।",
- "ফ":"ফ। ফ-তে ফুল।",
- "ব":"ব। ব-তে বই।",
- "ম":"ম। ম-তে মাছ।",
- "র":"র। র-তে রথ।",
- "ল":"ল। ল-তে লেবু।",
- "হ":"হ। হ-তে হাতি।"
+ "অ":"অ... অ-তে অজগর। অজগর একটি বড় সাপ।",
+ "আ":"আ... আ-তে আম। আম একটি মিষ্টি ফল।",
+ "ই":"ই... ই-তে ইঁদুর। ইঁদুর একটি ছোট প্রাণী।",
+ "ঈ":"ঈ... ঈ-তে ঈগল। ঈগল একটি বড় পাখি।",
+ "উ":"উ... উ-তে উট। উট মরুভূমিতে চলতে পারে।",
+ "ঋ":"ঋ... ঋ-তে ঋষি। ঋষি জ্ঞানী ব্যক্তি।",
+ "এ":"এ... এ-তে একতারা। একতারা একটি বাদ্যযন্ত্র।",
+ "ঐ":"ঐ... ঐ-তে ঐরাবত।",
+ "ও":"ও... ও-তে ওল। ওল একটি সবজি।",
+ "ঔ":"ঔ... ঔ-তে ঔষধ। ঔষধ আমাদের অসুস্থতায় কাজে লাগে।",
+ "ক":"ক... ক-তে কলম। কলম দিয়ে আমরা লিখি।",
+ "খ":"খ... খ-তে খরগোশ। খরগোশ একটি প্রাণী।",
+ "গ":"গ... গ-তে গরু। গরু আমাদের দুধ দেয়।",
+ "ঘ":"ঘ... ঘ-তে ঘড়ি। ঘড়ি দিয়ে আমরা সময় দেখি।",
+ "ঙ":"ঙ... ঙ বর্ণটি ব্যাঙ শব্দের মাঝে আছে।",
+ "চ":"চ... চ-তে চাঁদ। রাতে আকাশে চাঁদ দেখা যায়।",
+ "ছ":"ছ... ছ-তে ছাতা। বৃষ্টি হলে আমরা ছাতা ব্যবহার করি।",
+ "জ":"জ... জ-তে জাহাজ। জাহাজ পানিতে চলে।",
+ "ঝ":"ঝ... ঝ-তে ঝর্ণা। ঝর্ণা দিয়ে পানি পড়ে।",
+ "ঞ":"ঞ... ঞ বর্ণটি অনেক যুক্তবর্ণে ব্যবহৃত হয়।",
+ "ট":"ট... ট-তে টমেটো। টমেটো একটি সবজি।",
+ "ঠ":"ঠ... ঠ-তে ঠেলাগাড়ি। ঠেলাগাড়ি ঠেলে চালানো হয়।",
+ "ড":"ড... ড-তে ডাব। ডাবের পানি পান করা যায়।",
+ "ঢ":"ঢ... ঢ-তে ঢাক। ঢাক একটি বাদ্যযন্ত্র।",
+ "ণ":"ণ... ণ বর্ণটি হরিণ শব্দে আছে।",
+ "ত":"ত... ত-তে তরমুজ। তরমুজ একটি রসালো ফল।",
+ "থ":"থ... থ-তে থালা। থালায় আমরা খাবার খাই।",
+ "দ":"দ... দ-তে দোয়েল। দোয়েল বাংলাদেশের জাতীয় পাখি।",
+ "ধ":"ধ... ধ-তে ধান। ধান থেকে চাল পাওয়া যায়।",
+ "ন":"ন... ন-তে নৌকা। নৌকা দিয়ে নদী পার হওয়া যায়।",
+ "প":"প... প-তে পাখি। পাখি আকাশে উড়ে।",
+ "ফ":"ফ... ফ-তে ফুল। ফুল দেখতে সুন্দর।",
+ "ব":"ব... ব-তে বই। বই পড়ে আমরা জ্ঞান অর্জন করি।",
+ "ভ":"ভ... ভ-তে ভালুক। ভালুক একটি বন্য প্রাণী।",
+ "ম":"ম... ম-তে মাছ। মাছ পানিতে থাকে।",
+ "য":"য... য-তে যমুনা। যমুনা একটি নদীর নাম।",
+ "র":"র... র-তে রথ। রথ একটি যান।",
+ "ল":"ল... ল-তে লেবু। লেবু টক স্বাদের ফল।",
+ "শ":"শ... শ-তে শাপলা। শাপলা বাংলাদেশের জাতীয় ফুল।",
+ "ষ":"ষ... ষ-তে ষাঁড়। ষাঁড় একটি গৃহপালিত প্রাণী।",
+ "স":"স... স-তে সাপ। সাপ একটি সরীসৃপ প্রাণী।",
+ "হ":"হ... হ-তে হাতি। হাতি একটি বড় প্রাণী।",
+ "ড়":"ড় বর্ণটি আড়ং শব্দে আছে।",
+ "ঢ়":"ঢ় বর্ণটি আষাঢ় শব্দে আছে।",
+ "য়":"য় বর্ণটি খয়রাত শব্দে আছে।",
+ "ৎ":"ৎ বর্ণটি হঠাৎ শব্দে আছে।",
+ "ং":"ং-কে অনুস্বার বলা হয়। বাংলা শব্দে এটি ব্যবহৃত হয়।",
+ "ঃ":"ঃ-কে বিসর্গ বলা হয়।",
+ "ঁ":"ঁ-কে চন্দ্রবিন্দু বলা হয়। চাঁদ শব্দে এটি আছে।"
 };
 
 const categoryBox=document.getElementById("pictureCategories");
+
 Object.keys(categories).forEach(name=>{
  const div=document.createElement("div");
  div.className="tile";
@@ -278,48 +303,69 @@ Object.keys(categories).forEach(name=>{
 function showPictureCategory(name){
  document.getElementById("pictureContent").style.display="block";
  document.getElementById("categoryTitle").innerText=name;
+
  const box=document.getElementById("pictureItems");
  box.innerHTML="";
+
  categories[name].forEach(item=>{
   const div=document.createElement("div");
   div.className="tile";
-  div.innerHTML='<div class="picture-word">'+escapeHTML(item[0])+'</div><div>'+escapeHTML(item[1])+'</div>';
+
+  div.innerHTML=
+   '<div class="picture-word">'+escapeHTML(item[0])+'</div>'+
+   '<div>'+escapeHTML(item[1])+'</div>';
+
   div.onclick=()=>showPictureLesson(name,item);
   box.appendChild(div);
  });
+
  document.getElementById("pictureLesson").innerHTML="";
 }
 
 function showPictureLesson(category,item){
  let lesson="";
+
  if(category==="বাংলা বর্ণমালা"){
-  lesson=banglaLessons[item[0]]||item[0]+"। "+item[0]+"-তে "+item[1]+"।";
- }else if(category==="English Alphabet"){
-  lesson=item[0]+". "+item[0]+" for "+item[1]+".";
- }else if(category==="সংখ্যা"){
+  lesson=banglaLessons[item[0]]||
+   item[0]+"... "+item[0]+"-তে "+item[1]+"।";
+ }
+ else if(category==="English Alphabet"){
+  lesson=item[0]+"... "+item[0]+" for "+item[1]+".";
+ }
+ else if(category==="সংখ্যা"){
   lesson="সংখ্যা "+item[0]+"। কথায় "+item[1]+"।";
- }else if(category==="ফলমূল"){
+ }
+ else if(category==="ফলমূল"){
   lesson=item[1]+"। এটি একটি ফল।";
- }else{
+ }
+ else{
   lesson=item[1]+"। এটি একটি প্রাণী বা পাখি।";
  }
+
  const area=document.getElementById("pictureLesson");
  area.innerHTML="";
+
  const box=document.createElement("div");
  box.className="answer";
+
  const letter=document.createElement("div");
  letter.className="bigletter";
  letter.textContent=item[0];
+
  const word=document.createElement("h2");
  word.style.textAlign="center";
  word.textContent=item[1];
+
  const sentence=document.createElement("p");
  sentence.textContent=lesson;
+
  const btn=document.createElement("button");
  btn.textContent="শুনে শেখো";
  btn.onclick=()=>speakText(lesson);
+
  box.append(letter,word,sentence,btn);
  area.appendChild(box);
+
  saveHistory("Picture Book: "+item[0]+" "+item[1]);
 }
 
@@ -327,7 +373,9 @@ function showPictureLesson(category,item){
 function previewStudyImage(input){
  const file=input.files&&input.files[0];
  if(!file)return;
+
  window.selectedImageFile=file;
+
  const reader=new FileReader();
  reader.onload=e=>{
   const img=document.getElementById("imagePreview");
@@ -343,12 +391,15 @@ function saveHistory(text){
  h.unshift({text,time:new Date().toLocaleString("bn-BD")});
  localStorage.setItem("mySchoolHistory",JSON.stringify(h.slice(0,100)));
 }
+
 function loadHistory(){
  const h=JSON.parse(localStorage.getItem("mySchoolHistory")||"[]");
+
  document.getElementById("historyList").innerHTML=h.length?
  h.map(x=>'<div class="answer">'+escapeHTML(x.text)+'<br><span class="small">'+escapeHTML(x.time)+'</span></div>').join("")
  :"এখনো কোনো পড়ার ইতিহাস নেই।";
 }
+
 function clearHistory(){
  if(confirm("সব হিস্টোরি মুছে ফেলবে?")){
   localStorage.removeItem("mySchoolHistory");
@@ -359,27 +410,40 @@ function clearHistory(){
 /* NOTES */
 function saveNote(){
  const value=document.getElementById("noteInput").value.trim();
+
  if(!value)return alert("আগে নোট লেখো।");
+
  let notes=JSON.parse(localStorage.getItem("mySchoolNotes")||"[]");
  notes.unshift(value);
+
  localStorage.setItem("mySchoolNotes",JSON.stringify(notes));
  document.getElementById("noteInput").value="";
  loadNotes();
 }
+
 function loadNotes(){
  const notes=JSON.parse(localStorage.getItem("mySchoolNotes")||"[]");
+
  document.getElementById("notesList").innerHTML=notes.map((n,i)=>
  '<div class="answer">'+escapeHTML(n)+'<br><button class="secondary" onclick="deleteNote('+i+')">মুছুন</button></div>'
  ).join("");
 }
+
 function deleteNote(i){
  let notes=JSON.parse(localStorage.getItem("mySchoolNotes")||"[]");
  notes.splice(i,1);
  localStorage.setItem("mySchoolNotes",JSON.stringify(notes));
  loadNotes();
 }
+
 function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
 }
 
 /* PROFILE */
@@ -388,7 +452,9 @@ function saveProfile(){
  localStorage.setItem("mySchoolStudentName",name);
  document.getElementById("profileMessage").innerText="নাম সংরক্ষণ হয়েছে।";
 }
-document.getElementById("studentName").value=localStorage.getItem("mySchoolStudentName")||"";
+
+document.getElementById("studentName").value=
+ localStorage.getItem("mySchoolStudentName")||"";
 
 /* QUIZ */
 const quizData=[
@@ -398,24 +464,34 @@ const quizData=[
  {q:"২ এর পর কোন সংখ্যা?",o:["১","৪","৩"],a:"৩"},
  {q:"জাতীয় ফল কোনটি?",o:["আম","কাঁঠাল","কলা"],a:"কাঁঠাল"}
 ];
+
 let quizIndex=0;
+
 function renderQuiz(){
  const q=quizData[quizIndex];
+
  document.getElementById("quizQuestion").innerText=q.q;
  document.getElementById("quizResult").innerText="";
+
  document.getElementById("quizOptions").innerHTML=q.o.map(v=>
  '<button class="secondary" onclick="checkQuiz('+JSON.stringify(v).replace(/"/g,"&quot;")+')">'+v+'</button>'
  ).join("");
 }
+
 function checkQuiz(value){
  const correct=quizData[quizIndex].a;
- document.getElementById("quizResult").innerText=value===correct?"সঠিক উত্তর!":"আবার চেষ্টা করো। সঠিক উত্তর: "+correct;
+
+ document.getElementById("quizResult").innerText=
+ value===correct?"সঠিক উত্তর!":"আবার চেষ্টা করো। সঠিক উত্তর: "+correct;
+
  saveHistory("কুইজ: "+quizData[quizIndex].q+" উত্তর: "+value);
 }
+
 function nextQuiz(){
  quizIndex=(quizIndex+1)%quizData.length;
  renderQuiz();
 }
+
 renderQuiz();
 </script>
 
@@ -442,12 +518,19 @@ try{
   const file=window.selectedImageFile||
    document.getElementById("cameraImage").files[0]||
    document.getElementById("galleryImage").files[0];
+
   const status=document.getElementById("imageStatus");
   const output=document.getElementById("imageAnswer");
-  if(!file){alert("আগে একটি ছবি নির্বাচন করো।");return;}
+
+  if(!file){
+   alert("আগে একটি ছবি নির্বাচন করো।");
+   return;
+  }
+
   status.innerText="ছবি বিশ্লেষণ করা হচ্ছে...";
   output.style.display="block";
   output.innerText="একটু অপেক্ষা করো...";
+
   try{
    const base64=await new Promise((resolve,reject)=>{
     const reader=new FileReader();
@@ -455,28 +538,33 @@ try{
     reader.onerror=reject;
     reader.readAsDataURL(file);
    });
+
    const prompt=`তুমি MY AI SCHOOL-এর একজন বন্ধুসুলভ বাংলা শিক্ষক।
 ছবিটি ভালোভাবে দেখো এবং শিক্ষার্থীকে সহজ বাংলায় শেখাও।
 বাংলা বর্ণ থাকলে অক্ষরটি আলাদা করে বলবে এবং উদাহরণ দেবে।
-যেমন: আ। আ-তে আম। আম একটি মিষ্টি ফল।
+যেমন: আ... আ-তে আম। আম একটি মিষ্টি ফল।
 শুধু আম আম বলবে না। অক্ষরের উচ্চারণ, শব্দ এবং ছোট বাক্য শেখাবে।
 অঙ্ক থাকলে ধাপে ধাপে বুঝিয়ে দেবে।
 ইংরেজি থাকলে সহজ বাংলায় অর্থ ও উচ্চারণ বোঝাবে।
 উত্তরটি ছোট ছোট পরিষ্কার বাক্যে দাও।`;
+
    const result=await model.generateContent([
     {inlineData:{data:base64,mimeType:file.type||"image/jpeg"}},
     {text:prompt}
    ]);
+
    const answer=result.response.text();
    output.innerText=answer;
    status.innerText="পড়া তৈরি হয়েছে।";
    saveHistory("AI ছবি টিউটর");
+
   }catch(error){
    output.innerText="ছবি বিশ্লেষণ করা যায়নি। Firebase AI সেটিংস, ইন্টারনেট এবং মডেল চালু আছে কি না পরীক্ষা করো।";
    status.innerText="সমস্যা হয়েছে।";
    console.error(error);
   }
  };
+
 }catch(error){
  console.error("Firebase initialization error:",error);
  window.analyzeStudyImage=async()=>alert("Firebase AI চালু করা যায়নি। Firebase সেটিংস পরীক্ষা করো।");
