@@ -65,6 +65,68 @@ nav button.active{color:var(--blue);background:#eef2ff}
 .nav-icon{display:block;font-size:19px;margin-bottom:4px}
 @media(max-width:360px){main{padding:12px 11px 105px}.grid{gap:8px}.tile{padding:13px 10px}.welcome{padding:19px}}
 </style>
+
+<style id="premium-refresh">
+/* MY AI SCHOOL — premium visual refresh */
+:root{
+ --blue:#3157d5;--blue2:#5379f5;--purple:#7651d8;
+ --ink:#17223b;--muted:#77829a;--line:#e5e9f3;--bg:#f4f6fc;
+ --shadow:0 14px 34px rgba(29,45,92,.09);
+}
+body{background:linear-gradient(145deg,#f7f8fd 0%,#eef2fb 55%,#f7f5ff 100%);color:var(--ink)}
+header{background:rgba(255,255,255,.9);border-bottom:1px solid rgba(220,226,241,.9);box-shadow:0 5px 24px rgba(30,45,90,.045)}
+.brand{background:linear-gradient(100deg,#2349bd 0%,#6750d4 55%,#168ca8 100%);-webkit-background-clip:text;background-clip:text}
+.badge{color:#4d45b8;background:linear-gradient(120deg,#f0efff,#e9f4ff);border-color:#e1e2fb}
+main{max-width:820px;padding:18px 15px 120px}
+.welcome{background:linear-gradient(120deg,#eaf0ff 0%,#f1edff 58%,#e9f8fb 100%);border:1px solid #dfe6fb;box-shadow:0 16px 36px rgba(57,75,150,.10)}
+.welcome h2{color:#294bb4}
+.tile,.card,.item-row{border:1px solid rgba(224,230,244,.95);box-shadow:0 12px 30px rgba(37,51,93,.065);border-radius:22px}
+.tile{background:linear-gradient(145deg,#fff 0%,#fbfcff 100%);transition:transform .18s,box-shadow .18s}
+.tile:active{transform:translateY(1px) scale(.985)}
+.tile-icon{background:linear-gradient(135deg,#e6edff,#eee8ff 65%,#e5f7fa);color:#4058c8}
+button{background:linear-gradient(110deg,#3157d5,#6551d4 72%,#237fba);box-shadow:0 8px 18px rgba(62,79,183,.22);border-radius:14px}
+button.secondary{background:#edf0ff;color:#4054bd;border:1px solid #e0e5ff}
+button.light{background:#f1f4fa;color:#4e5a73;border:1px solid #e5eaf3}
+input,textarea,select{border:1px solid #e0e6f2;border-radius:15px;background:#fff}
+input:focus,textarea:focus,select:focus{border-color:#7889ed;box-shadow:0 0 0 4px rgba(104,119,231,.12)}
+/* Larger study conversation area */
+#study{min-height:calc(100dvh - 150px)}
+#study>.card{padding:14px;background:linear-gradient(150deg,#fff 0%,#fbfcff 100%);border:1px solid #dfe5f3;box-shadow:0 16px 38px rgba(35,51,99,.09)}
+.chatbox{
+ min-height:clamp(390px,58vh,650px);
+ max-height:68vh;
+ padding:16px;
+ margin:0 0 14px;
+ border-radius:21px;
+ border:1px solid #e0e6f5;
+ background:
+  radial-gradient(circle at 100% 0%,rgba(116,101,220,.07),transparent 35%),
+  linear-gradient(150deg,#f8faff,#f5f6ff 60%,#f2f8fc);
+ scroll-behavior:smooth;
+}
+.msg{max-width:94%;padding:14px 16px;border-radius:18px;font-size:15px;line-height:1.85;box-shadow:0 4px 12px rgba(34,49,94,.045)}
+.msg.teacher{background:#fff;border:1px solid #e5e9f4;border-top-left-radius:6px}
+.msg.student{background:linear-gradient(120deg,#e7edff,#eeeaff);border:1px solid #dce3ff;border-top-right-radius:6px}
+.msg-label{font-size:11px;color:#6e79a0;letter-spacing:.2px}
+.chat-compose{padding:13px;background:rgba(255,255,255,.97);border:1px solid #dfe5f2;border-radius:20px;box-shadow:0 10px 26px rgba(39,54,103,.08)}
+.chat-compose textarea{min-height:118px;padding:12px 10px;font-size:16px;line-height:1.75;color:#1b2742}
+.chat-compose textarea::placeholder{color:#98a2b7}
+.compose-actions{padding-top:8px;border-top:1px solid #eef1f7}
+.compose-actions .small{font-size:11px;color:#8791a7}
+.compose-actions button{padding:12px 19px;font-size:13px}
+#study>.card>button.light{margin-top:12px}
+.answer{background:linear-gradient(135deg,#f0f4ff,#f5f0ff);border-color:#e1e5fb}
+nav{background:rgba(255,255,255,.94);border-top:1px solid #e2e7f1;box-shadow:0 -8px 24px rgba(33,48,91,.06)}
+nav button.active{background:linear-gradient(120deg,#edf1ff,#f0edff);color:#3c52c4}
+@media(max-width:480px){
+ main{padding-left:12px;padding-right:12px}
+ #study>.card{padding:10px}
+ .chatbox{min-height:clamp(390px,57vh,620px);padding:12px}
+ .chat-compose textarea{min-height:125px;font-size:16px}
+ .msg{max-width:97%;font-size:14px}
+}
+</style>
+
 </head>
 <body>
 <header><div><div class="brand">MY AI SCHOOL</div><div class="header-small">Learn Smart. Learn Better.</div></div><span class="badge">AI LEARNING</span></header>
@@ -225,4 +287,4 @@ window.fileToBase64=fileToBase64;
 updateProfile();showPictureCategory();initStudyChat();
 </script>
 </body>
-</html>
+  </html>
