@@ -1,28 +1,45 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
- <link rel="manifest" href="/my-ai-school/manifest.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="/my-ai-school/manifest.json">
 <title>MY AI SCHOOL</title>
 
 <style>
 *{box-sizing:border-box}
-:root{--blue:#246BFD;--bg:#F5F8FF;--text:#17243A;--muted:#718096;--border:#E7EDF6}
-body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text)}
-button,input,textarea,select{font:inherit}
+:root{
+--blue:#246BFD;--bg:#F5F8FF;--text:#17243A;
+--muted:#718096;--border:#E7EDF6;--purple:#8155E8
+}
+body{
+margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;
+background:var(--bg);color:var(--text)
+}
+button,input,textarea{font:inherit}
 button{cursor:pointer;border:0}
 .app{max-width:600px;min-height:100vh;margin:auto;padding-bottom:85px}
-.header{position:sticky;top:0;z-index:10;background:white;padding:13px 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.header{
+position:sticky;top:0;z-index:10;background:white;
+padding:13px 17px;display:flex;align-items:center;
+justify-content:space-between;border-bottom:1px solid var(--border)
+}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#246BFD,#8155E8);display:grid;place-items:center;color:white;font-size:22px}
+.logo{
+width:42px;height:42px;border-radius:14px;
+background:linear-gradient(135deg,#246BFD,#8155E8);
+display:grid;place-items:center;color:white;font-size:22px
+}
 .brand h2{font-size:17px;margin:0}
 .brand small{font-size:11px;color:var(--muted)}
 .icon-btn{width:40px;height:40px;border-radius:13px;background:#F1F5FF;color:var(--blue);font-size:19px}
 .page{display:none;padding:17px}
 .page.active{display:block}
-.welcome{background:linear-gradient(125deg,#246BFD,#735AF4);color:white;border-radius:22px;padding:22px}
+.welcome{
+background:linear-gradient(125deg,#246BFD,#735AF4);
+color:white;border-radius:22px;padding:22px
+}
 .welcome h2{font-size:21px;margin:0 0 8px}
 .welcome p{font-size:13px;line-height:1.7;margin:0 0 16px;color:#EDF2FF}
 .primary{background:var(--blue);color:white;padding:13px 17px;border-radius:12px;font-weight:bold}
@@ -30,7 +47,6 @@ button{cursor:pointer;border:0}
 .full{width:100%;margin-top:13px}
 .section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
 .section-title h3{font-size:16px;margin:0}
-.section-title button{background:none;color:var(--blue)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
 .card{background:white;border:1px solid var(--border);border-radius:16px;padding:15px}
 .feature{text-align:left;min-height:110px}
@@ -48,9 +64,9 @@ button{cursor:pointer;border:0}
 .subject b{font-size:13px}
 .subject.selected{border:2px solid var(--blue);background:#F0F5FF}
 label{font-size:13px;font-weight:bold;display:block;margin:15px 0 7px}
-input,textarea,select{width:100%;padding:13px;border:1px solid #DDE5F1;border-radius:12px;background:white;outline:none;color:var(--text)}
+input,textarea{width:100%;padding:13px;border:1px solid #DDE5F1;border-radius:12px;background:white;outline:none;color:var(--text)}
 textarea{min-height:100px;resize:vertical}
-input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+input:focus,textarea:focus{border-color:var(--blue)}
 .answer{margin-top:15px;background:white;border:1px solid var(--border);border-radius:15px;padding:15px;line-height:1.8;white-space:pre-wrap;font-size:14px;overflow-wrap:anywhere}
 .loading{color:var(--blue);font-size:13px;margin-top:12px}
 .list-item{background:white;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;overflow-wrap:anywhere}
@@ -61,7 +77,21 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue)}
 .option{display:block;background:white;border:1px solid var(--border);border-radius:12px;padding:12px;margin:9px 0;font-size:13px;line-height:1.5}
 .option input{width:auto;margin-right:8px}
 .empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
-.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:600px;background:white;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:20}
+.voice-row{display:flex;gap:10px;margin-top:10px}
+.voice-btn{
+flex:1;padding:13px 8px;border-radius:12px;
+background:#EAF1FF;color:#246BFD;font-weight:bold;
+border:1px solid #DCE7FF;font-size:13px
+}
+.voice-btn:disabled{opacity:.5}
+.voice-status{margin-top:9px;font-size:12px;color:var(--blue)}
+.bottom-nav{
+position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+width:100%;max-width:600px;background:white;
+border-top:1px solid var(--border);
+display:grid;grid-template-columns:repeat(4,1fr);
+padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:20
+}
 .nav-btn{background:none;color:#8793A6;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .nav-btn span{font-size:21px}
 .nav-btn.active{color:var(--blue);font-weight:bold}
@@ -125,11 +155,19 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 <!-- STUDY -->
 <section id="study" class="page">
  <h3>📚 AI Study Tutor</h3>
- <p class="muted">প্রথমে বিষয় নির্বাচন করো, তারপর তোমার প্রশ্ন লেখো।</p>
+ <p class="muted">বিষয় নির্বাচন করো, প্রশ্ন লেখো অথবা মুখে বলো।</p>
  <label>বিষয় নির্বাচন</label>
  <div class="subject-list" id="subjectList"></div>
+
  <label>তোমার প্রশ্ন</label>
- <textarea id="studyQuestion" placeholder="যেমন: উদ্ভিদ কীভাবে খাদ্য তৈরি করে?"></textarea>
+ <textarea id="studyQuestion" placeholder="তোমার প্রশ্ন লিখো অথবা মাইক্রোফোনে বলো..."></textarea>
+
+ <div class="voice-row">
+  <button class="voice-btn" id="micButton" onclick="startVoiceInput()">🎤 মুখে প্রশ্ন বলো</button>
+  <button class="voice-btn" onclick="stopAllVoice()">⏹️ ভয়েস বন্ধ</button>
+ </div>
+ <div id="voiceStatus" class="voice-status"></div>
+
  <button class="primary full" id="askButton" onclick="askStudy()">🤖 AI-কে প্রশ্ন করো</button>
  <div id="loading" class="loading"></div>
  <div id="answerBox"></div>
@@ -141,7 +179,7 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
  <h3>🧠 Quiz Competition</h3>
  <p class="muted">প্রশ্নের সঠিক উত্তর নির্বাচন করো।</p>
  <div class="card" id="quizArea"></div>
- <button class="primary full" id="quizSubmit" onclick="submitQuiz()">ফলাফল দেখো</button>
+ <button class="primary full" onclick="submitQuiz()">ফলাফল দেখো</button>
  <div id="quizResult"></div>
  <button class="primary full" onclick="startQuiz()" style="background:#EDF3FF;color:#246BFD">নতুন কুইজ শুরু করো</button>
 </section>
@@ -192,6 +230,7 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
   <input id="newName" placeholder="নতুন নাম">
   <button class="primary full" onclick="changeName()">নাম আপডেট করো</button>
  </div>
+ <button class="primary full" onclick="showPage('progress')" style="background:#EDF3FF;color:#246BFD">আমার অগ্রগতি</button>
  <button class="primary full" onclick="showPage('about')" style="background:#EDF3FF;color:#246BFD">About MY AI SCHOOL</button>
 </section>
 
@@ -204,7 +243,7 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
   <p class="muted" style="text-align:center">Smart Learning Platform</p>
   <hr>
   <b>আমাদের সুবিধা</b>
-  <p class="muted">📚 AI Study Tutor<br>🧠 Quiz Competition<br>📝 Personal Notes<br>📖 Study History<br>📊 Learning Progress</p>
+  <p class="muted">📚 AI Study Tutor<br>🎤 Voice Input<br>🔊 Voice Output<br>🧠 Quiz Competition<br>📝 Personal Notes<br>📖 Study History<br>📊 Learning Progress</p>
   <hr>
   <b>প্রতিষ্ঠাতা</b>
   <p>Mohammad Bulbul Ahmed</p>
@@ -225,21 +264,25 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 </div>
 
 <script>
-/* BACKEND CONNECTION */
-const API_URL = "https://script.google.com/macros/s/AKfycbxR751qCgeZHDRnFBdCRsS5GJqYiiitozSXN2k8cyMJV_PGI2S8IACUYGegW7YdRJapfw/exec";
+/* BACKEND */
+const API_URL="https://script.google.com/macros/s/AKfycbxR751qCgeZHDRnFBdCRsS5GJqYiiitozSXN2k8cyMJV_PGI2S8IACUYGegW7YdRJapfw/exec";
 
 /* STORAGE */
-const getData = key => {
- try{return JSON.parse(localStorage.getItem(key)) || []}
+const getData=key=>{
+ try{return JSON.parse(localStorage.getItem(key))||[]}
  catch(e){return []}
 };
-const saveData = (key,data) => localStorage.setItem(key,JSON.stringify(data));
+const saveData=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
 
-let userName = localStorage.getItem("myaischool_name") || "";
-let selectedSubject = "বাংলা";
-let currentQuiz = [];
+let userName=localStorage.getItem("myaischool_name")||"";
+let selectedSubject="বাংলা";
+let currentQuiz=[];
+let currentAnswer="";
+let recognition=null;
+let isListening=false;
+let voicesList=[];
 
-const subjects = [
+const subjects=[
  ["বাংলা","📖"],["English","🔤"],["গণিত","➗"],
  ["সাধারণ বিজ্ঞান","🔬"],["পদার্থবিজ্ঞান","⚛️"],
  ["রসায়ন","🧪"],["জীববিজ্ঞান","🧬"],
@@ -258,6 +301,7 @@ function login(){
 }
 
 function showPage(id){
+ stopAllVoice();
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  const page=document.getElementById(id);
  if(page)page.classList.add("active");
@@ -272,7 +316,7 @@ function showPage(id){
  if(id==="history")renderHistory();
  if(id==="progress")renderProgress();
  if(id==="profile")renderProfile();
- if(id==="quiz" && !currentQuiz.length)startQuiz();
+ if(id==="quiz"&&!currentQuiz.length)startQuiz();
  window.scrollTo(0,0);
 }
 
@@ -292,18 +336,99 @@ function renderSubjects(){
   const icon=document.createElement("span");icon.textContent=emoji;
   const title=document.createElement("b");title.textContent=name;
   btn.append(icon,title);
-  btn.onclick=()=>{
-   selectedSubject=name;
-   renderSubjects();
-  };
+  btn.onclick=()=>{selectedSubject=name;renderSubjects()};
   box.appendChild(btn);
  });
+}
+
+/* VOICE INPUT */
+function startVoiceInput(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  document.getElementById("voiceStatus").textContent="এই Android WebView-তে Voice Input সমর্থিত নয়। Chrome-এ চেষ্টা করো।";
+  return;
+ }
+ if(isListening&&recognition){recognition.stop();return}
+
+ recognition=new SpeechRecognition();
+ recognition.lang="bn-BD";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+
+ const mic=document.getElementById("micButton");
+ const status=document.getElementById("voiceStatus");
+
+ recognition.onstart=()=>{
+  isListening=true;
+  mic.textContent="⏹️ বলা বন্ধ করো";
+  status.textContent="🎤 শুনছি... এখন প্রশ্ন বলো।";
+ };
+ recognition.onresult=event=>{
+  const spoken=event.results[0][0].transcript;
+  document.getElementById("studyQuestion").value=spoken;
+  status.textContent="✅ তোমার কথা লেখায় রূপান্তর হয়েছে।";
+ };
+ recognition.onerror=event=>{
+  status.textContent="ভয়েস সমস্যা: "+event.error;
+ };
+ recognition.onend=()=>{
+  isListening=false;
+  mic.textContent="🎤 মুখে প্রশ্ন বলো";
+ };
+ try{recognition.start()}
+ catch(e){status.textContent="মাইক্রোফোন চালু করা যায়নি। আবার চেষ্টা করো।"}
+}
+
+/* VOICE OUTPUT */
+function loadVoices(){
+ if(!("speechSynthesis" in window))return;
+ voicesList=speechSynthesis.getVoices();
+}
+if("speechSynthesis" in window){
+ loadVoices();
+ speechSynthesis.onvoiceschanged=loadVoices;
+}
+
+function speakAnswer(){
+ if(!currentAnswer){alert("আগে AI-এর উত্তর নাও।");return}
+ if(!("speechSynthesis" in window)){
+  alert("এই ডিভাইসে Voice Output সমর্থিত নয়।");
+  return;
+ }
+
+ speechSynthesis.cancel();
+ const speech=new SpeechSynthesisUtterance(currentAnswer);
+ speech.lang="bn-BD";
+ speech.rate=0.9;
+ speech.pitch=1;
+
+ const banglaVoice=voicesList.find(v=>v.lang.toLowerCase().startsWith("bn"));
+ if(banglaVoice)speech.voice=banglaVoice;
+
+ speechSynthesis.speak(speech);
+ document.getElementById("voiceStatus").textContent="🔊 AI-এর উত্তর শোনা হচ্ছে...";
+ speech.onend=()=>{
+  document.getElementById("voiceStatus").textContent="উত্তর শোনা শেষ হয়েছে।";
+ };
+ speech.onerror=()=>{
+  document.getElementById("voiceStatus").textContent="ভয়েস চালানো যায়নি। ফোনের Text-to-Speech সেটিংস পরীক্ষা করো।";
+ };
+}
+
+function stopAllVoice(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ if(recognition&&isListening)recognition.stop();
+ isListening=false;
+ const mic=document.getElementById("micButton");
+ if(mic)mic.textContent="🎤 মুখে প্রশ্ন বলো";
 }
 
 /* AI STUDY */
 async function askStudy(){
  const question=document.getElementById("studyQuestion").value.trim();
- if(!question){alert("তোমার প্রশ্ন লিখো");return}
+ if(!question){alert("তোমার প্রশ্ন লিখো বা মুখে বলো");return}
+
+ stopAllVoice();
  const button=document.getElementById("askButton");
  const loading=document.getElementById("loading");
  const answerBox=document.getElementById("answerBox");
@@ -314,20 +439,15 @@ async function askStudy(){
  answerBox.innerHTML="";
 
  try{
-  const prompt=
-   "তুমি MY AI SCHOOL-এর একজন শিক্ষাসহায়ক শিক্ষক। "+
-   "বিষয়: "+selectedSubject+
-   "। শিক্ষার্থীর প্রশ্ন: "+question+
-   "। সহজ ও শুদ্ধ বাংলায় ধাপে ধাপে বুঝিয়ে উত্তর দাও। প্রয়োজন হলে উদাহরণ দাও।";
+  const prompt="তুমি MY AI SCHOOL-এর একজন শিক্ষাসহায়ক শিক্ষক। বিষয়: "+selectedSubject+
+  "। শিক্ষার্থীর প্রশ্ন: "+question+
+  "। সহজ ও শুদ্ধ বাংলায় ধাপে ধাপে বুঝিয়ে উত্তর দাও। প্রয়োজন হলে উদাহরণ দাও।";
 
   const response=await fetch(API_URL,{
    method:"POST",
    headers:{"Content-Type":"text/plain;charset=utf-8"},
    body:JSON.stringify({
-    message:prompt,
-    prompt:prompt,
-    question:question,
-    text:prompt
+    message:prompt,prompt:prompt,question:question,text:prompt
    })
   });
 
@@ -336,29 +456,48 @@ async function askStudy(){
   const answer=typeof data==="string"?data:
    (data.reply||data.answer||data.response||data.message||data.result||"উত্তর পাওয়া যায়নি।");
 
+  currentAnswer=String(answer);
+
   const history=getData("myaischool_history");
   history.unshift({
    subject:selectedSubject,
    question:question,
-   answer:String(answer),
+   answer:currentAnswer,
    date:new Date().toLocaleString("bn-BD")
   });
   saveData("myaischool_history",history);
 
   const result=document.createElement("div");
   result.className="answer";
+
   const heading=document.createElement("h4");
   heading.textContent="🤖 AI-এর উত্তর";
+
   const content=document.createElement("div");
-  content.textContent=String(answer);
-  result.append(heading,content);
+  content.textContent=currentAnswer;
+
+  const controls=document.createElement("div");
+  controls.className="voice-row";
+
+  const speak=document.createElement("button");
+  speak.className="voice-btn";
+  speak.textContent="🔊 উত্তর শুনুন";
+  speak.onclick=speakAnswer;
+
+  const stop=document.createElement("button");
+  stop.className="voice-btn";
+  stop.textContent="⏹️ বন্ধ করুন";
+  stop.onclick=stopAllVoice;
+
+  controls.append(speak,stop);
+  result.append(heading,content,controls);
   answerBox.appendChild(result);
   updateDashboard();
 
  }catch(error){
   const msg=document.createElement("div");
   msg.className="answer";
-  msg.textContent="দুঃখিত! উত্তর পাওয়া যায়নি। ইন্টারনেট সংযোগ ও Apps Script Backend পরীক্ষা করো। বিস্তারিত: "+error.message;
+  msg.textContent="দুঃখিত! উত্তর পাওয়া যায়নি। ইন্টারনেট ও Apps Script Backend পরীক্ষা করো। "+error.message;
   answerBox.appendChild(msg);
  }finally{
   button.disabled=false;
@@ -374,26 +513,19 @@ function renderHistory(){
  box.innerHTML="";
  if(!data.length){box.innerHTML='<div class="empty">এখনো কোনো পড়াশোনার ইতিহাস নেই।</div>';return}
  data.forEach(item=>{
-  const div=document.createElement("div");
-  div.className="list-item";
-  const title=document.createElement("b");
-  title.textContent="📚 "+item.subject;
-  const date=document.createElement("small");
-  date.textContent=item.date||"";
-  const q=document.createElement("p");
-  q.textContent="প্রশ্ন: "+item.question;
-  const a=document.createElement("p");
-  a.textContent="উত্তর: "+item.answer;
-  div.append(title,date,q,a);
-  box.appendChild(div);
+  const div=document.createElement("div");div.className="list-item";
+  const title=document.createElement("b");title.textContent="📚 "+item.subject;
+  const date=document.createElement("small");date.textContent=item.date||"";
+  const q=document.createElement("p");q.textContent="প্রশ্ন: "+item.question;
+  const a=document.createElement("p");a.textContent="উত্তর: "+item.answer;
+  div.append(title,date,q,a);box.appendChild(div);
  });
 }
 
 function clearHistory(){
  if(!confirm("সব পড়াশোনার History মুছে ফেলবে?"))return;
  saveData("myaischool_history",[]);
- renderHistory();
- updateDashboard();
+ renderHistory();updateDashboard();
 }
 
 /* NOTES */
@@ -406,8 +538,7 @@ function saveNote(){
  saveData("myaischool_notes",notes);
  document.getElementById("noteTitle").value="";
  document.getElementById("noteText").value="";
- renderNotes();
- updateDashboard();
+ renderNotes();updateDashboard();
  alert("নোট সংরক্ষণ হয়েছে");
 }
 
@@ -452,12 +583,10 @@ function startQuiz(){
  document.getElementById("quizResult").innerHTML="";
  currentQuiz.forEach((q,i)=>{
   const wrap=document.createElement("div");
-  const title=document.createElement("b");
-  title.textContent=(i+1)+". "+q.q;
+  const title=document.createElement("b");title.textContent=(i+1)+". "+q.q;
   wrap.appendChild(title);
   q.o.forEach((option,j)=>{
-   const label=document.createElement("label");
-   label.className="option";
+   const label=document.createElement("label");label.className="option";
    const radio=document.createElement("input");
    radio.type="radio";radio.name="quiz"+i;radio.value=j;
    label.append(radio,document.createTextNode(option));
@@ -480,13 +609,14 @@ function submitQuiz(){
  results.unshift({score,total:currentQuiz.length,percent,date:new Date().toLocaleString("bn-BD")});
  saveData("myaischool_quiz_results",results);
 
- document.getElementById("quizResult").innerHTML="";
+ const box=document.getElementById("quizResult");
+ box.innerHTML="";
  const result=document.createElement("div");result.className="answer";
  const heading=document.createElement("h3");heading.textContent="তোমার ফলাফল";
  const detail=document.createElement("p");detail.textContent="সঠিক উত্তর: "+score+" / "+currentQuiz.length+" ("+percent+"%)";
- const message=document.createElement("p");message.textContent=percent>=80?"চমৎকার! তোমার প্রস্তুতি ভালো।":percent>=50?"ভালো চেষ্টা! আরও অনুশীলন করো।":"চর্চা চালিয়ে যাও, তুমি পারবে।";
- result.append(heading,detail,message);
- document.getElementById("quizResult").appendChild(result);
+ const message=document.createElement("p");
+ message.textContent=percent>=80?"চমৎকার! তোমার প্রস্তুতি ভালো।":percent>=50?"ভালো চেষ্টা! আরও অনুশীলন করো।":"চর্চা চালিয়ে যাও, তুমি পারবে।";
+ result.append(heading,detail,message);box.appendChild(result);
  updateDashboard();
 }
 
@@ -498,8 +628,7 @@ function renderProgress(){
  document.getElementById("pStudy").textContent=history.length;
  document.getElementById("pQuiz").textContent=results.length;
  document.getElementById("pBest").textContent=best+"%";
- const box=document.getElementById("quizHistory");
- box.innerHTML="";
+ const box=document.getElementById("quizHistory");box.innerHTML="";
  if(!results.length){box.innerHTML='<div class="empty">এখনো কুইজ দেওয়া হয়নি।</div>';return}
  results.slice(0,10).forEach(r=>{
   const div=document.createElement("div");div.className="list-item";
@@ -523,11 +652,8 @@ function changeName(){
 
 /* START */
 renderSubjects();
-if(userName){
- showPage("home");
-}else{
- showPage("login");
-}
+if(userName)showPage("home");
+else showPage("login");
 </script>
 </body>
  </html>
