@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="manifest" href="/my-ai-school/manifest.json">
 <title>MY AI SCHOOL</title>
+
 <style>
 *{box-sizing:border-box}
 :root{--blue:#246BFD;--bg:#F5F8FF;--text:#17243A;--muted:#718096;--border:#E7EDF6}
@@ -42,8 +42,6 @@ button{cursor:pointer;border:0}
 .muted{font-size:12px;color:var(--muted);line-height:1.7}
 .subject-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .subject{background:white;border:1px solid var(--border);border-radius:13px;padding:13px;text-align:left;color:var(--text)}
-.subject span{font-size:22px;display:block;margin-bottom:7px}
-.subject b{font-size:13px}
 .subject.selected{border:2px solid var(--blue);background:#F0F5FF}
 label{font-size:13px;font-weight:bold;display:block;margin:15px 0 7px}
 input,textarea{width:100%;padding:13px;border:1px solid #DDE5F1;border-radius:12px;background:white;outline:none;color:var(--text)}
@@ -52,16 +50,11 @@ input:focus,textarea:focus{border-color:var(--blue)}
 .answer{margin-top:15px;background:white;border:1px solid var(--border);border-radius:15px;padding:15px;line-height:1.8;white-space:pre-wrap;font-size:14px;overflow-wrap:anywhere}
 .loading{color:var(--blue);font-size:13px;margin-top:12px}
 .list-item{background:white;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;overflow-wrap:anywhere}
-.list-item b{font-size:14px}
 .list-item p{font-size:13px;line-height:1.7;white-space:pre-wrap}
 .list-item small{font-size:11px;color:var(--muted)}
 .delete{background:#FFF0F0;color:#D33;padding:7px 10px;border-radius:8px;font-size:11px;margin-top:8px}
-.option{display:block;background:white;border:1px solid var(--border);border-radius:12px;padding:12px;margin:9px 0;font-size:13px;line-height:1.5}
-.option input{width:auto;margin-right:8px}
-.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
 .voice-row{display:flex;gap:10px;margin-top:10px}
 .voice-btn{flex:1;padding:13px 8px;border-radius:12px;background:#EAF1FF;color:#246BFD;font-weight:bold;border:1px solid #DCE7FF;font-size:13px}
-.voice-btn:disabled{opacity:.5}
 .voice-status{margin-top:9px;font-size:12px;color:var(--blue)}
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:600px;background:white;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:20}
 .nav-btn{background:none;color:#8793A6;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -69,21 +62,22 @@ input:focus,textarea:focus{border-color:var(--blue)}
 .nav-btn.active{color:var(--blue);font-weight:bold}
 hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 #studyImagePreview{display:none;width:100%;max-height:300px;object-fit:contain;margin-top:12px;border-radius:12px;background:#f5f5f5}
-
-/* Picture Book Design */
 .picture-tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 0 12px}
 .picture-tab{white-space:nowrap;padding:10px 14px;border-radius:20px;background:white;color:var(--blue);border:1px solid var(--border);font-size:12px}
 .picture-tab.active{background:var(--blue);color:white}
 .picture-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
 .picture-card{background:white;border:1px solid var(--border);border-radius:16px;padding:15px;text-align:center}
-.picture-art{font-size:52px;min-height:70px;display:grid;place-items:center}
-.picture-card b{display:block;font-size:17px;margin:7px 0}
+.picture-art{font-size:48px;min-height:65px;display:grid;place-items:center}
+.picture-card b{display:block;font-size:16px;margin:7px 0}
 .picture-card small{color:var(--muted);font-size:12px}
 .picture-speak{margin-top:10px;width:100%;padding:10px;border-radius:10px;background:#EAF1FF;color:var(--blue);font-size:12px;font-weight:bold}
+.quiz-option{display:block;width:100%;background:white;border:1px solid var(--border);border-radius:12px;padding:12px;margin:9px 0;text-align:left}
+.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
 </style>
 </head>
+
 <body>
-<div class="app">
+<div class="app" id="app">
 
 <header class="header">
 <div class="brand">
@@ -136,44 +130,46 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 <p class="muted">বিষয় নির্বাচন করো, প্রশ্ন লেখো অথবা মুখে বলো।</p>
 <label>বিষয় নির্বাচন</label>
 <div class="subject-list" id="subjectList"></div>
+
 <div class="card" style="margin-top:16px">
 <h3>📷 AI Image Tutor</h3>
-<p class="muted">বই বা প্রশ্নের ছবি তুলে অথবা গ্যালারি থেকে নিয়ে AI-কে বুঝতে বলো।</p>
+<p class="muted">বই বা প্রশ্নের ছবি নির্বাচন করো।</p>
 <input type="file" id="cameraImage" accept="image/*" capture="environment" hidden onchange="previewStudyImage(this)">
 <input type="file" id="galleryImage" accept="image/*" hidden onchange="previewStudyImage(this)">
 <div class="voice-row">
 <button class="voice-btn" onclick="document.getElementById('cameraImage').click()">📷 ছবি তোলো</button>
 <button class="voice-btn" onclick="document.getElementById('galleryImage').click()">🖼️ গ্যালারি</button>
 </div>
-<img id="studyImagePreview" alt="নির্বাচিত ছবির প্রিভিউ">
+<img id="studyImagePreview" alt="ছবির প্রিভিউ">
 <label>ছবি সম্পর্কে কী জানতে চাও?</label>
-<textarea id="imageQuestion" placeholder="যেমন: ছবির অঙ্কটি ধাপে ধাপে সমাধান করো"></textarea>
-<button class="primary full" id="imageAskButton" onclick="analyzeStudyImage()">🤖 ছবি বিশ্লেষণ করো</button>
+<textarea id="imageQuestion" placeholder="ছবির প্রশ্নটি বুঝিয়ে দাও"></textarea>
+<button class="primary full" onclick="analyzeStudyImage()">🤖 ছবি বিশ্লেষণ করো</button>
 <div id="imageLoading" class="loading"></div>
-<div id="imageAnswer"></div>
+<div id="imageAnswer" class="answer"></div>
 </div>
+
 <label>তোমার প্রশ্ন</label>
-<textarea id="studyQuestion" placeholder="তোমার প্রশ্ন লিখো অথবা মাইক্রোফোনে বলো..."></textarea>
+<textarea id="studyQuestion" placeholder="তোমার প্রশ্ন লিখো অথবা মুখে বলো..."></textarea>
 <div class="voice-row">
-<button class="voice-btn" id="micButton" onclick="startVoiceInput()">🎤 মুখে প্রশ্ন বলো</button>
+<button class="voice-btn" onclick="startVoiceInput()">🎤 মুখে প্রশ্ন বলো</button>
 <button class="voice-btn" onclick="stopAllVoice()">⏹️ ভয়েস বন্ধ</button>
 </div>
 <div id="voiceStatus" class="voice-status"></div>
-<button class="primary full" id="askButton" onclick="askStudy()">🤖 AI-কে প্রশ্ন করো</button>
+<button class="primary full" onclick="askStudy()">🤖 AI-কে প্রশ্ন করো</button>
 <div id="loading" class="loading"></div>
-<div id="answerBox"></div>
+<div id="answerBox" class="answer"></div>
 <button class="primary full" onclick="showPage('history')" style="background:#EDF3FF;color:#246BFD">📖 Study History দেখো</button>
 </section>
 
 <section id="picturebook" class="page">
 <h3>🖼️ Picture Book</h3>
 <p class="muted">ছবি ও উচ্চারণের মাধ্যমে নতুন শব্দ শেখো।</p>
-<div class="picture-tabs" id="pictureTabs">
+<div class="picture-tabs">
 <button class="picture-tab active" onclick="showPictureCategory('বাংলা বর্ণমালা',this)">বাংলা</button>
 <button class="picture-tab" onclick="showPictureCategory('English Alphabet',this)">English</button>
 <button class="picture-tab" onclick="showPictureCategory('সংখ্যা',this)">সংখ্যা</button>
 <button class="picture-tab" onclick="showPictureCategory('ফলমূল',this)">ফলমূল</button>
-<button class="picture-tab" onclick="showPictureCategory('পশুপাখি',this)">পশুপাখি</button>
+<button class="picture-tab" onclick="showPictureCategory('প্রাণী ও পাখি',this)">পশুপাখি</button>
 </div>
 <div id="pictureBookGrid" class="picture-grid"></div>
 </section>
@@ -181,15 +177,13 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 <section id="quiz" class="page">
 <h3>🧠 Quiz Competition</h3>
 <p class="muted">প্রশ্নের সঠিক উত্তর নির্বাচন করো।</p>
-<div class="card" id="quizArea"></div>
-<button class="primary full" onclick="submitQuiz()">ফলাফল দেখো</button>
+<div class="card" id="quizArea">নতুন কুইজ শুরু করো।</div>
+<button class="primary full" onclick="startQuiz()">নতুন কুইজ শুরু করো</button>
 <div id="quizResult"></div>
-<button class="primary full" onclick="startQuiz()" style="background:#EDF3FF;color:#246BFD">নতুন কুইজ শুরু করো</button>
 </section>
 
 <section id="notes" class="page">
 <h3>📝 My Notes</h3>
-<p class="muted">গুরুত্বপূর্ণ পড়াশোনার নোট লিখে রাখো।</p>
 <label>নোটের শিরোনাম</label>
 <input id="noteTitle" placeholder="নোটের নাম">
 <label>নোট লিখো</label>
@@ -201,20 +195,17 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 
 <section id="history" class="page">
 <h3>📖 Study History</h3>
-<p class="muted">তোমার আগের পড়াশোনার প্রশ্ন ও উত্তর।</p>
 <div id="historyList"></div>
 <button class="primary full" onclick="clearHistory()" style="background:#FFF0F0;color:#D33">সব History মুছুন</button>
 </section>
 
 <section id="progress" class="page">
 <h3>📊 My Progress</h3>
-<p class="muted">এই ডিভাইসে সংরক্ষিত তোমার শেখার হিসাব।</p>
 <div class="stats">
 <div class="card stat"><strong id="pStudy">0</strong><small>মোট প্রশ্ন</small></div>
-<div class="card stat"><strong id="pQuiz">0</strong><small>কুইজ অংশগ্রহণ</small></div>
+<div class="card stat"><strong id="pQuiz">0</strong><small>কুইজ</small></div>
 <div class="card stat"><strong id="pBest">0%</strong><small>সেরা স্কোর</small></div>
 </div>
-<div class="section-title"><h3>সাম্প্রতিক কুইজ</h3></div>
 <div id="quizHistory"></div>
 </section>
 
@@ -224,13 +215,13 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 <div style="font-size:38px;text-align:center">👨‍🎓</div>
 <h3 id="profileName" style="text-align:center">Student</h3>
 <p class="muted" style="text-align:center">MY AI SCHOOL Student</p>
-<hr>
 <label>নাম পরিবর্তন</label>
 <input id="newName" placeholder="নতুন নাম">
 <button class="primary full" onclick="changeName()">নাম আপডেট করো</button>
 </div>
-<button class="primary full" onclick="showPage('progress')" style="background:#EDF3FF;color:#246BFD">আমার অগ্রগতি</button>
-<button class="primary full" onclick="showPage('about')" style="background:#EDF3FF;color:#246BFD">About MY AI SCHOOL</button>
+<button class="primary full" onclick="showPage('progress')">আমার অগ্রগতি</button>
+<button class="primary full" onclick="showPage('about')">About MY AI SCHOOL</button>
+<button class="primary full" onclick="logout()" style="background:#FFF0F0;color:#D33">লগআউট</button>
 </section>
 
 <section id="about" class="page">
@@ -251,449 +242,338 @@ hr{border:0;border-top:1px solid var(--border);margin:15px 0}
 </div>
 </section>
 
-<nav class="bottom-nav" id="bottomNav">
+<nav class="bottom-nav">
 <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>হোম</button>
 <button class="nav-btn" data-page="study" onclick="showPage('study')"><span>📚</span>পড়াশোনা</button>
 <button class="nav-btn" data-page="quiz" onclick="showPage('quiz')"><span>🧠</span>কুইজ</button>
 <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span>👤</span>প্রোফাইল</button>
 </nav>
+</div>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxR751qCgeZHDRnFBdCRsS5GJqYiiitozSXN2k8cyMJV_PGI2S8IACUYGegW7YdRJapfw/exec";
+const API_URL="https://script.google.com/macros/s/AKfycbxR751qCgeZHDRnFBdCRsS5GJqYiiitozSXN2k8cyMJV_PGI2S8IACUYGegW7YdRJapfw/exec";
 
-let userName = localStorage.getItem("myAISchoolUser") || "";
-let selectedSubject = "সাধারণ";
-let studyHistory = JSON.parse(localStorage.getItem("studyHistory") || "[]");
-let notes = JSON.parse(localStorage.getItem("studyNotes") || "[]");
-let currentQuiz = [];
-let quizIndex = 0;
-let quizScore = 0;
-let voices = [];
+let userName=localStorage.getItem("myAISchoolUser")||"";
+let selectedSubject="সাধারণ";
+let studyHistory=readData("studyHistory");
+let notes=readData("studyNotes");
+let quizHistory=readData("quizHistory");
+let currentQuiz=[];
+let quizIndex=0;
+let quizScore=0;
 
-function getData(key, fallback = []) {
-  try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
-  } catch {
-    return fallback;
-  }
+function readData(key){
+try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}
+}
+function saveData(key,value){
+localStorage.setItem(key,JSON.stringify(value));
+}
+function el(id){return document.getElementById(id)}
+
+function login(){
+let name=el("loginName").value.trim();
+if(!name){alert("তোমার নাম লিখো।");return}
+userName=name;
+localStorage.setItem("myAISchoolUser",name);
+showPage("home");
+updateDashboard();
 }
 
-function saveData(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
+function showPage(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+if(el(page))el(page).classList.add("active");
+document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+if(page==="history")renderHistory();
+if(page==="notes")renderNotes();
+if(page==="profile")updateProfile();
+if(page==="progress")updateProgress();
 }
 
-function login() {
-  const field = document.getElementById("loginName");
-  if (!field || !field.value.trim()) {
-    alert("তোমার নাম লিখো।");
-    return;
-  }
-  userName = field.value.trim();
-  localStorage.setItem("myAISchoolUser", userName);
-  document.getElementById("loginPage").style.display = "none";
-  document.getElementById("app").style.display = "block";
-  updateDashboard();
+function updateDashboard(){
+if(el("welcomeName"))el("welcomeName").textContent="আসসালামু আলাইকুম, "+(userName||"শিক্ষার্থী")+"!";
+el("studyCount").textContent=studyHistory.length;
+el("quizCount").textContent=quizHistory.length;
+el("noteCount").textContent=notes.length;
+renderSubjects();
 }
 
-function showPage(page) {
-  document.querySelectorAll(".page").forEach(el => el.style.display = "none");
-  const target = document.getElementById(page);
-  if (target) target.style.display = "block";
-
-  document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
-  const nav = document.querySelector(`[data-page="${page}"]`);
-  if (nav) nav.classList.add("active");
-
-  if (page === "history") renderHistory();
-  if (page === "notes") renderNotes();
-  if (page === "progress") updateProgress();
-  if (page === "profile") updateProfile();
+function renderSubjects(){
+let subjects=["বাংলা","English","গণিত","বিজ্ঞান","ICT","সাধারণ"];
+el("subjectList").innerHTML=subjects.map(s=>
+`<button class="subject ${selectedSubject===s?"selected":""}" onclick="selectSubject('${s}')">${s}</button>`
+).join("");
+}
+function selectSubject(s){
+selectedSubject=s;
+renderSubjects();
 }
 
-function updateDashboard() {
-  const name = document.getElementById("dashboardName");
-  if (name) name.textContent = userName || "শিক্ষার্থী";
-  const count = document.getElementById("historyCount");
-  if (count) count.textContent = studyHistory.length;
-  renderSubjects();
+async function askStudy(){
+let question=el("studyQuestion").value.trim();
+if(!question){alert("প্রশ্ন লিখো।");return}
+el("loading").textContent="উত্তর তৈরি হচ্ছে...";
+el("answerBox").textContent="";
+try{
+let response=await fetch(API_URL,{
+method:"POST",
+headers:{"Content-Type":"text/plain;charset=utf-8"},
+body:JSON.stringify({action:"askAI",prompt:question,subject:selectedSubject,userName})
+});
+let data=await response.json();
+let answer=data.answer||data.message||data.error||"উত্তর পাওয়া যায়নি।";
+el("answerBox").textContent=answer;
+studyHistory.unshift({question,answer,subject:selectedSubject,date:new Date().toLocaleString("bn-BD")});
+studyHistory=studyHistory.slice(0,100);
+saveData("studyHistory",studyHistory);
+updateDashboard();
+}catch(e){
+el("answerBox").textContent="সার্ভারের সঙ্গে সংযোগ করা যায়নি। ইন্টারনেট ও Apps Script URL পরীক্ষা করো।";
+}
+el("loading").textContent="";
 }
 
-function renderSubjects() {
-  const subjects = ["বাংলা", "English", "গণিত", "বিজ্ঞান", "ICT", "সাধারণ"];
-  const area = document.getElementById("subjectList");
-  if (!area) return;
-  area.innerHTML = subjects.map(subject =>
-    `<button class="subject-btn" onclick="selectSubject('${subject}')">${subject}</button>`
-  ).join("");
+function startVoiceInput(){
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SpeechRecognition){alert("এই ব্রাউজারে Voice Input সমর্থিত নয়।");return}
+const recognition=new SpeechRecognition();
+recognition.lang="bn-BD";
+recognition.onstart=()=>el("voiceStatus").textContent="শুনছি... এখন প্রশ্ন বলো।";
+recognition.onresult=e=>{
+el("studyQuestion").value=e.results[0][0].transcript;
+el("voiceStatus").textContent="প্রশ্ন লেখা হয়েছে।";
+};
+recognition.onerror=()=>el("voiceStatus").textContent="ভয়েস পাওয়া যায়নি। আবার চেষ্টা করো।";
+recognition.onend=()=>{};
+recognition.start();
+}
+function speakAnswer(text){
+if(!("speechSynthesis" in window))return;
+speechSynthesis.cancel();
+let utterance=new SpeechSynthesisUtterance(text);
+utterance.lang="bn-BD";
+utterance.rate=.9;
+speechSynthesis.speak(utterance);
+}
+function stopAllVoice(){
+if("speechSynthesis" in window)speechSynthesis.cancel();
 }
 
-function selectSubject(subject) {
-  selectedSubject = subject;
-  const label = document.getElementById("selectedSubject");
-  if (label) label.textContent = subject;
+function renderHistory(){
+el("historyList").innerHTML=studyHistory.length?studyHistory.map(item=>
+`<div class="list-item"><b>${escapeHTML(item.question)}</b><p>${escapeHTML(item.answer)}</p><small>${escapeHTML(item.date||"")}</small></div>`
+).join(""):'<div class="empty">এখনো কোনো পড়াশোনার ইতিহাস নেই।</div>';
+}
+function clearHistory(){
+if(!confirm("সব History মুছে ফেলবে?"))return;
+studyHistory=[];
+saveData("studyHistory",studyHistory);
+renderHistory();
+updateDashboard();
 }
 
-function startVoiceInput() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    alert("তোমার ব্রাউজারে Voice Input সমর্থন নেই।");
-    return;
-  }
-  const recognition = new SpeechRecognition();
-  recognition.lang = "bn-BD";
-  recognition.onresult = event => {
-    const prompt = document.getElementById("questionInput");
-    if (prompt) prompt.value = event.results[0][0].transcript;
-  };
-  recognition.onerror = () => alert("ভয়েস শোনা যায়নি। আবার চেষ্টা করো।");
-  recognition.start();
+function saveNote(){
+let title=el("noteTitle").value.trim();
+let text=el("noteText").value.trim();
+if(!text){alert("নোট লিখো।");return}
+notes.unshift({title:title||"আমার নোট",text,date:new Date().toLocaleString("bn-BD")});
+saveData("studyNotes",notes);
+el("noteTitle").value="";
+el("noteText").value="";
+renderNotes();
+updateDashboard();
+}
+function renderNotes(){
+el("notesList").innerHTML=notes.length?notes.map((n,i)=>
+`<div class="list-item"><b>${escapeHTML(n.title)}</b><p>${escapeHTML(n.text)}</p><small>${escapeHTML(n.date)}</small><br><button class="delete" onclick="deleteNote(${i})">ডিলিট</button></div>`
+).join(""):'<div class="empty">এখনো কোনো নোট নেই।</div>';
+}
+function deleteNote(i){
+notes.splice(i,1);
+saveData("studyNotes",notes);
+renderNotes();
+updateDashboard();
 }
 
-function loadVoices() {
-  voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
-}
-if ("speechSynthesis" in window) {
-  loadVoices();
-  speechSynthesis.onvoiceschanged = loadVoices;
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-function speakAnswer(text) {
-  if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "bn-BD";
-  utterance.rate = 0.9;
-  speechSynthesis.speak(utterance);
-}
-
-function stopAllVoice() {
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
-}
-
-async function askStudy() {
-  const input = document.getElementById("questionInput");
-  const question = input ? input.value.trim() : "";
-  if (!question) {
-    alert("প্রশ্ন লিখো।");
-    return;
-  }
-
-  const answerArea = document.getElementById("answerArea");
-  if (answerArea) answerArea.textContent = "উত্তর তৈরি হচ্ছে...";
-
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        action: "askAI",
-        prompt: question,
-        subject: selectedSubject,
-        userName
-      })
-    });
-
-    const data = await response.json();
-    const answer = data.answer || data.message || data.error || "উত্তর পাওয়া যায়নি।";
-    showAnswer(answer);
-
-    studyHistory.unshift({
-      question,
-      answer,
-      subject: selectedSubject,
-      date: new Date().toLocaleString("bn-BD")
-    });
-    studyHistory = studyHistory.slice(0, 100);
-    saveData("studyHistory", studyHistory);
-    updateDashboard();
-  } catch (error) {
-    showAnswer("সার্ভারের সঙ্গে সংযোগ করা যায়নি। ইন্টারনেট ও API URL পরীক্ষা করো।");
-  }
-}
-
-function showAnswer(answer) {
-  const area = document.getElementById("answerArea");
-  if (area) area.textContent = answer;
-}
-
-function renderHistory() {
-  const area = document.getElementById("historyList");
-  if (!area) return;
-  area.innerHTML = studyHistory.length
-    ? studyHistory.map(item => `
-      <div class="item-card">
-        <b>${escapeHTML(item.question)}</b>
-        <p>${escapeHTML(item.answer)}</p>
-        <small>${escapeHTML(item.date || "")}</small>
-      </div>
-    `).join("")
-    : "<p>এখনো কোনো পড়াশোনার ইতিহাস নেই।</p>";
-}
-
-function clearHistory() {
-  if (!confirm("সব পড়াশোনার ইতিহাস মুছে ফেলবে?")) return;
-  studyHistory = [];
-  saveData("studyHistory", studyHistory);
-  renderHistory();
-  updateDashboard();
-}
-
-function saveNote() {
-  const input = document.getElementById("noteInput");
-  if (!input || !input.value.trim()) {
-    alert("নোট লিখো।");
-    return;
-  }
-  notes.unshift({
-    text: input.value.trim(),
-    date: new Date().toLocaleString("bn-BD")
-  });
-  saveData("studyNotes", notes);
-  input.value = "";
-  renderNotes();
-}
-
-function renderNotes() {
-  const area = document.getElementById("notesList");
-  if (!area) return;
-  area.innerHTML = notes.length
-    ? notes.map((note, index) => `
-      <div class="item-card">
-        <p>${escapeHTML(note.text)}</p>
-        <small>${escapeHTML(note.date)}</small>
-        <button onclick="deleteNote(${index})">ডিলিট</button>
-      </div>
-    `).join("")
-    : "<p>এখনো কোনো নোট নেই।</p>";
-}
-
-function deleteNote(index) {
-  notes.splice(index, 1);
-  saveData("studyNotes", notes);
-  renderNotes();
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-/* Picture Book */
-const pictureCategories = {
-  "বাংলা বর্ণমালা": [
-    ["অ", "অজগর"], ["আ", "আম"], ["ই", "ইঁদুর"], ["ঈ", "ঈগল"],
-    ["উ", "উট"], ["ঊ", "ঊষা"], ["ঋ", "ঋষি"], ["এ", "একতারা"],
-    ["ঐ", "ঐক্য"], ["ও", "ওল"], ["ঔ", "ঔষধ"],
-    ["ক", "কলা"], ["খ", "খরগোশ"], ["গ", "গরু"], ["ঘ", "ঘোড়া"],
-    ["চ", "চাঁদ"], ["ছ", "ছাতা"], ["জ", "জাহাজ"], ["ঝ", "ঝর্ণা"],
-    ["ট", "টমেটো"], ["ঠ", "ঠেলাগাড়ি"], ["ড", "ডাব"], ["ঢ", "ঢোল"],
-    ["ত", "তরমুজ"], ["থ", "থালা"], ["দ", "দোয়েল"], ["ধ", "ধান"],
-    ["ন", "নৌকা"], ["প", "পাখি"], ["ফ", "ফুল"], ["ব", "বই"],
-    ["ভ", "ভালুক"], ["ম", "মাছ"], ["য", "যব"], ["র", "রথ"],
-    ["ল", "লেবু"], ["শ", "শাপলা"], ["স", "সাপ"], ["হ", "হাতি"]
-  ],
-  "English Alphabet": [
-    ["A", "Apple 🍎"], ["B", "Ball ⚽"], ["C", "Cat 🐱"],
-    ["D", "Dog 🐶"], ["E", "Elephant 🐘"], ["F", "Fish 🐟"],
-    ["G", "Grapes 🍇"], ["H", "House 🏠"], ["I", "Ice cream 🍦"],
-    ["J", "Juice 🧃"], ["K", "Kite 🪁"], ["L", "Lion 🦁"],
-    ["M", "Mango 🥭"], ["N", "Nest 🪺"], ["O", "Orange 🍊"],
-    ["P", "Pencil ✏️"], ["Q", "Queen 👑"], ["R", "Rabbit 🐰"],
-    ["S", "Sun ☀️"], ["T", "Tiger 🐯"], ["U", "Umbrella ☂️"],
-    ["V", "Van 🚐"], ["W", "Watch ⌚"], ["X", "Xylophone 🎼"],
-    ["Y", "Yak 🦬"], ["Z", "Zebra 🦓"]
-  ],
-  "সংখ্যা": [
-    ["১", "এক"], ["২", "দুই"], ["৩", "তিন"], ["৪", "চার"],
-    ["৫", "পাঁচ"], ["৬", "ছয়"], ["৭", "সাত"], ["৮", "আট"],
-    ["৯", "নয়"], ["১০", "দশ"]
-  ],
-  "ফলমূল": [
-    ["🥭", "আম"], ["🍎", "আপেল"], ["🍌", "কলা"], ["🍊", "কমলা"],
-    ["🍇", "আঙুর"], ["🍉", "তরমুজ"], ["🍍", "আনারস"], ["🍓", "স্ট্রবেরি"]
-  ],
-  "প্রাণী ও পাখি": [
-    ["🐘", "হাতি"], ["🐯", "বাঘ"], ["🦁", "সিংহ"], ["🐄", "গরু"],
-    ["🐐", "ছাগল"], ["🐈", "বিড়াল"], ["🐕", "কুকুর"], ["🐦", "পাখি"],
-    ["🦆", "হাঁস"], ["🦜", "টিয়া"]
-  ]
+const pictureCategories={
+"বাংলা বর্ণমালা":[
+["অ","অজগর 🐍"],["আ","আম 🥭"],["ই","ইঁদুর 🐭"],["ঈ","ঈগল 🦅"],
+["উ","উট 🐪"],["ঋ","ঋষি 🧘"],["এ","একতারা 🎸"],["ও","ওল"],
+["ক","কলা 🍌"],["খ","খরগোশ 🐰"],["গ","গরু 🐄"],["ঘ","ঘোড়া 🐎"],
+["চ","চাঁদ 🌙"],["ছ","ছাতা ☂️"],["জ","জাহাজ 🚢"],["ঝ","ঝর্ণা"],
+["ট","টমেটো 🍅"],["ড","ডাব 🥥"],["ত","তরমুজ 🍉"],["দ","দোয়েল 🐦"],
+["ন","নৌকা 🚣"],["প","পাখি 🐦"],["ফ","ফুল 🌺"],["ব","বই 📚"],
+["ম","মাছ 🐟"],["র","রথ"],["ল","লেবু 🍋"],["হ","হাতি 🐘"]
+],
+"English Alphabet":[
+["A","Apple 🍎"],["B","Ball ⚽"],["C","Cat 🐱"],["D","Dog 🐶"],
+["E","Elephant 🐘"],["F","Fish 🐟"],["G","Grapes 🍇"],["H","House 🏠"],
+["I","Ice cream 🍦"],["J","Juice 🧃"],["K","Kite 🪁"],["L","Lion 🦁"],
+["M","Mango 🥭"],["N","Nest 🪺"],["O","Orange 🍊"],["P","Pencil ✏️"],
+["Q","Queen 👑"],["R","Rabbit 🐰"],["S","Sun ☀️"],["T","Tiger 🐯"],
+["U","Umbrella ☂️"],["V","Van 🚐"],["W","Watch ⌚"],["X","Xylophone 🎼"],
+["Y","Yak 🦬"],["Z","Zebra 🦓"]
+],
+"সংখ্যা":[["১","এক"],["২","দুই"],["৩","তিন"],["৪","চার"],["৫","পাঁচ"],["৬","ছয়"],["৭","সাত"],["৮","আট"],["৯","নয়"],["১০","দশ"]],
+"ফলমূল":[["🥭","আম"],["🍎","আপেল"],["🍌","কলা"],["🍊","কমলা"],["🍇","আঙুর"],["🍉","তরমুজ"],["🍍","আনারস"],["🍓","স্ট্রবেরি"]],
+"প্রাণী ও পাখি":[["🐘","হাতি"],["🐯","বাঘ"],["🦁","সিংহ"],["🐄","গরু"],["🐐","ছাগল"],["🐈","বিড়াল"],["🐕","কুকুর"],["🐦","পাখি"],["🦆","হাঁস"],["🦜","টিয়া"]]
 };
 
-function showPictureCategory(category, button) {
-  const area = document.getElementById("pictureCards");
-  if (!area) return;
-
-  document.querySelectorAll(".picture-category-btn").forEach(btn => btn.classList.remove("active"));
-  if (button) button.classList.add("active");
-
-  const items = pictureCategories[category] || [];
-  area.innerHTML = items.map(([symbol, name]) => `
-    <button class="picture-card" onclick="speakPicture('${String(name).replace(/'/g, "\\'")}')">
-      <span class="picture-symbol">${symbol}</span>
-      <span>${escapeHTML(name)}</span>
-      <small>🔊 শুনতে চাপ দাও</small>
-    </button>
-  `).join("");
+function showPictureCategory(category,button){
+document.querySelectorAll(".picture-tab").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+let items=pictureCategories[category]||[];
+el("pictureBookGrid").innerHTML=items.map(([symbol,name])=>
+`<div class="picture-card"><div class="picture-art">${symbol}</div><b>${escapeHTML(name)}</b><button class="picture-speak" onclick="speakAnswer('${String(name).replace(/'/g,"\\'")}')">🔊 উচ্চারণ শোনো</button></div>`
+).join("");
 }
 
-function speakPicture(text) {
-  speakAnswer(text);
-}
-
-/* Quiz */
-const quizQuestions = [
-  { q: "বাংলা বর্ণমালার প্রথম স্বরবর্ণ কোনটি?", a: ["অ", "ক", "চ"], correct: 0 },
-  { q: "2 + 3 কত?", a: ["৪", "৫", "৬"], correct: 1 },
-  { q: "A দিয়ে কোন শব্দ শুরু?", a: ["Apple", "Ball", "Cat"], correct: 0 },
-  { q: "বাংলাদেশের জাতীয় ফুল কোনটি?", a: ["গোলাপ", "শাপলা", "জবা"], correct: 1 }
+const quizQuestions=[
+{q:"বাংলা বর্ণমালার প্রথম স্বরবর্ণ কোনটি?",a:["অ","ক","চ"],c:0},
+{q:"2 + 3 কত?",a:["৪","৫","৬"],c:1},
+{q:"A দিয়ে কোন শব্দ শুরু?",a:["Apple","Ball","Cat"],c:0},
+{q:"বাংলাদেশের জাতীয় ফুল কোনটি?",a:["গোলাপ","শাপলা","জবা"],c:1},
+{q:"সূর্য কোন দিকে ওঠে?",a:["পূর্ব","পশ্চিম","উত্তর"],c:0}
 ];
 
-function startQuiz() {
-  currentQuiz = [...quizQuestions];
-  quizIndex = 0;
-  quizScore = 0;
-  showQuizQuestion();
+function startQuiz(){
+currentQuiz=[...quizQuestions];
+quizIndex=0;
+quizScore=0;
+el("quizResult").textContent="";
+showQuizQuestion();
+}
+function showQuizQuestion(){
+if(quizIndex>=currentQuiz.length){
+el("quizArea").innerHTML="<h3>কুইজ শেষ!</h3><p>তোমার স্কোর: "+quizScore+"/"+currentQuiz.length+"</p>";
+quizHistory.unshift({score:quizScore,total:currentQuiz.length,date:new Date().toLocaleString("bn-BD")});
+saveData("quizHistory",quizHistory);
+updateDashboard();
+updateProgress();
+return;
+}
+let q=currentQuiz[quizIndex];
+el("quizArea").innerHTML=`<h3>প্রশ্ন ${quizIndex+1}: ${escapeHTML(q.q)}</h3>`+
+q.a.map((a,i)=>`<button class="quiz-option" onclick="answerQuiz(${i})">${escapeHTML(a)}</button>`).join("");
+}
+function answerQuiz(choice){
+if(quizIndex>=currentQuiz.length)return;
+if(currentQuiz[quizIndex].c===choice)quizScore++;
+quizIndex++;
+showQuizQuestion();
+}
+function updateProgress(){
+el("pStudy").textContent=studyHistory.length;
+el("pQuiz").textContent=quizHistory.length;
+let best=quizHistory.length?Math.max(...quizHistory.map(q=>q.score/q.total*100)):0;
+el("pBest").textContent=Math.round(best)+"%";
+el("quizHistory").innerHTML=quizHistory.map(q=>`<div class="list-item">স্কোর: ${q.score}/${q.total}<br><small>${escapeHTML(q.date)}</small></div>`).join("");
+}
+function updateProfile(){
+el("profileName").textContent=userName||"শিক্ষার্থী";
+}
+function changeName(){
+let name=el("newName").value.trim();
+if(!name){alert("নতুন নাম লিখো।");return}
+userName=name;
+localStorage.setItem("myAISchoolUser",name);
+el("newName").value="";
+updateProfile();
+updateDashboard();
+alert("নাম আপডেট হয়েছে।");
+}
+function logout(){
+if(!confirm("লগআউট করবে?"))return;
+localStorage.removeItem("myAISchoolUser");
+userName="";
+location.reload();
 }
 
-function showQuizQuestion() {
-  const area = document.getElementById("quizArea");
-  if (!area) return;
-
-  if (quizIndex >= currentQuiz.length) {
-    area.innerHTML = `<h3>কুইজ শেষ!</h3><p>তোমার স্কোর: ${quizScore}/${currentQuiz.length}</p><button onclick="startQuiz()">আবার খেলো</button>`;
-    return;
-  }
-
-  const item = currentQuiz[quizIndex];
-  area.innerHTML = `
-    <h3>প্রশ্ন ${quizIndex + 1}: ${escapeHTML(item.q)}</h3>
-    ${item.a.map((answer, index) =>
-      `<button class="quiz-option" onclick="answerQuiz(${index})">${escapeHTML(answer)}</button>`
-    ).join("")}
-  `;
+let selectedImageFile=null;
+function previewStudyImage(input){
+selectedImageFile=input.files[0]||null;
+if(!selectedImageFile)return;
+el("studyImagePreview").src=URL.createObjectURL(selectedImageFile);
+el("studyImagePreview").style.display="block";
 }
+window.previewStudyImage=previewStudyImage;
 
-function answerQuiz(choice) {
-  if (currentQuiz[quizIndex].correct === choice) quizScore++;
-  quizIndex++;
-  showQuizQuestion();
+document.addEventListener("DOMContentLoaded",()=>{
+if(userName){
+showPage("home");
+}else{
+showPage("login");
 }
+updateDashboard();
+showPictureCategory("বাংলা বর্ণমালা",document.querySelector(".picture-tab"));
+});
+</script>
 
-function updateProgress() {
-  const area = document.getElementById("progressInfo");
-  if (area) {
-    area.textContent = `মোট প্রশ্ন: ${studyHistory.length} | মোট নোট: ${notes.length}`;
-  }
-}
-
-function updateProfile() {
-  const area = document.getElementById("profileName");
-  if (area) area.textContent = userName || "শিক্ষার্থী";
-}
-
-function logout() {
-  localStorage.removeItem("myAISchoolUser");
-  userName = "";
-  location.reload();
-}
-
-/* Firebase AI image tutor */
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAt7FWyFQ_n9_L_G0WB9pYWrOaFsEjqeXQ0",
-  authDomain: "my-ai-school.firebaseapp.com",
-  projectId: "my-ai-school",
-  storageBucket: "my-ai-school.firebasestorage.app",
-  messagingSenderId: "1095457577591",
-  appId: "1:109545757:web:01524cabe70a016561c472",
-  measurementId: "G-DW71J9YTEM"
+const firebaseConfig={
+apiKey:"AIzaSyAt7FWyFQ_n9_L_G0WB9pYWrOaFsEjqeXQ",
+authDomain:"my-ai-school.firebaseapp.com",
+projectId:"my-ai-school",
+storageBucket:"my-ai-school.firebasestorage.app",
+messagingSenderId:"1095457577591",
+appId:"1:109545757:web:01524cabe70a016561c472",
+measurementId:"G-DW71J9YTEM"
 };
 
-let imageModel = null;
+let imageModel=null;
 
-try {
-  const firebaseApp = initializeApp(firebaseConfig);
-  const ai = getAI(firebaseApp, { backend: new GoogleAIBackend() });
-  imageModel = getGenerativeModel(ai, { model: "gemini-4-hydrogen" });
-} catch (error) {
-  console.error("Firebase setup error:", error);
+try{
+const app=initializeApp(firebaseConfig);
+const ai=getAI(app,{backend:new GoogleAIBackend()});
+imageModel=getGenerativeModel(ai,{model:"gemini-2.5-flash"});
+}catch(error){
+console.error("Firebase error:",error);
 }
 
-let selectedImageFile = null;
+window.analyzeStudyImage=async function(){
+const result=document.getElementById("imageAnswer");
+const loading=document.getElementById("imageLoading");
+const file=document.getElementById("cameraImage").files[0]||document.getElementById("galleryImage").files[0];
 
-function previewStudyImage(event) {
-  selectedImageFile = event.target.files[0] || null;
-  const preview = document.getElementById("imagePreview");
-  if (preview && selectedImageFile) {
-    preview.src = URL.createObjectURL(selectedImageFile);
-    preview.style.display = "block";
-  }
+if(!file){
+alert("আগে একটি ছবি নির্বাচন করো।");
+return;
+}
+if(!imageModel){
+result.textContent="Firebase AI চালু হয়নি। Firebase সেটিং পরীক্ষা করো।";
+return;
 }
 
-async function analyzeStudyImage() {
-  const result = document.getElementById("imageAnswer");
-  if (!selectedImageFile) {
-    alert("আগে একটি ছবি নির্বাচন করো।");
-    return;
-  }
-  if (!imageModel) {
-    if (result) result.textContent = "AI Image Tutor চালু হয়নি। Firebase সেটিং পরীক্ষা করো।";
-    return;
-  }
+loading.textContent="ছবি বিশ্লেষণ হচ্ছে...";
+result.textContent="";
 
-  if (result) result.textContent = "ছবি বিশ্লেষণ হচ্ছে...";
-
-  try {
-    const base64 = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result.split(",")[1]);
-      reader.onerror = reject;
-      reader.readAsDataURL(selectedImageFile);
-    });
-
-    const mimeType = selectedImageFile.type || "image/jpeg";
-    const response = await imageModel.generateContent([
-      {
-        inlineData: {
-          data: base64,
-          mimeType
-        }
-      },
-      "ছবিটি দেখে শিক্ষার্থীকে সহজ বাংলায় বুঝিয়ে দাও। প্রশ্ন থাকলে ধাপে ধাপে সমাধান করো।"
-    ]);
-
-    const answer = response.response.text();
-    if (result) result.textContent = answer;
-  } catch (error) {
-    console.error(error);
-    if (result) result.textContent = "ছবি বিশ্লেষণ করা যায়নি। Firebase model ও সেটিং পরীক্ষা করো।";
-  }
-}
-
-/* Initial setup */
-document.addEventListener("DOMContentLoaded", () => {
-  const loginPage = document.getElementById("loginPage");
-  const app = document.getElementById("app");
-
-  if (userName) {
-    if (loginPage) loginPage.style.display = "none";
-    if (app) app.style.display = "block";
-    updateDashboard();
-  } else {
-    if (loginPage) loginPage.style.display = "block";
-    if (app) app.style.display = "none";
-  }
-
-  const firstCategory = Object.keys(pictureCategories)[0];
-  showPictureCategory(firstCategory);
+try{
+const base64=await new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result.split(",")[1]);
+reader.onerror=reject;
+reader.readAsDataURL(file);
 });
+
+const question=document.getElementById("imageQuestion").value.trim()||"ছবিটি সহজ বাংলায় বুঝিয়ে দাও।";
+const response=await imageModel.generateContent([
+{inlineData:{data:base64,mimeType:file.type||"image/jpeg"}},
+question
+]);
+result.textContent=response.response.text();
+}catch(error){
+console.error(error);
+result.textContent="ছবি বিশ্লেষণ করা যায়নি। Firebase AI সেটিং ও মডেল পরীক্ষা করো।";
+}
+loading.textContent="";
+};
 </script>
+
 </body>
-</html>
+  </html>
