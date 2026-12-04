@@ -3,99 +3,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f7fc">
-<title>MY AI SCHOOL Premium</title>
+<meta name="theme-color" content="#2563eb">
+<title>MY AI SCHOOL — Learn • Practice • Grow</title>
 
 <style>
 :root{
- --blue:#3157d5;--purple:#7651d8;
- --bg:#f5f7fc;--panel:#fff;--ink:#17223b;
- --muted:#7b8499;--line:#e7eaf2;
- --soft:#edf1ff;--user:#eaf0ff;
- --header:62px;
+ --blue:#2563eb;--purple:#7c3aed;--gold:#f59e0b;--green:#10b981;
+ --bg:#f8fafc;--panel:#ffffff;--ink:#0f172a;
+ --muted:#64748b;--line:#e2e8f0;
+ --soft:#eff6ff;--user:#2563eb;--user-ink:#ffffff;
+ --shadow:0 4px 20px rgba(15,23,42,.05);
+ --header:64px;
 }
 [data-theme="dark"]{
- --bg:#111522;--panel:#1b2232;--ink:#edf1ff;
- --muted:#a0aac0;--line:#30394c;
- --soft:#273453;--user:#26365a;
+ --bg:#0b1120;--panel:#131c31;--ink:#f1f5f9;
+ --muted:#94a3b8;--line:#1e293b;
+ --soft:#1e293b;--user:#2563eb;--user-ink:#ffffff;
+ --shadow:0 6px 24px rgba(0,0,0,.35);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
 body{background:var(--bg);color:var(--ink);overflow:hidden}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--blue);color:white;font-weight:650}
-button:disabled{opacity:.5;cursor:not-allowed}
-button.secondary{background:var(--soft);color:var(--blue)}
-button.ghost{background:transparent;color:var(--ink)}
-button.iconbtn{width:40px;height:40px;padding:0;display:grid;place-items:center;background:transparent;color:var(--ink);font-size:18px}
+button{
+ cursor:pointer;border:0;border-radius:12px;padding:10px 15px;
+ background:var(--blue);color:#fff;font-weight:600;
+ box-shadow:0 2px 8px rgba(37,99,235,.22)
+}
+button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+button.secondary{background:var(--soft);color:var(--blue);box-shadow:none}
+button.ghost{background:transparent;color:var(--ink);box-shadow:none}
+button.iconbtn{
+ width:40px;height:40px;padding:0;display:grid;place-items:center;
+ background:var(--soft);color:var(--ink);font-size:17px;box-shadow:none
+}
+.pro-pill{
+ background:linear-gradient(135deg,#f59e0b,#d97706);
+ color:#fff;font-size:11px;font-weight:800;padding:6px 11px;
+ border-radius:999px;letter-spacing:.4px;box-shadow:0 2px 10px rgba(245,158,11,.3)
+}
+.badge{
+ display:inline-block;padding:4px 9px;border-radius:999px;
+ font-size:11px;font-weight:700;background:var(--soft);color:var(--blue)
+}
+.badge.gold{background:rgba(245,158,11,.16);color:#d97706}
 input,textarea,select{
  width:100%;background:var(--panel);color:var(--ink);
  border:1px solid var(--line);border-radius:12px;
  padding:12px;outline:none
 }
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
 textarea{resize:vertical;min-height:90px}
+
 header{
  height:calc(var(--header) + env(safe-area-inset-top));
- padding:env(safe-area-inset-top) 12px 0;
+ padding:env(safe-area-inset-top) 14px 0;
  position:relative;z-index:30;
- display:flex;align-items:center;gap:9px;
- background:var(--panel);border-bottom:1px solid var(--line)
+ display:flex;align-items:center;gap:10px;
+ background:color-mix(in srgb,var(--panel) 88%,transparent);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--line)
 }
 .logo{
- width:36px;height:36px;border-radius:12px;
+ width:38px;height:38px;border-radius:12px;
  background:linear-gradient(135deg,var(--blue),var(--purple));
- color:white;display:grid;place-items:center;font-weight:900
+ color:#fff;display:grid;place-items:center;font-weight:900;
+ box-shadow:0 4px 12px rgba(37,99,235,.28)
 }
-.brand{font-weight:850;font-size:14px;line-height:1.15}
-.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px}
-#status{font-size:10px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.brand{font-weight:800;font-size:15px;line-height:1.15;letter-spacing:-.2px}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;margin-top:2px;letter-spacing:.6px}
+#status{
+ font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap;
+ background:var(--soft);padding:5px 9px;border-radius:999px
+}
 #mobileMenu{display:none}
+
 .layout{height:calc(100dvh - var(--header) - env(safe-area-inset-top));display:flex}
 nav{
- width:245px;flex-shrink:0;background:var(--panel);
+ width:250px;flex-shrink:0;background:var(--panel);
  border-right:1px solid var(--line);padding:12px;
- overflow-y:auto;display:flex;flex-direction:column;gap:3px
+ overflow-y:auto;display:flex;flex-direction:column;gap:4px
 }
 nav button{
  text-align:left;background:transparent;color:var(--muted);
- font-weight:600;width:100%;padding:11px 12px
+ font-weight:600;width:100%;padding:11px 12px;box-shadow:none
 }
 nav button.active,nav button:hover{background:var(--soft);color:var(--blue)}
-nav .navlabel{font-size:10px;color:var(--muted);padding:13px 10px 4px}
-nav button.founder-menu{
- font-size:12px;padding:7px 10px;margin-top:auto;
- border-top:1px solid var(--line);border-radius:8px;color:var(--purple)
+nav .navlabel{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:14px 10px 4px}
+nav button.my-id-btn{
+ font-size:12px;padding:9px 11px;margin-top:auto;
+ border-top:1px solid var(--line);border-radius:10px;color:var(--purple);font-weight:700
 }
-main{flex:1;min-width:0;overflow-y:auto;padding:20px}
+
+main{flex:1;min-width:0;overflow-y:auto;padding:22px}
 .page{display:none;max-width:1100px;margin:0 auto}
 .page.active{display:block}
-h1{font-size:25px;margin:0 0 8px}
-h2{font-size:20px;margin:4px 0 12px}
+h1{font-size:24px;font-weight:800;margin:0 0 8px}
+h2{font-size:20px;font-weight:750;margin:4px 0 12px}
 h3{font-size:16px;margin:0 0 10px}
 p{line-height:1.65}
 .small{font-size:12px;color:var(--muted)}
 .welcome{
- background:linear-gradient(120deg,#3157d5,#7651d8);
- color:white;border-radius:20px;padding:22px;margin-bottom:15px
+ background:linear-gradient(135deg,#2563eb,#7c3aed);
+ color:#fff;border-radius:22px;padding:24px;margin-bottom:18px;
+ box-shadow:0 10px 28px rgba(37,99,235,.22)
 }
-.welcome p{margin:5px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}
-.tile{cursor:pointer;min-height:100px}
-.tile b{display:block;margin:8px 0 3px}
-.tile span{font-size:12px;color:var(--muted)}
+.welcome p{margin:6px 0 14px;opacity:.92}
+.welcome .hero-btn{
+ background:#fff;color:#1e3a8a;font-weight:700;
+ padding:9px 16px;border-radius:11px;box-shadow:none
+}
+.welcome .hero-sub{
+ background:rgba(255,255,255,.18);color:#fff;font-weight:600;
+ padding:9px 14px;border-radius:11px;box-shadow:none
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:18px;padding:16px;margin-bottom:12px;
+ box-shadow:var(--shadow)
+}
+.pro-card{
+ border:1.5px solid #f59e0b;
+ background:linear-gradient(180deg,color-mix(in srgb,#f59e0b 8%,var(--panel)),var(--panel))
+}
+.tile{cursor:pointer;min-height:108px;display:flex;flex-direction:column;justify-content:center}
+.tile b{display:block;margin:8px 0 4px;font-size:14.5px}
+.tile span{font-size:12px;color:var(--muted);line-height:1.4}
 .row{display:flex;gap:8px;align-items:center}
 .row>*{min-width:0}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+
 .msg{
- max-width:92%;padding:12px 14px;border-radius:16px;
- margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere;
- line-height:1.6;font-size:14px
+ max-width:86%;padding:12px 15px;border-radius:18px;
+ margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;
+ line-height:1.6;font-size:14.5px
 }
-.msg.user{margin-left:auto;background:var(--user)}
-.msg.ai{background:var(--soft)}
-.msg .msgtools{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
-.msgtools button{font-size:11px;padding:6px 9px}
+.msg.user{
+ margin-left:auto;background:var(--user);color:var(--user-ink);
+ border-bottom-right-radius:5px;box-shadow:0 3px 12px rgba(37,99,235,.18)
+}
+.msg.ai{
+ background:var(--soft);color:var(--ink);
+ border:1px solid var(--line);border-bottom-left-radius:5px
+}
+.msg .msgtools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.msgtools button{font-size:11px;padding:5px 10px;box-shadow:none}
 .chatpage{
  height:100%;max-width:100%;display:flex;flex-direction:column;
  overflow:hidden;padding:0
@@ -105,70 +159,80 @@ p{line-height:1.65}
 .chatbox{
  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
  background:var(--panel);border:1px solid var(--line);
- border-radius:17px;padding:13px;margin:7px 0
+ border-radius:20px;padding:14px;margin:7px 0;box-shadow:var(--shadow)
 }
 .chatwelcome{text-align:center;margin:35px auto 20px;max-width:420px}
 .chatwelcome .biglogo{
- width:58px;height:58px;border-radius:20px;
+ width:62px;height:62px;border-radius:20px;
  display:grid;place-items:center;margin:auto auto 14px;
  background:linear-gradient(135deg,var(--blue),var(--purple));
- color:white;font-size:25px;font-weight:900
+ color:#fff;font-size:26px;font-weight:900;
+ box-shadow:0 8px 22px rgba(37,99,235,.25)
 }
 .composer{
  flex-shrink:0;background:var(--panel);
- border:1px solid var(--line);border-radius:19px;
- padding:8px;box-shadow:0 5px 22px #0000000a
+ border:1.5px solid var(--line);border-radius:20px;
+ padding:8px;box-shadow:var(--shadow)
 }
+.composer:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 .composer textarea{
  border:0;background:transparent;resize:none;
- min-height:40px;max-height:130px;padding:8px;
+ min-height:42px;max-height:130px;padding:8px;
  font-size:15px
 }
-.composerbottom{display:flex;align-items:center;gap:5px}
-.composerbottom button{padding:8px 11px}
-.composerbottom .send{margin-left:auto;border-radius:13px}
-.filehint{font-size:11px;color:var(--muted);padding:0 8px 5px;overflow-wrap:anywhere}
-.chatfoot{text-align:center;font-size:10px;color:var(--muted);padding:5px}
+.composerbottom{display:flex;align-items:center;gap:6px}
+.composerbottom button{padding:8px 12px}
+.composerbottom .send{margin-left:auto;border-radius:14px}
+.chatfoot{text-align:center;font-size:10px;color:var(--muted);padding:6px}
+
 .listitem{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .listitem:last-child{border:0}
-.historyitem{padding:10px;border-radius:12px;cursor:pointer;margin:5px 0}
-.historyitem:hover{background:var(--soft)}
+.historyitem{padding:11px;border-radius:12px;cursor:pointer;margin:5px 0;border:1px solid transparent}
+.historyitem:hover{background:var(--soft);border-color:var(--line)}
 .historyitem b{font-size:13px}
 .historyitem small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.preview-img{max-width:100%;max-height:240px;border-radius:14px;margin-top:10px;border:1px solid var(--line);display:none}
+.result-box{white-space:pre-wrap;line-height:1.65;font-size:14px;background:var(--soft);padding:14px;border-radius:14px;border:1px solid var(--line);margin-top:10px}
+.toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
+ background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;
+ font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;
+ z-index:60;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.25)
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 .overlay{
- display:none;position:fixed;inset:0;background:#0006;z-index:35
+ display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);
+ backdrop-filter:blur(3px);z-index:35
 }
 .overlay.show{display:block}
+
 @media(max-width:700px){
  #mobileMenu{display:grid}
  nav{
   display:none;position:fixed;z-index:40;top:calc(var(--header) + env(safe-area-inset-top));
-  bottom:0;left:0;width:275px;box-shadow:0 10px 30px #0003
+  bottom:0;left:0;width:275px;box-shadow:0 14px 36px rgba(0,0,0,.25)
  }
  nav.open{display:flex}
- main{padding:12px}
- .welcome{padding:18px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .tile{padding:12px;min-height:95px}
+ main{padding:14px}
+ .welcome{padding:20px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tile{padding:13px;min-height:98px}
  #chat.page.active{display:flex;height:100%;padding:0;overflow:hidden}
- .chatbox{border-radius:14px;padding:10px 8px}
- .msg{max-width:96%}
- .composer{border-radius:17px}
-}
-@media(prefers-reduced-motion:no-preference){
- button,.tile{transition:transform .12s,background .15s}
- button:active,.tile:active{transform:scale(.98)}
+ .chatbox{border-radius:16px;padding:10px 9px}
+ .msg{max-width:92%}
+ .composer{border-radius:18px}
 }
 </style>
 </head>
 
 <body>
 <header>
- <button id="mobileMenu" class="secondary iconbtn">☰</button>
+ <button id="mobileMenu" class="iconbtn" aria-label="মেনু">☰</button>
  <div class="logo">AI</div>
- <div class="brand">MY AI SCHOOL<small>Learn • Explore • Grow</small></div>
- <div id="status">AI সংযোগ হচ্ছে…</div>
+ <div class="brand">MY AI SCHOOL<small>LEARN • PRACTICE • GROW</small></div>
+ <div id="status">AI প্রস্তুত</div>
+ <button class="pro-pill" data-page="pro">⭐ PRO</button>
  <button class="iconbtn" id="themeToggle" title="থিম পরিবর্তন">☀️</button>
 </header>
 
@@ -181,16 +245,14 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
  <button data-page="voice">🎙️ ভয়েস সহকারী</button>
  <button data-page="quiz">📝 কুইজ</button>
  <button data-page="english">🇬🇧 ইংরেজি শিক্ষক</button>
- <button data-page="career">🎯 ক্যারিয়ার ও দক্ষতা</button>
- <button data-page="jobs">💼 চাকরির তথ্য</button>
  <button data-page="routine">📅 পড়ার রুটিন</button>
  <button data-page="notes">📒 আমার নোট</button>
  <button data-page="history">🕘 চ্যাট হিস্টোরি</button>
- <button data-page="districts">🇧🇩 বাংলাদেশ পরিচিতি</button>
  <div class="navlabel">অ্যাকাউন্ট ও অ্যাপ</div>
+ <button data-page="pro">⭐ প্রিমিয়াম প্ল্যান</button>
  <button data-page="profile">👤 প্রোফাইল</button>
  <button data-page="settings">⚙️ সেটিংস</button>
- <button class="founder-menu" data-page="founder">👤 প্রতিষ্ঠাতা পরিচিতি</button>
+ <button class="my-id-btn" data-page="myid">🪪 আমার পরিচয়</button>
 </nav>
 
 <div class="overlay" id="overlay"></div>
@@ -200,8 +262,257 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 <section class="page active" id="home">
  <div class="welcome">
   <h1>স্বাগতম MY AI SCHOOL-এ</h1>
-  <p>পড়াশোনা, শেখা ও নিজের দক্ষতা বাড়ানোর স্মার্ট সহকারী।</p>
+  <p>সহজ বাংলায় পড়াশোনা, কুইজ, ইংরেজি অনুশীলন ও স্মার্ট এআই সহায়তা।</p>
+  <div class="actions">
+   <button class="hero-btn" data-go="chat">💬 এখনই প্রশ্ন করো</button>
+   <button class="hero-sub" data-go="myid">🪪 আমার পরিচয়</button>
+  </div>
  </div>
  <div class="grid">
   <div class="card tile" data-go="chat">💬<b>AI চ্যাট</b><span>যেকোনো প্রশ্ন করো</span></div>
-  <div class="card tile" data-go="image">🖼️<b>ছবি বিশ্লেষণ</b><span>ছবি থেকে বুঝে নাও
+  <div class="card tile" data-go="image">🖼️<b>ছবি বিশ্লেষণ</b><span>ছবি থেকে বুঝে নাও</span></div>
+  <div class="card tile" data-go="voice">🎙️<b>ভয়েস সহকারী</b><span>কথা বলে শেখো</span></div>
+  <div class="card tile" data-go="quiz">📝<b>কুইজ</b><span>নিজেকে যাচাই করো</span></div>
+  <div class="card tile" data-go="english">🇬🇧<b>ইংরেজি শিক্ষক</b><span>স্পোকেন ও গ্রামার</span></div>
+  <div class="card tile" data-go="routine">📅<b>পড়ার রুটিন</b><span>স্মার্ট স্টাডি প্ল্যান</span></div>
+  <div class="card tile" data-go="notes">📒<b>আমার নোট</b><span>গুরুত্বপূর্ণ পয়েন্ট</span></div>
+  <div class="card tile" data-go="myid">🪪<b>আমার পরিচয়</b><span>প্রতিষ্ঠাতা ও অ্যাপ তথ্য</span></div>
+ </div>
+</section>
+
+<section class="page chatpage" id="chat">
+ <div class="chathead">
+  <h2>💬 AI চ্যাট</h2>
+  <button class="secondary" id="newChatBtn">+ নতুন চ্যাট</button>
+ </div>
+ <div class="chatbox" id="chatbox">
+  <div class="chatwelcome" id="chatwelcome">
+   <div class="biglogo">AI</div>
+   <h3>কী শিখতে বা জানতে চান?</h3>
+   <p class="small">বিষয়, গণিত, বিজ্ঞানের ধারণা বা প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞাসা করুন।</p>
+  </div>
+ </div>
+ <div class="composer">
+  <textarea id="chatInput" placeholder="এখানে আপনার প্রশ্ন লিখুন... (Enter দিলে সেন্ড হবে)" rows="1"></textarea>
+  <div class="composerbottom">
+   <button class="secondary" id="quickPromptBtn">💡 সাজেশন</button>
+   <button class="ghost" id="clearChatBtn">মুছুন</button>
+   <button class="send" id="sendChatBtn">পাঠান ➤</button>
+  </div>
+ </div>
+ <div class="chatfoot">MY AI SCHOOL • Learn • Practice • Grow</div>
+</section>
+
+<section class="page" id="image">
+ <h2>🖼️ ছবি বিশ্লেষণ</h2>
+ <div class="card">
+  <p class="small">প্রশ্ন, নোট বা ডায়াগ্রামের ছবি আপলোড করে সহজ ব্যাখ্যা নিন।</p>
+  <input type="file" id="imgFile" accept="image/*">
+  <img id="imgPreview" class="preview-img" alt="ছবির প্রিভিউ">
+  <input type="text" id="imgPrompt" placeholder="ছবি নিয়ে কী জানতে চান?" style="margin-top:10px">
+  <div class="actions"><button id="analyzeImgBtn">বিশ্লেষণ করো</button></div>
+  <div id="imgResult" class="result-box" style="display:none"></div>
+ </div>
+</section>
+
+<section class="page" id="voice">
+ <h2>🎙️ ভয়েস সহকারী</h2>
+ <div class="card">
+  <div class="actions">
+   <button id="startVoiceBtn">🎤 কথা বলা শুরু করুন</button>
+   <button class="secondary" id="speakBtn">🔊 পড়ে শোনাও</button>
+  </div>
+  <textarea id="voiceText" placeholder="আপনার কথা বা প্রশ্ন এখানে আসবে..." style="margin-top:12px"></textarea>
+  <div class="actions"><button id="askVoiceBtn">উত্তর দিন</button></div>
+  <div id="voiceResult" class="result-box" style="display:none"></div>
+ </div>
+</section>
+
+<section class="page" id="quiz">
+ <h2>📝 কুইজ প্র্যাকটিস</h2>
+ <div class="card">
+  <div class="row">
+   <input type="text" id="quizTopic" placeholder="বিষয় লিখুন (যেমন: সাধারণ জ্ঞান, গণিত, বিজ্ঞান)">
+   <button id="genQuizBtn">কুইজ বানাও</button>
+  </div>
+  <div id="quizResult" class="result-box" style="display:none"></div>
+ </div>
+</section>
+
+<section class="page" id="english">
+ <h2>🇬🇧 ইংরেজি শিক্ষক</h2>
+ <div class="card">
+  <textarea id="engInput" placeholder="ইংরেজি বাক্য বা অনুচ্ছেদ লিখুন..."></textarea>
+  <div class="actions"><button id="engCheckBtn">চেক ও ব্যাখ্যা করো</button></div>
+  <div id="engResult" class="result-box" style="display:none"></div>
+ </div>
+</section>
+
+<section class="page" id="routine">
+ <h2>📅 পড়ার রুটিন</h2>
+ <div class="card">
+  <div class="row">
+   <input type="text" id="routineGoal" placeholder="যেমন: প্রতিদিন ৪ ঘণ্টা পড়া ও কুইজ অনুশীলন">
+   <button id="genRoutineBtn">রুটিন বানাও</button>
+  </div>
+  <div id="routineResult" class="result-box" style="display:none"></div>
+ </div>
+</section>
+
+<section class="page" id="notes">
+ <h2>📒 আমার নোট</h2>
+ <div class="card">
+  <input type="text" id="noteTitle" placeholder="নোটের শিরোনাম...">
+  <textarea id="noteBody" placeholder="গুরুত্বপূর্ণ পয়েন্ট লিখুন..." style="margin-top:8px"></textarea>
+  <div class="actions"><button id="saveNoteBtn">নোট সংরক্ষণ করুন</button></div>
+ </div>
+ <div class="card" id="notesList"></div>
+</section>
+
+<section class="page" id="history">
+ <h2>🕘 চ্যাট হিস্টোরি</h2>
+ <div class="card">
+  <div class="row">
+   <span class="small" style="flex:1">সংরক্ষিত চ্যাট সেশনগুলো</span>
+   <button class="secondary" id="clearHistoryBtn">সব মুছুন</button>
+  </div>
+  <div id="historyList" style="margin-top:10px"></div>
+ </div>
+</section>
+
+<section class="page" id="pro">
+ <h2>⭐ MY AI SCHOOL প্রিমিয়াম</h2>
+ <div class="two-col">
+  <div class="card">
+   <span class="badge">FREE</span>
+   <h3 style="margin-top:10px">বেসিক প্ল্যান</h3>
+   <div class="listitem">✓ চ্যাট, কুইজ ও ইংরেজি অনুশীলন</div>
+   <div class="listitem">✓ নোট ও রুটিন সেভ</div>
+  </div>
+  <div class="card pro-card">
+   <span class="badge gold">PRO</span>
+   <h3 style="margin-top:10px">প্রিমিয়াম প্ল্যান</h3>
+   <div class="listitem">★ দ্রুত AI সহায়তা ও বাড়তি কুইজ</div>
+   <div class="listitem">★ অ্যাড-ফ্রি ও প্রিমিয়াম স্টাডি মোড</div>
+   <div class="actions"><button id="activateProBtn">PRO স্ট্যাটাস বদলান</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="profile">
+ <h2>👤 প্রোফাইল</h2>
+ <div class="card">
+  <input type="text" id="profName" placeholder="আপনার নাম" style="margin-bottom:10px">
+  <input type="text" id="profLevel" placeholder="শ্রেণি বা পড়াশোনার স্তর" style="margin-bottom:10px">
+  <button id="saveProfileBtn">সেভ করুন</button>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <h2>⚙️ সেটিংস</h2>
+ <div class="card">
+  <h3>Gemini API Key</h3>
+  <p class="small">API Key ডিফল্টভাবে যুক্ত আছে; চাইলে এখান থেকে পরিবর্তন বা সেভ করতে পারেন।</p>
+  <input type="password" id="geminiKeyInput" placeholder="AIzaSy... (আপনার Gemini API Key)">
+  <div class="actions">
+   <button id="saveApiBtn">API Key সেভ করুন</button>
+   <button class="secondary" id="testApiBtn">যাচাই করুন</button>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="myid">
+ <h2>🪪 আমার পরিচয়</h2>
+ <div class="card pro-card">
+  <span class="badge gold">FOUNDER & CEO</span>
+  <h3 style="margin-top:10px">Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ)</h3>
+  <p><strong>Founder & CEO, MY AI SCHOOL</strong></p>
+  <p class="small">মিশন: সহজ, দ্রুত ও আধুনিক প্রযুক্তির মাধ্যমে শিক্ষার্থীদের শেখা, অনুশীলন ও এগিয়ে যাওয়ার পথ সহজ করা।</p>
+  <div class="actions">
+   <button class="secondary" id="askFounderInChatBtn">চ্যাটে প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞেস করুন</button>
+  </div>
+ </div>
+</section>
+
+<footer>MY AI SCHOOL • Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ) • Founder & CEO</footer>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_GEMINI_KEY = "AIzaSyAt7FWyFQ_n9L_G0WB9pYWrOaFsEjqeXq0";
+const FOUNDER_INFO = "Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ)\nFounder & CEO, MY AI SCHOOL.";
+
+const KEYS = {
+  api: "myaischool_api_key",
+  theme: "myaischool_theme",
+  pro: "myaischool_pro",
+  profile: "myaischool_profile",
+  notes: "myaischool_notes",
+  history: "myaischool_history"
+};
+
+let currentChat = [];
+let imgBase64 = "";
+let imgMime = "image/jpeg";
+const $ = (id) => document.getElementById(id);
+
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+function setTheme(mode) {
+  document.documentElement.setAttribute("data-theme", mode);
+  localStorage.setItem(KEYS.theme, mode);
+  $("themeToggle").textContent = mode === "dark" ? "🌙" : "☀️";
+}
+
+function goPage(id) {
+  document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+  document.querySelectorAll("nav button[data-page]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.page === id);
+  });
+  const sec = $(id);
+  if (sec) sec.classList.add("active");
+  $("nav").classList.remove("open");
+  $("overlay").classList.remove("show");
+  if (id === "notes") renderNotes();
+  if (id === "history") renderHistory();
+}
+
+function isFounderQuestion(q) {
+  const s = (q || "").toLowerCase();
+  return (
+    s.includes("প্রতিষ্ঠাতা") ||
+    s.includes("founder") ||
+    s.includes("ceo") ||
+    s.includes("কে বানিয়েছে") ||
+    s.includes("কে তৈরি") ||
+    s.includes("মালিক") ||
+    s.includes("বুলবুল") ||
+    s.includes("bulbul")
+  );
+}
+
+function getApiKey() {
+  return (
+    $("geminiKeyInput")?.value ||
+    localStorage.getItem(KEYS.api) ||
+    DEFAULT_GEMINI_KEY
+  ).trim();
+}
+
+function updateStatus() {
+  const hasKey = Boolean(getApiKey());
+  const isPro = localStorage.getItem(KEYS.pro) === "1";
+  $("status").textContent = isPro ? "PRO • AI যুক্ত" : (hasKey ? "AI যুক্ত" : "AI প্রস্তুত");
+}
+
+async function askAI({ prompt, imageB64 = "", mime = "image/jpeg", system = "" }) {
+  if (isFounderQuestion(prompt) && !imageB64) {
+    return FOUNDER_INFO;
