@@ -3,912 +3,824 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="mobile-web-app-capable" content="yes">
-<title>MY AI SCHOOL Premium</title>
+<meta name="theme-color" content="#2563eb">
+<title>MY AI SCHOOL — Learn • Practice • Grow</title>
 
 <style>
 :root{
- --blue:#3157d5;--purple:#7651d8;--ink:#17223b;
- --muted:#77829a;--line:#e7eaf2;--bg:#f4f6fb;--card:#fff;
- --header-height:75px;
+ --blue:#2563eb;--purple:#7c3aed;--gold:#f59e0b;--green:#10b981;
+ --bg:#f8fafc;--panel:#ffffff;--ink:#0f172a;
+ --muted:#64748b;--line:#e2e8f0;
+ --soft:#eff6ff;--user:#2563eb;--user-ink:#ffffff;
+ --shadow:0 4px 20px rgba(15,23,42,.05);
+ --header:64px;
 }
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-body{background:var(--bg);color:var(--ink)}
+[data-theme="dark"]{
+ --bg:#0b1120;--panel:#131c31;--ink:#f1f5f9;
+ --muted:#94a3b8;--line:#1e293b;
+ --soft:#1e293b;--user:#2563eb;--user-ink:#ffffff;
+ --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+body{background:var(--bg);color:var(--ink);overflow:hidden}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:var(--blue);color:white;font-weight:650}
-button:disabled{opacity:.55;cursor:not-allowed}
-button.secondary{background:#edf1ff;color:var(--blue)}
-button.ghost{background:transparent;color:var(--ink)}
+button{
+ cursor:pointer;border:0;border-radius:12px;padding:10px 15px;
+ background:var(--blue);color:#fff;font-weight:600;
+ box-shadow:0 2px 8px rgba(37,99,235,.22)
+}
+button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+button.secondary{background:var(--soft);color:var(--blue);box-shadow:none}
+button.ghost{background:transparent;color:var(--ink);box-shadow:none}
+button.iconbtn{
+ width:40px;height:40px;padding:0;display:grid;place-items:center;
+ background:var(--soft);color:var(--ink);font-size:17px;box-shadow:none
+}
+.pro-pill{
+ background:linear-gradient(135deg,#f59e0b,#d97706);
+ color:#fff;font-size:11px;font-weight:800;padding:6px 11px;
+ border-radius:999px;letter-spacing:.4px;box-shadow:0 2px 10px rgba(245,158,11,.3)
+}
+.badge{
+ display:inline-block;padding:4px 9px;border-radius:999px;
+ font-size:11px;font-weight:700;background:var(--soft);color:var(--blue)
+}
+.badge.gold{background:rgba(245,158,11,.16);color:#d97706}
+input,textarea,select{
+ width:100%;background:var(--panel);color:var(--ink);
+ border:1px solid var(--line);border-radius:12px;
+ padding:12px;outline:none
+}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+textarea{resize:vertical;min-height:90px}
 
 header{
- position:sticky;top:0;z-index:20;
- min-height:calc(var(--header-height) + env(safe-area-inset-top));
- padding:calc(17px + env(safe-area-inset-top)) 15px 13px;
- background:#fff;border-bottom:1px solid var(--line);
- display:flex;align-items:center;gap:10px
+ height:calc(var(--header) + env(safe-area-inset-top));
+ padding:env(safe-area-inset-top) 14px 0;
+ position:relative;z-index:30;
+ display:flex;align-items:center;gap:10px;
+ background:color-mix(in srgb,var(--panel) 88%,transparent);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--line)
 }
 .logo{
- width:38px;height:38px;flex-shrink:0;border-radius:12px;
+ width:38px;height:38px;border-radius:12px;
  background:linear-gradient(135deg,var(--blue),var(--purple));
- display:grid;place-items:center;color:#fff;font-weight:900
+ color:#fff;display:grid;place-items:center;font-weight:900;
+ box-shadow:0 4px 12px rgba(37,99,235,.28)
 }
-.brand{font-weight:850;line-height:1.15}
-.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:3px}
-#status{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+.brand{font-weight:800;font-size:15px;line-height:1.15;letter-spacing:-.2px}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;margin-top:2px;letter-spacing:.6px}
+#status{
+ font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap;
+ background:var(--soft);padding:5px 9px;border-radius:999px
+}
 #mobileMenu{display:none}
 
-.layout{display:flex;min-height:calc(100dvh - var(--header-height))}
-nav{width:230px;background:#fff;border-right:1px solid var(--line);padding:12px;flex-shrink:0}
+.layout{height:calc(100dvh - var(--header) - env(safe-area-inset-top));display:flex}
+nav{
+ width:250px;flex-shrink:0;background:var(--panel);
+ border-right:1px solid var(--line);padding:12px;
+ overflow-y:auto;display:flex;flex-direction:column;gap:4px
+}
 nav button{
- width:100%;text-align:left;background:transparent;color:#4b5874;
- margin:2px 0;font-weight:600
+ text-align:left;background:transparent;color:var(--muted);
+ font-weight:600;width:100%;padding:11px 12px;box-shadow:none
 }
-nav button.active,nav button:hover{background:#edf1ff;color:var(--blue)}
-main{flex:1;min-width:0;max-width:1050px;margin:auto;padding:18px;width:100%}
-.page{display:none}
+nav button.active,nav button:hover{background:var(--soft);color:var(--blue)}
+nav .navlabel{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:14px 10px 4px}
+nav button.my-id-btn{
+ font-size:12px;padding:9px 11px;margin-top:auto;
+ border-top:1px solid var(--line);border-radius:10px;color:var(--purple);font-weight:700
+}
+
+main{flex:1;min-width:0;overflow-y:auto;padding:22px}
+.page{display:none;max-width:1100px;margin:0 auto}
 .page.active{display:block}
-.welcome{
- background:linear-gradient(120deg,#3157d5,#7651d8);
- color:#fff;border-radius:20px;padding:22px;margin-bottom:16px
-}
-.welcome h1{margin:0 0 7px;font-size:25px}
-.welcome p{margin:0;opacity:.9}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}
-.tile{cursor:pointer;min-height:105px;transition:transform .15s}
-.tile:active{transform:scale(.98)}
-.tile b{display:block;margin:8px 0 3px}
-.tile span{font-size:12px;color:var(--muted)}
-h2{font-size:20px;margin:4px 0 14px}
+h1{font-size:24px;font-weight:800;margin:0 0 8px}
+h2{font-size:20px;font-weight:750;margin:4px 0 12px}
 h3{font-size:16px;margin:0 0 10px}
-input,textarea,select{
- width:100%;border:1px solid var(--line);border-radius:12px;
- padding:12px;background:#fff;color:var(--ink);outline:none
+p{line-height:1.65}
+.small{font-size:12px;color:var(--muted)}
+.welcome{
+ background:linear-gradient(135deg,#2563eb,#7c3aed);
+ color:#fff;border-radius:22px;padding:24px;margin-bottom:18px;
+ box-shadow:0 10px 28px rgba(37,99,235,.22)
 }
-textarea{min-height:90px;resize:vertical}
+.welcome p{margin:6px 0 14px;opacity:.92}
+.welcome .hero-btn{
+ background:#fff;color:#1e3a8a;font-weight:700;
+ padding:9px 16px;border-radius:11px;box-shadow:none
+}
+.welcome .hero-sub{
+ background:rgba(255,255,255,.18);color:#fff;font-weight:600;
+ padding:9px 14px;border-radius:11px;box-shadow:none
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:18px;padding:16px;margin-bottom:12px;
+ box-shadow:var(--shadow)
+}
+.pro-card{
+ border:1.5px solid #f59e0b;
+ background:linear-gradient(180deg,color-mix(in srgb,#f59e0b 8%,var(--panel)),var(--panel))
+}
+.tile{cursor:pointer;min-height:108px;display:flex;flex-direction:column;justify-content:center}
+.tile b{display:block;margin:8px 0 4px;font-size:14.5px}
+.tile span{font-size:12px;color:var(--muted);line-height:1.4}
 .row{display:flex;gap:8px;align-items:center}
 .row>*{min-width:0}
-.row input{flex:1}
-.chatbox{
- height:min(55dvh,520px);overflow:auto;background:#fff;
- border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0
-}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+
 .msg{
- max-width:90%;padding:11px 13px;border-radius:14px;
- margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55
+ max-width:86%;padding:12px 15px;border-radius:18px;
+ margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;
+ line-height:1.6;font-size:14.5px
 }
-.msg.user{margin-left:auto;background:#eaf0ff}
-.msg.ai{background:#f0f2f7}
-.small{font-size:12px;color:var(--muted)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msg.user{
+ margin-left:auto;background:var(--user);color:var(--user-ink);
+ border-bottom-right-radius:5px;box-shadow:0 3px 12px rgba(37,99,235,.18)
+}
+.msg.ai{
+ background:var(--soft);color:var(--ink);
+ border:1px solid var(--line);border-bottom-left-radius:5px
+}
+.msg .msgtools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.msgtools button{font-size:11px;padding:5px 10px;box-shadow:none}
+.chatpage{
+ height:100%;max-width:100%;display:flex;flex-direction:column;
+ overflow:hidden;padding:0
+}
+.chathead{display:flex;align-items:center;gap:8px;padding:8px 0;flex-shrink:0}
+.chathead h2{margin:0;flex:1}
+.chatbox{
+ flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:20px;padding:14px;margin:7px 0;box-shadow:var(--shadow)
+}
+.chatwelcome{text-align:center;margin:35px auto 20px;max-width:420px}
+.chatwelcome .biglogo{
+ width:62px;height:62px;border-radius:20px;
+ display:grid;place-items:center;margin:auto auto 14px;
+ background:linear-gradient(135deg,var(--blue),var(--purple));
+ color:#fff;font-size:26px;font-weight:900;
+ box-shadow:0 8px 22px rgba(37,99,235,.25)
+}
+.composer{
+ flex-shrink:0;background:var(--panel);
+ border:1.5px solid var(--line);border-radius:20px;
+ padding:8px;box-shadow:var(--shadow)
+}
+.composer:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.composer textarea{
+ border:0;background:transparent;resize:none;
+ min-height:42px;max-height:130px;padding:8px;
+ font-size:15px
+}
+.composerbottom{display:flex;align-items:center;gap:6px}
+.composerbottom button{padding:8px 12px}
+.composerbottom .send{margin-left:auto;border-radius:14px}
+.chatfoot{text-align:center;font-size:10px;color:var(--muted);padding:6px}
+
 .listitem{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .listitem:last-child{border:0}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+.historyitem{padding:11px;border-radius:12px;cursor:pointer;margin:5px 0;border:1px solid transparent}
+.historyitem:hover{background:var(--soft);border-color:var(--line)}
+.historyitem b{font-size:13px}
+.historyitem small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.preview-img{max-width:100%;max-height:240px;border-radius:14px;margin-top:10px;border:1px solid var(--line);display:none}
+.result-box{white-space:pre-wrap;line-height:1.65;font-size:14px;background:var(--soft);padding:14px;border-radius:14px;border:1px solid var(--line);margin-top:10px}
+.toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
+ background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;
+ font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;
+ z-index:60;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.25)
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+.overlay{
+ display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);
+ backdrop-filter:blur(3px);z-index:35
+}
+.overlay.show{display:block}
 
 @media(max-width:700px){
- #mobileMenu{display:block;padding:9px 12px}
+ #mobileMenu{display:grid}
  nav{
-  display:none;position:fixed;z-index:30;
-  top:calc(var(--header-height) + env(safe-area-inset-top));
-  bottom:0;left:0;width:270px;
-  box-shadow:0 10px 30px #0002;overflow:auto
+  display:none;position:fixed;z-index:40;top:calc(var(--header) + env(safe-area-inset-top));
+  bottom:0;left:0;width:275px;box-shadow:0 14px 36px rgba(0,0,0,.25)
  }
- nav.open{display:block}
- main{padding:13px}
- .welcome{padding:18px}
+ nav.open{display:flex}
+ main{padding:14px}
+ .welcome{padding:20px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .tile{padding:13px;min-height:100px}
-
- #chat.page.active{
-  display:flex;flex-direction:column;
-  height:calc(100dvh - var(--header-height) - env(safe-area-inset-top));
-  min-height:250px;overflow:hidden
- }
- #chat h2,#chat>.small{flex-shrink:0}
- #chat .chatbox{
-  flex:1;min-height:0;height:auto;max-height:none;
-  overflow-y:auto;overscroll-behavior:contain;
-  scroll-behavior:smooth;padding:12px 3px;margin:8px 0
- }
- #chat .msg{max-width:94%;padding:13px 15px;border-radius:18px}
- #chat .msg.user{background:#e5eaff;color:#17223b}
- #chat .msg.ai{background:#fff;border:1px solid #e7eaf2}
- #chat .row{
-  flex-shrink:0;position:relative;
-  padding:8px 0;background:var(--bg);z-index:3
- }
- #chat .row input{min-height:48px;font-size:16px;border-radius:24px;padding:12px 16px}
- #chat .row button{height:48px;border-radius:24px}
- #chat .actions{flex-shrink:0;margin-top:5px}
+ .tile{padding:13px;min-height:98px}
+ #chat.page.active{display:flex;height:100%;padding:0;overflow:hidden}
+ .chatbox{border-radius:16px;padding:10px 9px}
+ .msg{max-width:92%}
+ .composer{border-radius:18px}
 }
 </style>
 </head>
 
 <body>
 <header>
-<button id="mobileMenu" class="secondary" aria-label="মেনু">☰</button>
-<div class="logo">AI</div>
-<div class="brand">MY AI SCHOOL<small>Learn • Explore • Grow</small></div>
-<div id="status">AI সংযোগ হচ্ছে…</div>
+ <button id="mobileMenu" class="iconbtn" aria-label="মেনু">☰</button>
+ <div class="logo">AI</div>
+ <div class="brand">MY AI SCHOOL<small>LEARN • PRACTICE • GROW</small></div>
+ <div id="status">AI প্রস্তুত</div>
+ <button class="pro-pill" data-page="pro">⭐ PRO</button>
+ <button class="iconbtn" id="themeToggle" title="থিম পরিবর্তন">☀️</button>
 </header>
 
 <div class="layout">
 <nav id="nav">
-<button class="active" data-page="home">🏠 হোম</button>
-<button data-page="chat">💬 AI চ্যাট</button>
-<button data-page="image">🖼️ ছবি বিশ্লেষণ</button>
-<button data-page="voice">🎙️ ভয়েস সহকারী</button>
-<button data-page="quiz">📝 কুইজ</button>
-<button data-page="english">🇬🇧 ইংরেজি শিক্ষক</button>
-<button data-page="career">🎯 ক্যারিয়ার ও দক্ষতা</button>
-<button data-page="jobs">💼 চাকরির তথ্য</button>
-<button data-page="routine">📅 পড়ার রুটিন</button>
-<button data-page="notes">📒 আমার নোট</button>
-<button data-page="history">🕘 চ্যাট হিস্টোরি</button>
-<button data-page="districts">🇧🇩 বাংলাদেশ পরিচিতি</button>
-<button data-page="profile">👤 প্রোফাইল</button>
-<button data-page="settings">⚙️ সেটিংস</button>
+ <div class="navlabel">মূল মেনু</div>
+ <button class="active" data-page="home">🏠 হোম</button>
+ <button data-page="chat">💬 AI চ্যাট</button>
+ <button data-page="image">🖼️ ছবি বিশ্লেষণ</button>
+ <button data-page="voice">🎙️ ভয়েস সহকারী</button>
+ <button data-page="quiz">📝 কুইজ</button>
+ <button data-page="english">🇬🇧 ইংরেজি শিক্ষক</button>
+ <button data-page="routine">📅 পড়ার রুটিন</button>
+ <button data-page="notes">📒 আমার নোট</button>
+ <button data-page="history">🕘 চ্যাট হিস্টোরি</button>
+ <div class="navlabel">অ্যাকাউন্ট ও অ্যাপ</div>
+ <button data-page="pro">⭐ প্রিমিয়াম প্ল্যান</button>
+ <button data-page="profile">👤 প্রোফাইল</button>
+ <button data-page="settings">⚙️ সেটিংস</button>
+ <button class="my-id-btn" data-page="myid">🪪 আমার পরিচয়</button>
 </nav>
 
-<main>
+<div class="overlay" id="overlay"></div>
+
+<main id="main">
 
 <section class="page active" id="home">
-<div class="welcome">
-<h1>স্বাগতম MY AI SCHOOL-এ</h1>
-<p>পড়াশোনা, শেখা ও নিজের দক্ষতা বাড়ানোর স্মার্ট সহকারী।</p>
-</div>
-<div class="grid">
-<div class="card tile" data-go="chat">💬<b>AI চ্যাট</b><span>যেকোনো প্রশ্ন করো</span></div>
-<div class="card tile" data-go="image">🖼️<b>ছবি বিশ্লেষণ</b><span>ছবি থেকে বুঝে নাও</span></div>
-<div class="card tile" data-go="voice">🎙️<b>ভয়েস সহকারী</b><span>কথা বলে প্রশ্ন করো</span></div>
-<div class="card tile" data-go="quiz">📝<b>কুইজ</b><span>নিজেকে যাচাই করো</span></div>
-<div class="card tile" data-go="english">🇬🇧<b>ইংরেজি শেখা</b><span>অনুশীলন ও অনুবাদ</span></div>
-<div class="card tile" data-go="career">🎯<b>ক্যারিয়ার</b><span>দক্ষতা ও পরিকল্পনা</span></div>
-<div class="card tile" data-go="jobs">💼<b>চাকরির তথ্য</b><span>CV ও ইন্টারভিউ প্রস্তুতি</span></div>
-<div class="card tile" data-go="routine">📅<b>পড়ার রুটিন</b><span>সময় অনুযায়ী পরিকল্পনা</span></div>
-<div class="card tile" data-go="notes">📒<b>আমার নোট</b><span>নিজের লেখা সংরক্ষণ</span></div>
-<div class="card tile" data-go="history">🕘<b>চ্যাট হিস্টোরি</b><span>আগের প্রশ্ন ও উত্তর</span></div>
-<div class="card tile" data-go="districts">🇧🇩<b>বাংলাদেশ</b><span>বিভাগ ও জেলা জানো</span></div>
-<div class="card tile" data-go="profile">👤<b>প্রোফাইল</b><span>নিজের তথ্য</span></div>
-<div class="card tile" data-go="settings">⚙️<b>সেটিংস</b><span>অ্যাপের তথ্য</span></div>
-</div>
-<div class="card">
-<h3>আজকের শেখার পরামর্শ</h3>
-<p>প্রতিদিন অল্প অল্প করে শেখো। মনে রেখো, জ্ঞান এমন সম্পদ—যত খরচ করবে, তত বাড়বে! 😄</p>
-</div>
+ <div class="welcome">
+  <h1>স্বাগতম MY AI SCHOOL-এ</h1>
+  <p>সহজ বাংলায় পড়াশোনা, কুইজ, ইংরেজি অনুশীলন ও স্মার্ট এআই সহায়তা।</p>
+  <div class="actions">
+   <button class="hero-btn" data-go="chat">💬 এখনই প্রশ্ন করো</button>
+   <button class="hero-sub" data-go="myid">🪪 আমার পরিচয়</button>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="card tile" data-go="chat">💬<b>AI চ্যাট</b><span>যেকোনো প্রশ্ন করো</span></div>
+  <div class="card tile" data-go="image">🖼️<b>ছবি বিশ্লেষণ</b><span>ছবি থেকে বুঝে নাও</span></div>
+  <div class="card tile" data-go="voice">🎙️<b>ভয়েস সহকারী</b><span>কথা বলে শেখো</span></div>
+  <div class="card tile" data-go="quiz">📝<b>কুইজ</b><span>নিজেকে যাচাই করো</span></div>
+  <div class="card tile" data-go="english">🇬🇧<b>ইংরেজি শিক্ষক</b><span>স্পোকেন ও গ্রামার</span></div>
+  <div class="card tile" data-go="routine">📅<b>পড়ার রুটিন</b><span>স্মার্ট স্টাডি প্ল্যান</span></div>
+  <div class="card tile" data-go="notes">📒<b>আমার নোট</b><span>গুরুত্বপূর্ণ পয়েন্ট</span></div>
+  <div class="card tile" data-go="myid">🪪<b>আমার পরিচয়</b><span>প্রতিষ্ঠাতা ও অ্যাপ তথ্য</span></div>
+ </div>
 </section>
 
-<section class="page" id="chat">
-<h2>AI চ্যাট</h2>
-<div class="small">প্রশ্ন করো, গল্প করো, নতুন কিছু শেখো। 😊</div>
-<div class="chatbox" id="chatBox" aria-live="polite">
-<div class="msg ai">আমি MY AI SCHOOL-এর AI শিক্ষক। কী জানতে চাও? 😊</div>
-</div>
-<div class="row">
-<input id="chatInput" placeholder="তোমার প্রশ্ন লিখো…" autocomplete="off">
-<button id="sendChat">পাঠাও</button>
-</div>
-<div class="actions">
-<button class="secondary" id="clearChat">নতুন চ্যাট</button>
-<button class="secondary" id="speakLast">উত্তর শুনো</button>
-</div>
+<section class="page chatpage" id="chat">
+ <div class="chathead">
+  <h2>💬 AI চ্যাট</h2>
+  <button class="secondary" id="newChatBtn">+ নতুন চ্যাট</button>
+ </div>
+ <div class="chatbox" id="chatbox">
+  <div class="chatwelcome" id="chatwelcome">
+   <div class="biglogo">AI</div>
+   <h3>কী শিখতে বা জানতে চান?</h3>
+   <p class="small">বিষয়, গণিত, বিজ্ঞানের ধারণা বা প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞাসা করুন।</p>
+  </div>
+ </div>
+ <div class="composer">
+  <textarea id="chatInput" placeholder="এখানে আপনার প্রশ্ন লিখুন... (Enter দিলে সেন্ড হবে)" rows="1"></textarea>
+  <div class="composerbottom">
+   <button class="secondary" id="quickPromptBtn">💡 সাজেশন</button>
+   <button class="ghost" id="clearChatBtn">মুছুন</button>
+   <button class="send" id="sendChatBtn">পাঠান ➤</button>
+  </div>
+ </div>
+ <div class="chatfoot">MY AI SCHOOL • Learn • Practice • Grow</div>
 </section>
 
 <section class="page" id="image">
-<h2>ছবি বিশ্লেষণ</h2>
-<div class="card">
-<p>বই, প্রশ্ন বা পড়াশোনার ছবি নির্বাচন করো।</p>
-<input type="file" id="imageFile" accept="image/*">
-<textarea id="imagePrompt" placeholder="ছবি সম্পর্কে কী জানতে চাও? (ঐচ্ছিক)"></textarea>
-<button id="analyzeImage">ছবি বিশ্লেষণ করো</button>
-<div id="imageAnswer" class="msg ai" style="display:none;margin-top:12px"></div>
-<button id="speakImage" class="secondary" style="display:none">উত্তর শুনো</button>
-</div>
+ <h2>🖼️ ছবি বিশ্লেষণ</h2>
+ <div class="card">
+  <p class="small">প্রশ্ন, নোট বা ডায়াগ্রামের ছবি আপলোড করে সহজ ব্যাখ্যা নিন।</p>
+  <input type="file" id="imgFile" accept="image/*">
+  <img id="imgPreview" class="preview-img" alt="ছবির প্রিভিউ">
+  <input type="text" id="imgPrompt" placeholder="ছবি নিয়ে কী জানতে চান?" style="margin-top:10px">
+  <div class="actions"><button id="analyzeImgBtn">বিশ্লেষণ করো</button></div>
+  <div id="imgResult" class="result-box" style="display:none"></div>
+ </div>
 </section>
 
 <section class="page" id="voice">
-<h2>ভয়েস সহকারী</h2>
-<div class="card">
-<p>মাইক্রোফোনে কথা বলো, অথবা লেখা টাইপ করে শোনো।</p>
-<button id="startVoice">🎙️ কথা বলা শুরু</button>
-<p id="voiceText" class="small">এখানে তোমার কথা দেখা যাবে।</p>
-<textarea id="voiceInput" placeholder="অথবা এখানে লিখো…"></textarea>
-<div class="actions">
-<button id="askVoice">AI-কে জিজ্ঞেস করো</button>
-<button class="secondary" id="readVoice">লেখা পড়ে শোনাও</button>
-</div>
-<div id="voiceAnswer" class="msg ai"></div>
-</div>
+ <h2>🎙️ ভয়েস সহকারী</h2>
+ <div class="card">
+  <div class="actions">
+   <button id="startVoiceBtn">🎤 কথা বলা শুরু করুন</button>
+   <button class="secondary" id="speakBtn">🔊 পড়ে শোনাও</button>
+  </div>
+  <textarea id="voiceText" placeholder="আপনার কথা বা প্রশ্ন এখানে আসবে..." style="margin-top:12px"></textarea>
+  <div class="actions"><button id="askVoiceBtn">উত্তর দিন</button></div>
+  <div id="voiceResult" class="result-box" style="display:none"></div>
+ </div>
 </section>
 
 <section class="page" id="quiz">
-<h2>শেখার কুইজ</h2>
-<div class="card">
-<label>বিষয় নির্বাচন</label>
-<select id="quizTopic">
-<option>সাধারণ জ্ঞান</option><option>বিজ্ঞান</option>
-<option>গণিত</option><option>ইংরেজি</option><option>বাংলাদেশ</option>
-</select>
-<button id="makeQuiz" style="margin-top:10px">নতুন কুইজ তৈরি করো</button>
-<div id="quizArea" class="msg ai"></div>
-</div>
+ <h2>📝 কুইজ প্র্যাকটিস</h2>
+ <div class="card">
+  <div class="row">
+   <input type="text" id="quizTopic" placeholder="বিষয় লিখুন (যেমন: সাধারণ জ্ঞান, গণিত, বিজ্ঞান)">
+   <button id="genQuizBtn">কুইজ বানাও</button>
+  </div>
+  <div id="quizResult" class="result-box" style="display:none"></div>
+ </div>
 </section>
 
 <section class="page" id="english">
-<h2>ইংরেজি শিক্ষক</h2>
-<div class="card">
-<p>বাংলা থেকে ইংরেজি, ইংরেজি থেকে বাংলা, Grammar ও কথোপকথন অনুশীলন।</p>
-<textarea id="englishInput" placeholder="বাংলা বা ইংরেজি বাক্য লিখো…"></textarea>
-<div class="actions">
-<button data-eng="অনুবাদ করো">অনুবাদ</button>
-<button data-eng="ব্যাকরণ বুঝিয়ে দাও">Grammar</button>
-<button data-eng="সহজ ইংরেজি কথোপকথন অনুশীলন করাও">কথোপকথন</button>
-</div>
-<div id="englishAnswer" class="msg ai"></div>
-</div>
-</section>
-
-<section class="page" id="career">
-<h2>ক্যারিয়ার ও দক্ষতা</h2>
-<div class="card">
-<textarea id="careerInput" placeholder="তোমার পড়াশোনা, আগ্রহ বা কোন দক্ষতা শিখতে চাও লিখো…"></textarea>
-<div class="actions">
-<button id="careerPlan">পরামর্শ দাও</button>
-<button class="secondary" id="skillPlan">দক্ষতা শেখার পরিকল্পনা</button>
-</div>
-<div id="careerAnswer" class="msg ai"></div>
-</div>
-</section>
-
-<section class="page" id="jobs">
-<h2>চাকরির তথ্য</h2>
-<div class="card">
-<p>চাকরির প্রস্তুতি, CV, ইন্টারভিউ ও আবেদন সম্পর্কে AI সহায়তা নাও। চাকরির বিজ্ঞপ্তি যাচাই না করে ব্যক্তিগত তথ্য বা টাকা দেবে না।</p>
-<textarea id="jobInput" placeholder="যেমন: SSC পাসের পর কী ধরনের বৈধ চাকরির প্রস্তুতি নিতে পারি?"></textarea>
-<button id="jobAsk" style="margin-top:8px">জিজ্ঞেস করো</button>
-<div id="jobAnswer" class="msg ai"></div>
-</div>
+ <h2>🇬🇧 ইংরেজি শিক্ষক</h2>
+ <div class="card">
+  <textarea id="engInput" placeholder="ইংরেজি বাক্য বা অনুচ্ছেদ লিখুন..."></textarea>
+  <div class="actions"><button id="engCheckBtn">চেক ও ব্যাখ্যা করো</button></div>
+  <div id="engResult" class="result-box" style="display:none"></div>
+ </div>
 </section>
 
 <section class="page" id="routine">
-<h2>পড়ার রুটিন</h2>
-<div class="card">
-<input id="routineTitle" placeholder="বিষয় বা কাজ">
-<input id="routineTime" type="time" style="margin-top:8px">
-<button id="addRoutine" style="margin-top:8px">রুটিনে যোগ করো</button>
-<div id="routineList" style="margin-top:12px"></div>
-<button class="secondary" id="clearRoutine">সব মুছো</button>
-</div>
+ <h2>📅 পড়ার রুটিন</h2>
+ <div class="card">
+  <div class="row">
+   <input type="text" id="routineGoal" placeholder="যেমন: প্রতিদিন ৪ ঘণ্টা পড়া ও কুইজ অনুশীলন">
+   <button id="genRoutineBtn">রুটিন বানাও</button>
+  </div>
+  <div id="routineResult" class="result-box" style="display:none"></div>
+ </div>
 </section>
 
 <section class="page" id="notes">
-<h2>আমার নোট</h2>
-<div class="card">
-<input id="noteTitle" placeholder="নোটের শিরোনাম">
-<textarea id="noteBody" placeholder="এখানে নোট লিখো…" style="margin-top:8px"></textarea>
-<button id="saveNote">নোট সংরক্ষণ</button>
-<div id="noteList" style="margin-top:12px"></div>
-</div>
+ <h2>📒 আমার নোট</h2>
+ <div class="card">
+  <input type="text" id="noteTitle" placeholder="নোটের শিরোনাম...">
+  <textarea id="noteBody" placeholder="গুরুত্বপূর্ণ পয়েন্ট লিখুন..." style="margin-top:8px"></textarea>
+  <div class="actions"><button id="saveNoteBtn">নোট সংরক্ষণ করুন</button></div>
+ </div>
+ <div class="card" id="notesList"></div>
 </section>
 
 <section class="page" id="history">
-<h2>চ্যাট হিস্টোরি</h2>
-<div class="card">
-<div id="historyList">এখনো কোনো চ্যাট সংরক্ষিত হয়নি।</div>
-<button class="secondary" id="clearHistory">হিস্টোরি মুছো</button>
-</div>
+ <h2>🕘 চ্যাট হিস্টোরি</h2>
+ <div class="card">
+  <div class="row">
+   <span class="small" style="flex:1">সংরক্ষিত চ্যাট সেশনগুলো</span>
+   <button class="secondary" id="clearHistoryBtn">সব মুছুন</button>
+  </div>
+  <div id="historyList" style="margin-top:10px"></div>
+ </div>
 </section>
 
-<section class="page" id="districts">
-<h2>বাংলাদেশ পরিচিতি</h2>
-<div class="card">
-<label>বিভাগ নির্বাচন করো</label>
-<select id="divisionSelect"></select>
-<div id="districtList" style="margin-top:12px"></div>
-</div>
+<section class="page" id="pro">
+ <h2>⭐ MY AI SCHOOL প্রিমিয়াম</h2>
+ <div class="two-col">
+  <div class="card">
+   <span class="badge">FREE</span>
+   <h3 style="margin-top:10px">বেসিক প্ল্যান</h3>
+   <div class="listitem">✓ চ্যাট, কুইজ ও ইংরেজি অনুশীলন</div>
+   <div class="listitem">✓ নোট ও রুটিন সেভ</div>
+  </div>
+  <div class="card pro-card">
+   <span class="badge gold">PRO</span>
+   <h3 style="margin-top:10px">প্রিমিয়াম প্ল্যান</h3>
+   <div class="listitem">★ দ্রুত AI সহায়তা ও বাড়তি কুইজ</div>
+   <div class="listitem">★ অ্যাড-ফ্রি ও প্রিমিয়াম স্টাডি মোড</div>
+   <div class="actions"><button id="activateProBtn">PRO স্ট্যাটাস বদলান</button></div>
+  </div>
+ </div>
 </section>
 
 <section class="page" id="profile">
-<h2>আমার প্রোফাইল</h2>
-<div class="card">
-<input id="profileName" placeholder="তোমার নাম">
-<input id="profileClass" placeholder="শ্রেণি / শিক্ষাগত যোগ্যতা" style="margin-top:8px">
-<button id="saveProfile" style="margin-top:8px">প্রোফাইল সংরক্ষণ</button>
-<p class="small">তোমার তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকবে।</p>
-</div>
+ <h2>👤 প্রোফাইল</h2>
+ <div class="card">
+  <input type="text" id="profName" placeholder="আপনার নাম" style="margin-bottom:10px">
+  <input type="text" id="profLevel" placeholder="শ্রেণি বা পড়াশোনার স্তর" style="margin-bottom:10px">
+  <button id="saveProfileBtn">সেভ করুন</button>
+ </div>
 </section>
 
 <section class="page" id="settings">
-<h2>সেটিংস</h2>
-<div class="card">
-<h3>অ্যাপ তথ্য</h3>
-<p>MY AI SCHOOL Premium</p>
-<p class="small">Founder & CEO: Mohammad Bulbul Ahmed</p>
-<button class="secondary" id="resetApp">এই ডিভাইসের অ্যাপ ডেটা মুছো</button>
-<p class="small">এতে সংরক্ষিত নোট, রুটিন, প্রোফাইল ও চ্যাট হিস্টোরি মুছে যাবে।</p>
-</div>
+ <h2>⚙️ সেটিংস</h2>
+ <div class="card">
+  <h3>Gemini API Key</h3>
+  <p class="small">API Key ডিফল্টভাবে যুক্ত আছে; চাইলে এখান থেকে পরিবর্তন বা সেভ করতে পারেন।</p>
+  <input type="password" id="geminiKeyInput" placeholder="AIzaSy... (আপনার Gemini API Key)">
+  <div class="actions">
+   <button id="saveApiBtn">API Key সেভ করুন</button>
+   <button class="secondary" id="testApiBtn">যাচাই করুন</button>
+  </div>
+ </div>
 </section>
 
-<footer>MY AI SCHOOL Premium • Learn something every day</footer>
+<section class="page" id="myid">
+ <h2>🪪 আমার পরিচয়</h2>
+ <div class="card pro-card">
+  <span class="badge gold">FOUNDER & CEO</span>
+  <h3 style="margin-top:10px">Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ)</h3>
+  <p><strong>Founder & CEO, MY AI SCHOOL</strong></p>
+  <p class="small">মিশন: সহজ, দ্রুত ও আধুনিক প্রযুক্তির মাধ্যমে শিক্ষার্থীদের শেখা, অনুশীলন ও এগিয়ে যাওয়ার পথ সহজ করা।</p>
+  <div class="actions">
+   <button class="secondary" id="askFounderInChatBtn">চ্যাটে প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞেস করুন</button>
+  </div>
+ </div>
+</section>
+
+<footer>MY AI SCHOOL • Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ) • Founder & CEO</footer>
 </main>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
-const $=id=>document.getElementById(id);
+const DEFAULT_GEMINI_KEY = "AIzaSyAt7FWyFQ_n9L_G0WB9pYWrOaFsEjqeXq0";
+const FOUNDER_INFO = "Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ)\nFounder & CEO, MY AI SCHOOL.";
 
-const store={
- get(k,d=[]){
-  try{return JSON.parse(localStorage.getItem('mais_'+k))??d}
-  catch{return d}
- },
- set(k,v){
-  localStorage.setItem('mais_'+k,JSON.stringify(v))
- }
+const KEYS = {
+  api: "myaischool_api_key",
+  theme: "myaischool_theme",
+  pro: "myaischool_pro",
+  profile: "myaischool_profile",
+  notes: "myaischool_notes",
+  history: "myaischool_history"
 };
 
-let lastAnswer='';
-let currentPage='home';
-let firstMessageDone=store.get('firstGreeting',false);
+let currentChat = [];
+let imgBase64 = "";
+let imgMime = "image/jpeg";
+const $ = (id) => document.getElementById(id);
 
-function showPage(page){
- if(!document.getElementById(page))page='home';
- currentPage=page;
-
- document.querySelectorAll('.page').forEach(p=>{
-  p.classList.toggle('active',p.id===page);
- });
-
- document.querySelectorAll('nav button[data-page]').forEach(b=>{
-  b.classList.toggle('active',b.dataset.page===page);
- });
-
- $('nav').classList.remove('open');
-
- if(page==='chat')setTimeout(scrollChat,100);
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 2300);
 }
 
-function go(page){
- if(!document.getElementById(page))return;
- showPage(page);
- history.pushState({page},'','#'+page);
+function setTheme(mode) {
+  document.documentElement.setAttribute("data-theme", mode);
+  localStorage.setItem(KEYS.theme, mode);
+  $("themeToggle").textContent = mode === "dark" ? "🌙" : "☀️";
 }
 
-document.querySelectorAll('nav button[data-page]').forEach(b=>{
- b.onclick=()=>go(b.dataset.page);
-});
-
-document.querySelectorAll('[data-go]').forEach(b=>{
- b.onclick=()=>go(b.dataset.go);
-});
-
-$('mobileMenu').onclick=()=>$('nav').classList.toggle('open');
-
-window.addEventListener('popstate',e=>{
- const page=e.state?.page||location.hash.replace('#','')||'home';
- showPage(page);
-});
-
-if(location.hash && document.getElementById(location.hash.slice(1))){
- showPage(location.hash.slice(1));
+function goPage(id) {
+  document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+  document.querySelectorAll("nav button[data-page]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.page === id);
+  });
+  const sec = $(id);
+  if (sec) sec.classList.add("active");
+  $("nav").classList.remove("open");
+  $("overlay").classList.remove("show");
+  if (id === "notes") renderNotes();
+  if (id === "history") renderHistory();
 }
 
-function clean(s){
- return String(s||'').replace(/\*\*/g,'').replace(/<\/?[^>]+>/g,'').trim();
+function isFounderQuestion(q) {
+  const s = (q || "").toLowerCase();
+  return (
+    s.includes("প্রতিষ্ঠাতা") ||
+    s.includes("founder") ||
+    s.includes("ceo") ||
+    s.includes("কে বানিয়েছে") ||
+    s.includes("কে তৈরি") ||
+    s.includes("মালিক") ||
+    s.includes("বুলবুল") ||
+    s.includes("bulbul")
+  );
 }
 
-function scrollChat(){
- const box=$('chatBox');
- if(box)box.scrollTop=box.scrollHeight;
+function getApiKey() {
+  return (
+    $("geminiKeyInput")?.value ||
+    localStorage.getItem(KEYS.api) ||
+    DEFAULT_GEMINI_KEY
+  ).trim();
 }
 
-function addMsg(text,who='ai'){
- const d=document.createElement('div');
- d.className='msg '+who;
- d.textContent=clean(text);
- $('chatBox').appendChild(d);
- scrollChat();
+function updateStatus() {
+  const hasKey = Boolean(getApiKey());
+  const isPro = localStorage.getItem(KEYS.pro) === "1";
+  $("status").textContent = isPro ? "PRO • AI যুক্ত" : (hasKey ? "AI যুক্ত" : "AI প্রস্তুত");
 }
 
-function saveHistory(q,a){
- let h=store.get('history',[]);
- h.unshift({q,a,at:new Date().toLocaleString('bn-BD')});
- store.set('history',h.slice(0,60));
- renderHistory();
-}
-
-function fileToBase64(file){
- return new Promise((res,rej)=>{
-  const r=new FileReader();
-  r.onload=()=>res(String(r.result).split(',')[1]);
-  r.onerror=()=>rej(new Error('ছবি পড়া যায়নি। অন্য ছবি চেষ্টা করো।'));
-  r.readAsDataURL(file);
- });
-}
-
-/* AI request */
-async function askAI(prompt,opts={}){
- if(!window.schoolModel){
-  throw new Error('Firebase AI চালু হয়নি। API Key ও Firebase সেটিংস পরীক্ষা করো।');
- }
-
- const parts=[];
-
- if(opts.file){
-  const data=await fileToBase64(opts.file);
-  parts.push({inlineData:{data,mimeType:opts.file.type||'image/jpeg'}});
- }
-
- const instruction=
- "তুমি MY AI SCHOOL-এর AI সহকারী শিক্ষক। তোমার কথাবার্তা হবে বন্ধুসুলভ, প্রাণবন্ত, স্বাভাবিক ও মজার। " +
- "ব্যবহারকারী মজা করলে সুন্দরভাবে মজা করে উত্তর দেবে। উপযুক্ত জায়গায় হালকা হাস্যরস ও মজার উদাহরণ ব্যবহার করবে। " +
- "তবে পড়াশোনা, গণিত, বিজ্ঞান বা গুরুত্বপূর্ণ বিষয়ে পরিষ্কার, নির্ভুল ও সহজ বাংলায় বুঝিয়ে দেবে। " +
- "অপ্রয়োজনীয় জোকস করবে না, কাউকে অপমান করবে না। " +
- "তথ্য নিশ্চিত না হলে তা জানাবে। অপ্রয়োজনীয় স্বাগত বাক্য দেবে না। " +
- "Markdown-এর ** চিহ্ন ব্যবহার করবে না।\n\n";
-
- parts.push(instruction+prompt);
-
- let lastError;
-
- for(let attempt=1;attempt<=3;attempt++){
-  try{
-   const result=await window.schoolModel.generateContent(parts);
-   const answer=clean(result.response.text());
-
-   if(!answer)throw new Error('AI কোনো উত্তর দেয়নি। আবার চেষ্টা করো।');
-   return answer;
-
-  }catch(error){
-   lastError=error;
-   console.error('AI attempt '+attempt,error);
-
-   const message=String(error.message||error).toLowerCase();
-   const temporaryError=
-    message.includes('429')||message.includes('500')||
-    message.includes('502')||message.includes('503')||
-    message.includes('504')||message.includes('network')||
-    message.includes('fetch')||message.includes('timeout')||
-    message.includes('temporarily');
-
-   if(!temporaryError||attempt===3)break;
-   await new Promise(resolve=>setTimeout(resolve,attempt*1500));
-  }
- }
-
- throw new Error(
-  '৩ বার চেষ্টা করেও উত্তর পাওয়া যায়নি। ইন্টারনেট, API Key অথবা Firebase সেটিংস পরীক্ষা করো। কারণ: '+
-  (lastError?.message||'অজানা সমস্যা')
- );
-}
-
-/* Chat */
-$('sendChat').onclick=sendChat;
-
-$('chatInput').addEventListener('keydown',e=>{
- if(e.key==='Enter'){
-  e.preventDefault();
-  sendChat();
- }
-});
-
-async function sendChat(){
- const q=$('chatInput').value.trim();
- if(!q)return;
-
- $('chatInput').value='';
- addMsg(q,'user');
-
- $('sendChat').disabled=true;
- $('sendChat').textContent='অপেক্ষা…';
-
- const loading=document.createElement('div');
- loading.className='msg ai';
- loading.textContent='উত্তর তৈরি হচ্ছে…';
- $('chatBox').appendChild(loading);
- scrollChat();
-
- try{
-  let a;
-
-  if(!firstMessageDone){
-   a='আসসালামু আলাইকুম! MY AI SCHOOL-এ আপনাকে স্বাগতম। 🌸';
-   firstMessageDone=true;
-   store.set('firstGreeting',true);
-  }else{
-   a=await askAI(q);
+async function askAI({ prompt, imageB64 = "", mime = "image/jpeg", system = "" }) {
+  if (isFounderQuestion(prompt) && !imageB64) {
+    return FOUNDER_INFO;
   }
 
-  lastAnswer=a;
-  loading.textContent=a;
-  saveHistory(q,a);
-
- }catch(e){
-  loading.textContent='উত্তর তৈরি করা যায়নি। '+e.message;
- }finally{
-  $('sendChat').disabled=false;
-  $('sendChat').textContent='পাঠাও';
-  scrollChat();
- }
-}
-
-$('clearChat').onclick=()=>{
- $('chatBox').innerHTML='';
- lastAnswer='';
- const welcome=document.createElement('div');
- welcome.className='msg ai';
- welcome.textContent='নতুন চ্যাট শুরু হয়েছে। কী জানতে চাও? 😊';
- $('chatBox').appendChild(welcome);
-};
-
-$('speakLast').onclick=()=>speak(lastAnswer);
-
-function speak(t){
- if(!t)return;
- if(!('speechSynthesis'in window)){
-  alert('এই ব্রাউজারে ভয়েস সুবিধা নেই');
-  return;
- }
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(t);
- u.lang='bn-BD';
- speechSynthesis.speak(u);
-}
-
-/* Image */
-$('analyzeImage').onclick=async()=>{
- const f=$('imageFile').files[0];
- if(!f){alert('আগে একটি ছবি নির্বাচন করো');return;}
-
- $('imageAnswer').style.display='block';
- $('imageAnswer').textContent='ছবি বিশ্লেষণ হচ্ছে…';
- $('analyzeImage').disabled=true;
-
- try{
-  lastAnswer=await askAI(
-   'ছবিটি মনোযোগ দিয়ে বিশ্লেষণ করো। ছবির লেখা, প্রশ্ন বা অঙ্ক সহজ বাংলায় বুঝিয়ে দাও। অঙ্ক হলে ধাপে ধাপে সমাধান করো। '+$('imagePrompt').value,
-   {file:f}
-  );
-  $('imageAnswer').textContent=lastAnswer;
-  $('speakImage').style.display='inline-block';
- }catch(e){
-  $('imageAnswer').textContent='ছবি বিশ্লেষণ করা যায়নি। '+e.message;
- }finally{
-  $('analyzeImage').disabled=false;
- }
-};
-
-$('speakImage').onclick=()=>speak(lastAnswer);
-
-/* Voice */
-$('startVoice').onclick=()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){
-  $('voiceText').textContent='এই ব্রাউজারে Speech Recognition সমর্থিত নয়।';
-  return;
- }
- const r=new SR();
- r.lang='bn-BD';
- r.onresult=e=>{
-  $('voiceInput').value=e.results[0][0].transcript;
-  $('voiceText').textContent='কথা শনাক্ত হয়েছে।';
- };
- r.onerror=()=>{
-  $('voiceText').textContent='ভয়েস শনাক্ত করা যায়নি। আবার চেষ্টা করো।';
- };
- r.start();
-};
-
-$('askVoice').onclick=async()=>{
- const q=$('voiceInput').value.trim();
- if(!q)return;
- $('voiceAnswer').textContent='উত্তর তৈরি হচ্ছে…';
- $('askVoice').disabled=true;
- try{
-  lastAnswer=await askAI(q);
-  $('voiceAnswer').textContent=lastAnswer;
- }catch(e){
-  $('voiceAnswer').textContent=e.message;
- }finally{
-  $('askVoice').disabled=false;
- }
-};
-
-$('readVoice').onclick=()=>speak($('voiceInput').value);
-
-/* Quiz */
-$('makeQuiz').onclick=async()=>{
- const topic=$('quizTopic').value;
- $('quizArea').textContent='কুইজ তৈরি হচ্ছে…';
- $('makeQuiz').disabled=true;
- try{
-  $('quizArea').textContent=await askAI(
-   topic+' বিষয়ে ৫টি সহজ MCQ কুইজ তৈরি করো। প্রতিটি প্রশ্নে ৪টি অপশন এবং শেষে সঠিক উত্তর ও সংক্ষিপ্ত ব্যাখ্যা দাও।'
-  );
- }catch(e){
-  $('quizArea').textContent=e.message;
- }finally{
-  $('makeQuiz').disabled=false;
- }
-};
-
-/* English */
-document.querySelectorAll('[data-eng]').forEach(b=>{
- b.onclick=async()=>{
-  const q=$('englishInput').value.trim();
-  if(!q)return;
-  $('englishAnswer').textContent='একটু অপেক্ষা করো…';
-  try{
-   $('englishAnswer').textContent=await askAI(b.dataset.eng+': '+q);
-  }catch(e){
-   $('englishAnswer').textContent=e.message;
+  const apiKey = getApiKey();
+  if (!apiKey) {
+    return `প্রতিষ্ঠাতা তথ্য: ${FOUNDER_INFO}`;
   }
- };
+
+  const parts = [];
+  if (imageB64) {
+    parts.push({ inline_data: { mime_type: mime, data: imageB64 } });
+  }
+  parts.push({ text: prompt });
+
+  const payload = { contents: [{ role: "user", parts }] };
+  if (system) {
+    payload.systemInstruction = { parts: [{ text: system }] };
+  }
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data?.error?.message || "API ত্রুটি হয়েছে");
+  }
+  return data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() || "কোনো উত্তর পাওয়া যায়নি।";
+}
+
+function addBubble(role, text) {
+  const w = $("chatwelcome");
+  if (w) w.style.display = "none";
+  const box = $("chatbox");
+  const div = document.createElement("div");
+  div.className = `msg ${role}`;
+  div.textContent = text;
+
+  if (role === "ai") {
+    const tools = document.createElement("div");
+    tools.className = "msgtools";
+    const copy = document.createElement("button");
+    copy.className = "secondary";
+    copy.textContent = "কপি";
+    copy.onclick = () => {
+      navigator.clipboard?.writeText(text);
+      toast("কপি করা হয়েছে");
+    };
+    tools.appendChild(copy);
+    div.appendChild(tools);
+  }
+
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function saveHistory() {
+  if (!currentChat.length) return;
+  const list = JSON.parse(localStorage.getItem(KEYS.history) || "[]");
+  list.unshift({
+    id: Date.now(),
+    title: currentChat[0].text.slice(0, 40) || "চ্যাট",
+    time: new Date().toLocaleString("bn-BD"),
+    messages: currentChat
+  });
+  localStorage.setItem(KEYS.history, JSON.stringify(list.slice(0, 25)));
+}
+
+async function sendMessage() {
+  const input = $("chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  input.value = "";
+  input.style.height = "auto";
+  currentChat.push({ role: "user", text });
+  addBubble("user", text);
+
+  $("sendChatBtn").disabled = true;
+  $("status").textContent = "ভাবছে…";
+
+  try {
+    const ans = await askAI({
+      prompt: text,
+      system: `তুমি MY AI SCHOOL-এর শিক্ষক ও সহকারী। সহজ বাংলায় গুছিয়ে উত্তর দাও। প্রতিষ্ঠাতা সম্পর্কে জানতে চাইলে অবশ্যই বলো: ${FOUNDER_INFO}`
+    });
+    currentChat.push({ role: "ai", text: ans });
+    addBubble("ai", ans);
+    saveHistory();
+  } catch (e) {
+    addBubble("ai", `⚠️ ${e.message}`);
+  } finally {
+    $("sendChatBtn").disabled = false;
+    updateStatus();
+  }
+}
+
+$("themeToggle").onclick = () => setTheme((document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark");
+$("mobileMenu").onclick = () => { $("nav").classList.toggle("open"); $("overlay").classList.toggle("show"); };
+$("overlay").onclick = () => { $("nav").classList.remove("open"); $("overlay").classList.remove("show"); };
+document.querySelectorAll("[data-page]").forEach((el) => el.addEventListener("click", () => goPage(el.dataset.page)));
+document.querySelectorAll("[data-go]").forEach((el) => el.addEventListener("click", () => goPage(el.dataset.go)));
+
+$("sendChatBtn").onclick = sendMessage;
+$("chatInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+$("chatInput").addEventListener("input", function () {
+  this.style.height = "auto";
+  this.style.height = Math.min(this.scrollHeight, 130) + "px";
 });
 
-/* Career */
-$('careerPlan').onclick=async()=>{
- $('careerAnswer').textContent='পরামর্শ তৈরি হচ্ছে…';
- try{
-  $('careerAnswer').textContent=await askAI(
-   'শিক্ষার্থীর উপযোগী ক্যারিয়ার পরামর্শ দাও: '+$('careerInput').value
-  );
- }catch(e){$('careerAnswer').textContent=e.message;}
+$("newChatBtn").onclick = () => {
+  saveHistory();
+  currentChat = [];
+  $("chatbox").innerHTML = `<div class="chatwelcome" id="chatwelcome"><div class="biglogo">AI</div><h3>নতুন চ্যাট শুরু</h3><p class="small">আপনার প্রশ্ন লিখুন।</p></div>`;
+};
+$("clearChatBtn").onclick = () => {
+  currentChat = [];
+  $("chatbox").innerHTML = `<div class="chatwelcome" id="chatwelcome"><div class="biglogo">AI</div><h3>কী শিখতে বা জানতে চান?</h3><p class="small">বিষয় বা প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞাসা করুন।</p></div>`;
+};
+$("quickPromptBtn").onclick = () => {
+  const list = [
+    "প্রতিষ্ঠাতা কে?",
+    "আজকের পড়ার একটি সহজ রুটিন বানিয়ে দাও",
+    "ইংরেজি গ্রামার সহজভাবে শেখার ৫টি নিয়ম বলো"
+  ];
+  $("chatInput").value = list[Math.floor(Math.random() * list.length)];
+  $("chatInput").focus();
 };
 
-$('skillPlan').onclick=async()=>{
- $('careerAnswer').textContent='পরিকল্পনা তৈরি হচ্ছে…';
- try{
-  $('careerAnswer').textContent=await askAI(
-   'শুরু থেকে শেখার জন্য বাস্তবসম্মত, বিনামূল্যের রিসোর্সসহ একটি দক্ষতা শেখার পরিকল্পনা দাও: '+$('careerInput').value
-  );
- }catch(e){$('careerAnswer').textContent=e.message;}
+$("askFounderInChatBtn").onclick = () => {
+  goPage("chat");
+  $("chatInput").value = "প্রতিষ্ঠাতা কে?";
+  sendMessage();
 };
 
-/* Jobs */
-$('jobAsk').onclick=async()=>{
- $('jobAnswer').textContent='উত্তর তৈরি হচ্ছে…';
- try{
-  $('jobAnswer').textContent=await askAI(
-   'বাংলাদেশের চাকরি প্রস্তুতি, CV বা ইন্টারভিউ বিষয়ে সতর্ক ও বাস্তবসম্মত তথ্য দাও। বর্তমান বিজ্ঞপ্তি যাচাই না করে কোনো চাকরিকে নিশ্চিত বলবে না। প্রশ্ন: '+$('jobInput').value
-  );
- }catch(e){$('jobAnswer').textContent=e.message;}
-};
-
-/* Routine */
-function renderRoutine(){
- const a=store.get('routine',[]);
- $('routineList').innerHTML='';
- a.forEach((x,i)=>{
-  const d=document.createElement('div');
-  d.className='listitem';
-  d.textContent=x.time+' — '+x.title+' ';
-  const b=document.createElement('button');
-  b.className='secondary';
-  b.textContent='মুছো';
-  b.onclick=()=>{
-   a.splice(i,1);
-   store.set('routine',a);
-   renderRoutine();
+$("imgFile").addEventListener("change", (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  imgMime = f.type || "image/jpeg";
+  const r = new FileReader();
+  r.onload = () => {
+    const url = String(r.result || "");
+    $("imgPreview").src = url;
+    $("imgPreview").style.display = "block";
+    imgBase64 = url.split(",")[1] || "";
   };
-  d.appendChild(b);
-  $('routineList').appendChild(d);
- });
-}
-
-$('addRoutine').onclick=()=>{
- const title=$('routineTitle').value.trim();
- const time=$('routineTime').value;
- if(!title||!time){alert('বিষয় ও সময় লিখো');return;}
- const a=store.get('routine',[]);
- a.push({title,time});
- a.sort((x,y)=>x.time.localeCompare(y.time));
- store.set('routine',a);
- $('routineTitle').value='';
- renderRoutine();
+  r.readAsDataURL(f);
+});
+$("analyzeImgBtn").onclick = async () => {
+  if (!imgBase64) return toast("আগে ছবি নির্বাচন করুন");
+  const box = $("imgResult");
+  box.style.display = "block";
+  box.textContent = "বিশ্লেষণ হচ্ছে…";
+  try {
+    box.textContent = await askAI({
+      prompt: $("imgPrompt").value.trim() || "ছবিটি সহজ বাংলায় ব্যাখ্যা করো।",
+      imageB64: imgBase64,
+      mime: imgMime
+    });
+  } catch (e) {
+    box.textContent = `⚠️ ${e.message}`;
+  }
 };
 
-$('clearRoutine').onclick=()=>{
- store.set('routine',[]);
- renderRoutine();
+$("startVoiceBtn").onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return toast("এই ব্রাউজারে ভয়েস সাপোর্ট নেই");
+  const rec = new SR();
+  rec.lang = "bn-BD";
+  rec.start();
+  toast("কথা বলুন...");
+  rec.onresult = (ev) => { $("voiceText").value = ev.results[0][0].transcript; };
+};
+$("askVoiceBtn").onclick = async () => {
+  const q = $("voiceText").value.trim();
+  if (!q) return;
+  const box = $("voiceResult");
+  box.style.display = "block";
+  box.textContent = "উত্তর তৈরি হচ্ছে…";
+  try {
+    box.textContent = await askAI({ prompt: q });
+  } catch (e) {
+    box.textContent = `⚠️ ${e.message}`;
+  }
+};
+$("speakBtn").onclick = () => {
+  const t = $("voiceResult").textContent || $("voiceText").value;
+  if (!t || !("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = "bn-BD";
+  speechSynthesis.speak(u);
 };
 
-/* Notes */
-function renderNotes(){
- const a=store.get('notes',[]);
- $('noteList').innerHTML='';
- a.forEach((x,i)=>{
-  const d=document.createElement('div');
-  d.className='listitem';
-  const b=document.createElement('b');
-  b.textContent=x.title;
-  const p=document.createElement('p');
-  p.textContent=x.body;
-  const del=document.createElement('button');
-  del.className='secondary';
-  del.textContent='মুছো';
-  del.onclick=()=>{
-   a.splice(i,1);
-   store.set('notes',a);
-   renderNotes();
+function hook(btn, inp, out, head) {
+  $(btn).onclick = async () => {
+    const v = $(inp).value.trim();
+    if (!v) return;
+    const box = $(out);
+    box.style.display = "block";
+    box.textContent = "তৈরি হচ্ছে…";
+    try {
+      box.textContent = await askAI({ prompt: `${head}\n\nবিষয়: ${v}` });
+    } catch (e) {
+      box.textContent = `⚠️ ${e.message}`;
+    }
   };
-  d.append(b,p,del);
-  $('noteList').appendChild(d);
- });
 }
+hook("genQuizBtn", "quizTopic", "quizResult", "৫টি MCQ প্রশ্ন উত্তরসহ বাংলায় তৈরি করো।");
+hook("engCheckBtn", "engInput", "engResult", "ইংরেজি লেখা ঠিক করো এবং বাংলায় ব্যাখ্যা দাও।");
+hook("genRoutineBtn", "routineGoal", "routineResult", "একটি সুন্দর দৈনিক পড়ার রুটিন বাংলায় সাজিয়ে দাও।");
 
-$('saveNote').onclick=()=>{
- const title=$('noteTitle').value.trim();
- const body=$('noteBody').value.trim();
- if(!title||!body){alert('শিরোনাম ও নোট লিখো');return;}
- const a=store.get('notes',[]);
- a.unshift({title,body});
- store.set('notes',a);
- $('noteTitle').value='';
- $('noteBody').value='';
- renderNotes();
-};
-
-/* History */
-function renderHistory(){
- const a=store.get('history',[]);
- $('historyList').innerHTML='';
- if(!a.length){
-  $('historyList').textContent='এখনো কোনো চ্যাট সংরক্ষিত হয়নি।';
-  return;
- }
- a.forEach(x=>{
-  const d=document.createElement('div');
-  d.className='listitem';
-  const b=document.createElement('b');
-  b.textContent=x.q;
-  const p=document.createElement('p');
-  p.textContent=x.a;
-  const small=document.createElement('div');
-  small.className='small';
-  small.textContent=x.at;
-  d.append(b,p,small);
-  $('historyList').appendChild(d);
- });
+function renderNotes() {
+  const notes = JSON.parse(localStorage.getItem(KEYS.notes) || "[]");
+  const box = $("notesList");
+  if (!notes.length) { box.innerHTML = `<p class="small">কোনো নোট নেই।</p>`; return; }
+  box.innerHTML = notes.map((n, i) => `
+    <div class="listitem">
+      <b>${n.title || "নোট"}</b>
+      <p class="small" style="white-space:pre-wrap;margin:6px 0">${n.body}</p>
+      <button class="ghost" style="padding:4px 8px;font-size:11px;color:#ef4444" data-d="${i}">মুছুন</button>
+    </div>
+  `).join("");
+  box.querySelectorAll("[data-d]").forEach((b) => {
+    b.onclick = () => {
+      notes.splice(Number(b.dataset.d), 1);
+      localStorage.setItem(KEYS.notes, JSON.stringify(notes));
+      renderNotes();
+    };
+  });
 }
-
-$('clearHistory').onclick=()=>{
- store.set('history',[]);
- renderHistory();
+$("saveNoteBtn").onclick = () => {
+  const title = $("noteTitle").value.trim();
+  const body = $("noteBody").value.trim();
+  if (!title && !body) return;
+  const notes = JSON.parse(localStorage.getItem(KEYS.notes) || "[]");
+  notes.unshift({ title, body });
+  localStorage.setItem(KEYS.notes, JSON.stringify(notes));
+  $("noteTitle").value = ""; $("noteBody").value = "";
+  renderNotes();
+  toast("নোট সেভ হয়েছে");
 };
 
-/* Bangladesh divisions */
-const divisions={
-'ঢাকা':['ঢাকা','গাজীপুর','নারায়ণগঞ্জ','নরসিংদী','মুন্সিগঞ্জ','মানিকগঞ্জ','মাদারীপুর','শরীয়তপুর','ফরিদপুর','গোপালগঞ্জ','রাজবাড়ী','টাঙ্গাইল','কিশোরগঞ্জ'],
-'চট্টগ্রাম':['চট্টগ্রাম','কক্সবাজার','কুমিল্লা','ব্রাহ্মণবাড়িয়া','চাঁদপুর','লক্ষ্মীপুর','নোয়াখালী','ফেনী','খাগড়াছড়ি','রাঙামাটি','বান্দরবান'],
-'রাজশাহী':['রাজশাহী','বগুড়া','জয়পুরহাট','নওগাঁ','নাটোর','চাঁপাইনবাবগঞ্জ','পাবনা','সিরাজগঞ্জ'],
-'খুলনা':['খুলনা','বাগেরহাট','সাতক্ষীরা','যশোর','নড়াইল','মাগুরা','ঝিনাইদহ','কুষ্টিয়া','চুয়াডাঙ্গা','মেহেরপুর'],
-'বরিশাল':['বরিশাল','ভোলা','পটুয়াখালী','পিরোজপুর','বরগুনা','ঝালকাঠি'],
-'সিলেট':['সিলেট','মৌলভীবাজার','হবিগঞ্জ','সুনামগঞ্জ'],
-'রংপুর':['রংপুর','দিনাজপুর','গাইবান্ধা','কুড়িগ্রাম','লালমনিরহাট','নীলফামারী','পঞ্চগড়','ঠাকুরগাঁও'],
-'ময়মনসিংহ':['ময়মনসিংহ','জামালপুর','শেরপুর','নেত্রকোনা']
-};
-
-Object.keys(divisions).forEach(x=>{
- const o=document.createElement('option');
- o.value=x;
- o.textContent=x;
- $('divisionSelect').appendChild(o);
-});
-
-function showDistricts(){
- const d=divisions[$('divisionSelect').value]||[];
- $('districtList').innerHTML='';
- d.forEach((x,i)=>{
-  const p=document.createElement('div');
-  p.className='listitem';
-  p.textContent=(i+1)+'. '+x+' জেলা';
-  $('districtList').appendChild(p);
- });
- const info=document.createElement('p');
- info.className='small';
- info.textContent='এই বিভাগে '+d.length+'টি জেলা';
- $('districtList').appendChild(info);
+function renderHistory() {
+  const list = JSON.parse(localStorage.getItem(KEYS.history) || "[]");
+  const box = $("historyList");
+  if (!list.length) { box.innerHTML = `<p class="small">কোনো হিস্টোরি নেই।</p>`; return; }
+  box.innerHTML = list.map((h, i) => `
+    <div class="historyitem" data-h="${i}"><b>${h.title}</b><small>${h.time}</small></div>
+  `).join("");
+  box.querySelectorAll("[data-h]").forEach((el) => {
+    el.onclick = () => {
+      const s = list[Number(el.dataset.h)];
+      if (!s) return;
+      currentChat = [...s.messages];
+      $("chatbox").innerHTML = "";
+      currentChat.forEach((m) => addBubble(m.role, m.text));
+      goPage("chat");
+    };
+  });
 }
-
-$('divisionSelect').onchange=showDistricts;
-showDistricts();
-
-/* Profile */
-$('saveProfile').onclick=()=>{
- store.set('profile',{
-  name:$('profileName').value,
-  cls:$('profileClass').value
- });
- alert('প্রোফাইল সংরক্ষণ হয়েছে');
+$("clearHistoryBtn").onclick = () => {
+  localStorage.removeItem(KEYS.history);
+  renderHistory();
+  toast("হিস্টোরি মুছে গেছে");
 };
 
-const prof=store.get('profile',{});
-$('profileName').value=prof.name||'';
-$('profileClass').value=prof.cls||'';
-
-/* Reset */
-$('resetApp').onclick=()=>{
- if(confirm('এই ডিভাইসের সব MY AI SCHOOL ডেটা মুছে ফেলবে?')){
-  Object.keys(localStorage)
-   .filter(k=>k.startsWith('mais_'))
-   .forEach(k=>localStorage.removeItem(k));
-  location.reload();
- }
+$("saveProfileBtn").onclick = () => {
+  localStorage.setItem(KEYS.profile, JSON.stringify({
+    name: $("profName").value.trim(),
+    level: $("profLevel").value.trim()
+  }));
+  toast("প্রোফাইল সেভ হয়েছে");
+};
+$("activateProBtn").onclick = () => {
+  const next = localStorage.getItem(KEYS.pro) === "1" ? "0" : "1";
+  localStorage.setItem(KEYS.pro, next);
+  updateStatus();
+  toast(next === "1" ? "PRO চালু হয়েছে" : "বেসিক মোড চালু হয়েছে");
+};
+$("saveApiBtn").onclick = () => {
+  localStorage.setItem(KEYS.api, $("geminiKeyInput").value.trim() || DEFAULT_GEMINI_KEY);
+  updateStatus();
+  toast("API Key সেভ হয়েছে");
+};
+$("testApiBtn").onclick = async () => {
+  try {
+    const r = await askAI({ prompt: "শুধু লিখো: সংযোগ ঠিক আছে" });
+    toast(r);
+  } catch (e) {
+    toast(e.message);
+  }
 };
 
-/* Keyboard viewport support */
-if(window.visualViewport){
- const adjustChat=()=>{
-  if(currentPage!=='chat')return;
-  const chat=$('chat');
-  const viewport=window.visualViewport;
-  const headerHeight=document.querySelector('header').getBoundingClientRect().height;
-  const available=Math.max(200,viewport.height-headerHeight);
-  chat.style.height=available+'px';
-  scrollChat();
- };
- window.visualViewport.addEventListener('resize',adjustChat);
- window.visualViewport.addEventListener('scroll',adjustChat);
+setTheme(localStorage.getItem(KEYS.theme) || "light");
+if (!localStorage.getItem(KEYS.api)) {
+  localStorage.setItem(KEYS.api, DEFAULT_GEMINI_KEY);
 }
-
-$('chatInput').addEventListener('focus',()=>{
- setTimeout(scrollChat,250);
-});
-
-renderRoutine();
-renderNotes();
-renderHistory();
+$("geminiKeyInput").value = getApiKey();
+const p = JSON.parse(localStorage.getItem(KEYS.profile) || "{}");
+$("profName").value = p.name || "";
+$("profLevel").value = p.level || "";
+updateStatus();
 </script>
-
-<!-- নতুন Firebase Web App API Key এখানে বসানো হয়েছে -->
-<script>
-window.MY_AI_SCHOOL_FIREBASE_KEY = "AIzaSyAt7FWyFQ_n9L_G0WB9pYWrOaFsEjqeXq0";
-</script>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import {
- getAI,
- getGenerativeModel,
- GoogleAIBackend
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
-
-const status=document.getElementById('status');
-
-try{
- const firebaseConfig={
-  apiKey:window.MY_AI_SCHOOL_FIREBASE_KEY,
-  authDomain:"my-ai-school.firebaseapp.com",
-  projectId:"my-ai-school",
-  storageBucket:"my-ai-school.firebasestorage.app",
-  messagingSenderId:"1095457577591",
-  appId:"1:1095457577591:web:01524cabe70a016561c472",
-  measurementId:"G-DW71J9YTEM"
- };
-
- if(!firebaseConfig.apiKey||firebaseConfig.apiKey.trim()===""||firebaseConfig.apiKey.trim()==="(   )"){
-  throw new Error('Firebase API Key বসানো হয়নি।');
- }
-
- const app=initializeApp(firebaseConfig);
- const ai=getAI(app,{backend:new GoogleAIBackend()});
-
- window.schoolModel=getGenerativeModel(ai,{
-  model:"gemini-2.5-flash"
- });
-
- status.textContent='AI প্রস্তুত';
- status.style.color='#16834a';
- console.log('MY AI SCHOOL Firebase AI Ready');
-
-}catch(error){
- console.error('Firebase initialization error:',error);
- status.textContent='AI সংযোগ হয়নি';
- status.style.color='#c0392b';
-}
-</script>
-
 </body>
-             </html>
+ </html>
