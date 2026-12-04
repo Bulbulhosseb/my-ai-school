@@ -9,23 +9,15 @@
 
 <style>
 :root{
- --blue:#3157d5;
- --purple:#7651d8;
- --ink:#17223b;
- --muted:#77829a;
- --line:#e7eaf2;
- --bg:#f4f6fb;
- --card:#fff;
- --header-height:63px;
+ --blue:#3157d5;--purple:#7651d8;--ink:#17223b;
+ --muted:#77829a;--line:#e7eaf2;--bg:#f4f6fb;--card:#fff;
+ --header-height:75px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
 body{background:var(--bg);color:var(--ink)}
 button,input,textarea,select{font:inherit}
-button{
- cursor:pointer;border:0;border-radius:12px;padding:11px 14px;
- background:var(--blue);color:white;font-weight:650
-}
+button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:var(--blue);color:white;font-weight:650}
 button:disabled{opacity:.55;cursor:not-allowed}
 button.secondary{background:#edf1ff;color:var(--blue)}
 button.ghost{background:transparent;color:var(--ink)}
@@ -33,7 +25,7 @@ button.ghost{background:transparent;color:var(--ink)}
 header{
  position:sticky;top:0;z-index:20;
  min-height:calc(var(--header-height) + env(safe-area-inset-top));
- padding:calc(10px + env(safe-area-inset-top)) 15px 10px;
+ padding:calc(17px + env(safe-area-inset-top)) 15px 13px;
  background:#fff;border-bottom:1px solid var(--line);
  display:flex;align-items:center;gap:10px
 }
@@ -48,10 +40,7 @@ header{
 #mobileMenu{display:none}
 
 .layout{display:flex;min-height:calc(100dvh - var(--header-height))}
-nav{
- width:230px;background:#fff;border-right:1px solid var(--line);
- padding:12px;flex-shrink:0
-}
+nav{width:230px;background:#fff;border-right:1px solid var(--line);padding:12px;flex-shrink:0}
 nav button{
  width:100%;text-align:left;background:transparent;color:#4b5874;
  margin:2px 0;font-weight:600
@@ -98,7 +87,6 @@ textarea{min-height:90px;resize:vertical}
 .listitem:last-child{border:0}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 
-/* Mobile menu */
 @media(max-width:700px){
  #mobileMenu{display:block;padding:9px 12px}
  nav{
@@ -112,42 +100,26 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
  .welcome{padding:18px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .tile{padding:13px;min-height:100px}
-}
 
-/* ChatGPT-like chat screen */
-@media(max-width:700px){
  #chat.page.active{
-  display:flex;
-  flex-direction:column;
-  height:calc(100dvh - var(--header-height) - env(safe-area-inset-top) - 26px);
-  min-height:300px;
-  overflow:hidden
+  display:flex;flex-direction:column;
+  height:calc(100dvh - var(--header-height) - env(safe-area-inset-top));
+  min-height:250px;overflow:hidden
  }
  #chat h2,#chat>.small{flex-shrink:0}
  #chat .chatbox{
-  flex:1;
-  height:auto;
-  min-height:0;
-  max-height:none;
-  overflow-y:auto;
-  border:0;
-  background:transparent;
-  padding:8px 2px;
-  margin:8px 0;
-  scroll-behavior:smooth
+  flex:1;min-height:0;height:auto;max-height:none;
+  overflow-y:auto;overscroll-behavior:contain;
+  scroll-behavior:smooth;padding:12px 3px;margin:8px 0
  }
  #chat .msg{max-width:94%;padding:13px 15px;border-radius:18px}
  #chat .msg.user{background:#e5eaff;color:#17223b}
  #chat .msg.ai{background:#fff;border:1px solid #e7eaf2}
  #chat .row{
-  flex-shrink:0;
-  background:var(--bg);
-  padding:8px 0;
-  position:sticky;
-  bottom:0;
-  z-index:3
+  flex-shrink:0;position:relative;
+  padding:8px 0;background:var(--bg);z-index:3
  }
- #chat .row input{height:48px;border-radius:24px;padding:12px 16px}
+ #chat .row input{min-height:48px;font-size:16px;border-radius:24px;padding:12px 16px}
  #chat .row button{height:48px;border-radius:24px}
  #chat .actions{flex-shrink:0;margin-top:5px}
 }
@@ -187,7 +159,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <h1>স্বাগতম MY AI SCHOOL-এ</h1>
 <p>পড়াশোনা, শেখা ও নিজের দক্ষতা বাড়ানোর স্মার্ট সহকারী।</p>
 </div>
-
 <div class="grid">
 <div class="card tile" data-go="chat">💬<b>AI চ্যাট</b><span>যেকোনো প্রশ্ন করো</span></div>
 <div class="card tile" data-go="image">🖼️<b>ছবি বিশ্লেষণ</b><span>ছবি থেকে বুঝে নাও</span></div>
@@ -203,18 +174,17 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div class="card tile" data-go="profile">👤<b>প্রোফাইল</b><span>নিজের তথ্য</span></div>
 <div class="card tile" data-go="settings">⚙️<b>সেটিংস</b><span>অ্যাপের তথ্য</span></div>
 </div>
-
 <div class="card">
 <h3>আজকের শেখার পরামর্শ</h3>
-<p id="tip">প্রতিদিন অল্প অল্প করে শেখো এবং যা শিখেছ তা নিজে অনুশীলন করো।</p>
+<p>প্রতিদিন অল্প অল্প করে শেখো। মনে রেখো, জ্ঞান এমন সম্পদ—যত খরচ করবে, তত বাড়বে! 😄</p>
 </div>
 </section>
 
 <section class="page" id="chat">
 <h2>AI চ্যাট</h2>
-<div class="small">পড়াশোনা, সাধারণ জ্ঞান, লেখা বা কোনো বিষয় সহজভাবে বুঝতে প্রশ্ন করো।</div>
+<div class="small">প্রশ্ন করো, গল্প করো, নতুন কিছু শেখো। 😊</div>
 <div class="chatbox" id="chatBox" aria-live="polite">
-<div class="msg ai">আমি MY AI SCHOOL-এর AI শিক্ষক। কী শিখতে চাও?</div>
+<div class="msg ai">আমি MY AI SCHOOL-এর AI শিক্ষক। কী জানতে চাও? 😊</div>
 </div>
 <div class="row">
 <input id="chatInput" placeholder="তোমার প্রশ্ন লিখো…" autocomplete="off">
@@ -258,11 +228,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div class="card">
 <label>বিষয় নির্বাচন</label>
 <select id="quizTopic">
-<option>সাধারণ জ্ঞান</option>
-<option>বিজ্ঞান</option>
-<option>গণিত</option>
-<option>ইংরেজি</option>
-<option>বাংলাদেশ</option>
+<option>সাধারণ জ্ঞান</option><option>বিজ্ঞান</option>
+<option>গণিত</option><option>ইংরেজি</option><option>বাংলাদেশ</option>
 </select>
 <button id="makeQuiz" style="margin-top:10px">নতুন কুইজ তৈরি করো</button>
 <div id="quizArea" class="msg ai"></div>
@@ -383,6 +350,7 @@ const store={
 
 let lastAnswer='';
 let currentPage='home';
+let firstMessageDone=store.get('firstGreeting',false);
 
 function showPage(page){
  if(!document.getElementById(page))page='home';
@@ -398,9 +366,7 @@ function showPage(page){
 
  $('nav').classList.remove('open');
 
- if(page==='chat'){
-  setTimeout(()=>scrollChat(),100);
- }
+ if(page==='chat')setTimeout(scrollChat,100);
 }
 
 function go(page){
@@ -429,10 +395,7 @@ if(location.hash && document.getElementById(location.hash.slice(1))){
 }
 
 function clean(s){
- return String(s||'')
- .replace(/\*\*/g,'')
- .replace(/<\/?[^>]+>/g,'')
- .trim();
+ return String(s||'').replace(/\*\*/g,'').replace(/<\/?[^>]+>/g,'').trim();
 }
 
 function scrollChat(){
@@ -461,7 +424,6 @@ function fileToBase64(file){
   r.onload=()=>res(String(r.result).split(',')[1]);
   r.onerror=()=>rej(new Error('ছবি পড়া যায়নি। অন্য ছবি চেষ্টা করো।'));
   r.readAsDataURL(file);
- });
 }
 
 /* AI request */
@@ -474,17 +436,18 @@ async function askAI(prompt,opts={}){
 
  if(opts.file){
   const data=await fileToBase64(opts.file);
-  parts.push({
-   inlineData:{
-    data,
-    mimeType:opts.file.type||'image/jpeg'
-   }
-  });
+  parts.push({inlineData:{data,mimeType:opts.file.type||'image/jpeg'}});
  }
 
- parts.push(
-  "তুমি MY AI SCHOOL-এর সহায়ক AI শিক্ষক। সহজ, পরিষ্কার বাংলায় উত্তর দাও। শিক্ষার্থীর উপযোগী, নিরাপদ ও নির্ভুল উত্তর দেবে। তথ্য নিশ্চিত না হলে তা বলবে। অপ্রয়োজনীয় স্বাগত বাক্য দেবে না। Markdown-এর ** চিহ্ন ব্যবহার করবে না।\n\n"+prompt
- );
+ const instruction=
+ "তুমি MY AI SCHOOL-এর AI সহকারী শিক্ষক। তোমার কথাবার্তা হবে বন্ধুসুলভ, প্রাণবন্ত, স্বাভাবিক ও মজার। " +
+ "ব্যবহারকারী মজা করলে সুন্দরভাবে মজা করে উত্তর দেবে। উপযুক্ত জায়গায় হালকা হাস্যরস ও মজার উদাহরণ ব্যবহার করবে। " +
+ "তবে পড়াশোনা, গণিত, বিজ্ঞান বা গুরুত্বপূর্ণ বিষয়ে পরিষ্কার, নির্ভুল ও সহজ বাংলায় বুঝিয়ে দেবে। " +
+ "অপ্রয়োজনীয় জোকস করবে না, কাউকে অপমান করবে না। " +
+ "তথ্য নিশ্চিত না হলে তা জানাবে। অপ্রয়োজনীয় স্বাগত বাক্য দেবে না। " +
+ "Markdown-এর ** চিহ্ন ব্যবহার করবে না।\n\n";
+
+ parts.push(instruction+prompt);
 
  let lastError;
 
@@ -493,10 +456,7 @@ async function askAI(prompt,opts={}){
    const result=await window.schoolModel.generateContent(parts);
    const answer=clean(result.response.text());
 
-   if(!answer){
-    throw new Error('AI কোনো উত্তর দেয়নি। আবার চেষ্টা করো।');
-   }
-
+   if(!answer)throw new Error('AI কোনো উত্তর দেয়নি। আবার চেষ্টা করো।');
    return answer;
 
   }catch(error){
@@ -504,20 +464,14 @@ async function askAI(prompt,opts={}){
    console.error('AI attempt '+attempt,error);
 
    const message=String(error.message||error).toLowerCase();
-
    const temporaryError=
-    message.includes('429')||
-    message.includes('500')||
-    message.includes('502')||
-    message.includes('503')||
-    message.includes('504')||
-    message.includes('network')||
-    message.includes('fetch')||
-    message.includes('timeout')||
+    message.includes('429')||message.includes('500')||
+    message.includes('502')||message.includes('503')||
+    message.includes('504')||message.includes('network')||
+    message.includes('fetch')||message.includes('timeout')||
     message.includes('temporarily');
 
    if(!temporaryError||attempt===3)break;
-
    await new Promise(resolve=>setTimeout(resolve,attempt*1500));
   }
  }
@@ -555,10 +509,20 @@ async function sendChat(){
  scrollChat();
 
  try{
-  const a=await askAI(q);
+  let a;
+
+  if(!firstMessageDone){
+   a='আসসালামু আলাইকুম! MY AI SCHOOL-এ আপনাকে স্বাগতম। 🌸';
+   firstMessageDone=true;
+   store.set('firstGreeting',true);
+  }else{
+   a=await askAI(q);
+  }
+
   lastAnswer=a;
   loading.textContent=a;
   saveHistory(q,a);
+
  }catch(e){
   loading.textContent='উত্তর তৈরি করা যায়নি। '+e.message;
  }finally{
@@ -573,7 +537,7 @@ $('clearChat').onclick=()=>{
  lastAnswer='';
  const welcome=document.createElement('div');
  welcome.className='msg ai';
- welcome.textContent='নতুন চ্যাট শুরু হয়েছে। কী জানতে চাও?';
+ welcome.textContent='নতুন চ্যাট শুরু হয়েছে। কী জানতে চাও? 😊';
  $('chatBox').appendChild(welcome);
 };
 
@@ -581,12 +545,10 @@ $('speakLast').onclick=()=>speak(lastAnswer);
 
 function speak(t){
  if(!t)return;
-
  if(!('speechSynthesis'in window)){
   alert('এই ব্রাউজারে ভয়েস সুবিধা নেই');
   return;
  }
-
  speechSynthesis.cancel();
  const u=new SpeechSynthesisUtterance(t);
  u.lang='bn-BD';
@@ -596,11 +558,7 @@ function speak(t){
 /* Image */
 $('analyzeImage').onclick=async()=>{
  const f=$('imageFile').files[0];
-
- if(!f){
-  alert('আগে একটি ছবি নির্বাচন করো');
-  return;
- }
+ if(!f){alert('আগে একটি ছবি নির্বাচন করো');return;}
 
  $('imageAnswer').style.display='block';
  $('imageAnswer').textContent='ছবি বিশ্লেষণ হচ্ছে…';
@@ -611,10 +569,8 @@ $('analyzeImage').onclick=async()=>{
    'ছবিটি মনোযোগ দিয়ে বিশ্লেষণ করো। ছবির লেখা, প্রশ্ন বা অঙ্ক সহজ বাংলায় বুঝিয়ে দাও। অঙ্ক হলে ধাপে ধাপে সমাধান করো। '+$('imagePrompt').value,
    {file:f}
   );
-
   $('imageAnswer').textContent=lastAnswer;
   $('speakImage').style.display='inline-block';
-
  }catch(e){
   $('imageAnswer').textContent='ছবি বিশ্লেষণ করা যায়নি। '+e.message;
  }finally{
@@ -627,34 +583,27 @@ $('speakImage').onclick=()=>speak(lastAnswer);
 /* Voice */
 $('startVoice').onclick=()=>{
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-
  if(!SR){
   $('voiceText').textContent='এই ব্রাউজারে Speech Recognition সমর্থিত নয়।';
   return;
  }
-
  const r=new SR();
  r.lang='bn-BD';
-
  r.onresult=e=>{
   $('voiceInput').value=e.results[0][0].transcript;
   $('voiceText').textContent='কথা শনাক্ত হয়েছে।';
  };
-
  r.onerror=()=>{
   $('voiceText').textContent='ভয়েস শনাক্ত করা যায়নি। আবার চেষ্টা করো।';
  };
-
  r.start();
 };
 
 $('askVoice').onclick=async()=>{
  const q=$('voiceInput').value.trim();
  if(!q)return;
-
  $('voiceAnswer').textContent='উত্তর তৈরি হচ্ছে…';
  $('askVoice').disabled=true;
-
  try{
   lastAnswer=await askAI(q);
   $('voiceAnswer').textContent=lastAnswer;
@@ -672,7 +621,6 @@ $('makeQuiz').onclick=async()=>{
  const topic=$('quizTopic').value;
  $('quizArea').textContent='কুইজ তৈরি হচ্ছে…';
  $('makeQuiz').disabled=true;
-
  try{
   $('quizArea').textContent=await askAI(
    topic+' বিষয়ে ৫টি সহজ MCQ কুইজ তৈরি করো। প্রতিটি প্রশ্নে ৪টি অপশন এবং শেষে সঠিক উত্তর ও সংক্ষিপ্ত ব্যাখ্যা দাও।'
@@ -689,9 +637,7 @@ document.querySelectorAll('[data-eng]').forEach(b=>{
  b.onclick=async()=>{
   const q=$('englishInput').value.trim();
   if(!q)return;
-
   $('englishAnswer').textContent='একটু অপেক্ষা করো…';
-
   try{
    $('englishAnswer').textContent=await askAI(b.dataset.eng+': '+q);
   }catch(e){
@@ -707,9 +653,7 @@ $('careerPlan').onclick=async()=>{
   $('careerAnswer').textContent=await askAI(
    'শিক্ষার্থীর উপযোগী ক্যারিয়ার পরামর্শ দাও: '+$('careerInput').value
   );
- }catch(e){
-  $('careerAnswer').textContent=e.message;
- }
+ }catch(e){$('careerAnswer').textContent=e.message;}
 };
 
 $('skillPlan').onclick=async()=>{
@@ -718,9 +662,7 @@ $('skillPlan').onclick=async()=>{
   $('careerAnswer').textContent=await askAI(
    'শুরু থেকে শেখার জন্য বাস্তবসম্মত, বিনামূল্যের রিসোর্সসহ একটি দক্ষতা শেখার পরিকল্পনা দাও: '+$('careerInput').value
   );
- }catch(e){
-  $('careerAnswer').textContent=e.message;
- }
+ }catch(e){$('careerAnswer').textContent=e.message;}
 };
 
 /* Jobs */
@@ -730,31 +672,25 @@ $('jobAsk').onclick=async()=>{
   $('jobAnswer').textContent=await askAI(
    'বাংলাদেশের চাকরি প্রস্তুতি, CV বা ইন্টারভিউ বিষয়ে সতর্ক ও বাস্তবসম্মত তথ্য দাও। বর্তমান বিজ্ঞপ্তি যাচাই না করে কোনো চাকরিকে নিশ্চিত বলবে না। প্রশ্ন: '+$('jobInput').value
   );
- }catch(e){
-  $('jobAnswer').textContent=e.message;
- }
+ }catch(e){$('jobAnswer').textContent=e.message;}
 };
 
 /* Routine */
 function renderRoutine(){
  const a=store.get('routine',[]);
  $('routineList').innerHTML='';
-
  a.forEach((x,i)=>{
   const d=document.createElement('div');
   d.className='listitem';
   d.textContent=x.time+' — '+x.title+' ';
-
   const b=document.createElement('button');
   b.className='secondary';
   b.textContent='মুছো';
-
   b.onclick=()=>{
    a.splice(i,1);
    store.set('routine',a);
    renderRoutine();
   };
-
   d.appendChild(b);
   $('routineList').appendChild(d);
  });
@@ -763,16 +699,10 @@ function renderRoutine(){
 $('addRoutine').onclick=()=>{
  const title=$('routineTitle').value.trim();
  const time=$('routineTime').value;
-
- if(!title||!time){
-  alert('বিষয় ও সময় লিখো');
-  return;
- }
-
+ if(!title||!time){alert('বিষয় ও সময় লিখো');return;}
  const a=store.get('routine',[]);
  a.push({title,time});
  a.sort((x,y)=>x.time.localeCompare(y.time));
-
  store.set('routine',a);
  $('routineTitle').value='';
  renderRoutine();
@@ -787,27 +717,21 @@ $('clearRoutine').onclick=()=>{
 function renderNotes(){
  const a=store.get('notes',[]);
  $('noteList').innerHTML='';
-
  a.forEach((x,i)=>{
   const d=document.createElement('div');
   d.className='listitem';
-
   const b=document.createElement('b');
   b.textContent=x.title;
-
   const p=document.createElement('p');
   p.textContent=x.body;
-
   const del=document.createElement('button');
   del.className='secondary';
   del.textContent='মুছো';
-
   del.onclick=()=>{
    a.splice(i,1);
    store.set('notes',a);
    renderNotes();
   };
-
   d.append(b,p,del);
   $('noteList').appendChild(d);
  });
@@ -816,16 +740,10 @@ function renderNotes(){
 $('saveNote').onclick=()=>{
  const title=$('noteTitle').value.trim();
  const body=$('noteBody').value.trim();
-
- if(!title||!body){
-  alert('শিরোনাম ও নোট লিখো');
-  return;
- }
-
+ if(!title||!body){alert('শিরোনাম ও নোট লিখো');return;}
  const a=store.get('notes',[]);
  a.unshift({title,body});
  store.set('notes',a);
-
  $('noteTitle').value='';
  $('noteBody').value='';
  renderNotes();
@@ -835,26 +753,20 @@ $('saveNote').onclick=()=>{
 function renderHistory(){
  const a=store.get('history',[]);
  $('historyList').innerHTML='';
-
  if(!a.length){
   $('historyList').textContent='এখনো কোনো চ্যাট সংরক্ষিত হয়নি।';
   return;
  }
-
  a.forEach(x=>{
   const d=document.createElement('div');
   d.className='listitem';
-
   const b=document.createElement('b');
   b.textContent=x.q;
-
   const p=document.createElement('p');
   p.textContent=x.a;
-
   const small=document.createElement('div');
   small.className='small';
   small.textContent=x.at;
-
   d.append(b,p,small);
   $('historyList').appendChild(d);
  });
@@ -865,7 +777,7 @@ $('clearHistory').onclick=()=>{
  renderHistory();
 };
 
-/* Bangladesh divisions and districts */
+/* Bangladesh divisions */
 const divisions={
 'ঢাকা':['ঢাকা','গাজীপুর','নারায়ণগঞ্জ','নরসিংদী','মুন্সিগঞ্জ','মানিকগঞ্জ','মাদারীপুর','শরীয়তপুর','ফরিদপুর','গোপালগঞ্জ','রাজবাড়ী','টাঙ্গাইল','কিশোরগঞ্জ'],
 'চট্টগ্রাম':['চট্টগ্রাম','কক্সবাজার','কুমিল্লা','ব্রাহ্মণবাড়িয়া','চাঁদপুর','লক্ষ্মীপুর','নোয়াখালী','ফেনী','খাগড়াছড়ি','রাঙামাটি','বান্দরবান'],
@@ -887,14 +799,12 @@ Object.keys(divisions).forEach(x=>{
 function showDistricts(){
  const d=divisions[$('divisionSelect').value]||[];
  $('districtList').innerHTML='';
-
  d.forEach((x,i)=>{
   const p=document.createElement('div');
   p.className='listitem';
   p.textContent=(i+1)+'. '+x+' জেলা';
   $('districtList').appendChild(p);
  });
-
  const info=document.createElement('p');
  info.className='small';
  info.textContent='এই বিভাগে '+d.length+'টি জেলা';
@@ -927,17 +837,35 @@ $('resetApp').onclick=()=>{
  }
 };
 
+/* Keyboard viewport support */
+if(window.visualViewport){
+ const adjustChat=()=>{
+  if(currentPage!=='chat')return;
+  const chat=$('chat');
+  const viewport=window.visualViewport;
+  const headerHeight=document.querySelector('header').getBoundingClientRect().height;
+  const available=Math.max(200,viewport.height-headerHeight);
+  chat.style.height=available+'px';
+  scrollChat();
+ };
+ window.visualViewport.addEventListener('resize',adjustChat);
+ window.visualViewport.addEventListener('scroll',adjustChat);
+}
+
+$('chatInput').addEventListener('focus',()=>{
+ setTimeout(scrollChat,250);
+});
+
 renderRoutine();
 renderNotes();
 renderHistory();
 </script>
 
-<!-- এখানে নতুন Firebase API Key বসাবে -->
+<!-- নতুন Firebase Web App API Key এখানে বসাবে -->
 <script>
 window.MY_AI_SCHOOL_FIREBASE_KEY = "(   )";
 </script>
 
-<!-- Firebase AI -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
@@ -959,18 +887,12 @@ try{
   measurementId:"G-DW71J9YTEM"
  };
 
- if(
-  !firebaseConfig.apiKey||
-  firebaseConfig.apiKey.trim()==="(   )"
- ){
+ if(!firebaseConfig.apiKey||firebaseConfig.apiKey.trim()==="(   )"){
   throw new Error('Firebase API Key বসানো হয়নি।');
  }
 
  const app=initializeApp(firebaseConfig);
-
- const ai=getAI(app,{
-  backend:new GoogleAIBackend()
- });
+ const ai=getAI(app,{backend:new GoogleAIBackend()});
 
  window.schoolModel=getGenerativeModel(ai,{
   model:"gemini-2.5-flash"
@@ -978,7 +900,6 @@ try{
 
  status.textContent='AI প্রস্তুত';
  status.style.color='#16834a';
-
  console.log('MY AI SCHOOL Firebase AI Ready');
 
 }catch(error){
@@ -989,4 +910,4 @@ try{
 </script>
 
 </body>
- </html>
+</html>
