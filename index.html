@@ -4,465 +4,961 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3157d5">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>MY AI SCHOOL</title>
-<style>
-:root{--blue:#3157d5;--blue2:#5578ef;--purple:#7651d8;--teal:#159caa;--ink:#17223b;--muted:#77829a;--line:#e5e9f3;--bg:#f4f6fc;--surface:#fff;--soft:#eef2ff;--shadow:0 12px 30px rgba(37,51,93,.075)}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:linear-gradient(145deg,#f7f8fd,#eef2fb 60%,#f7f5ff);color:var(--ink);transition:.2s}
-body.dark{--ink:#edf1ff;--muted:#a6b0c8;--line:#303a53;--bg:#111827;--surface:#1b2538;--soft:#263450;--shadow:0 12px 30px #0004;background:linear-gradient(145deg,#101827,#151b2b 60%,#201b32)}
-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:11px 15px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:19px;font-weight:900;letter-spacing:.2px;background:linear-gradient(100deg,var(--blue),var(--purple),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.header-small{font-size:10px;color:var(--muted);margin-top:3px}
-.header-actions{display:flex;gap:7px;align-items:center}
-.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;width:39px;height:39px;padding:0;font-size:18px}
-.badge{font-size:10px;font-weight:800;color:#5149b5;background:#f0edff;border:1px solid #e3ddff;border-radius:30px;padding:7px 10px}
-body.dark .badge{background:#30294b;color:#c9bdff;border-color:#494066}
-main{max-width:820px;margin:auto;padding:14px 13px 100px}
-.screen{display:none}.screen.active{display:block}
-h2{font-size:21px;margin:8px 0 7px}h3{font-size:16px;margin:5px 0 10px}
-p{line-height:1.65}.small{font-size:12px;color:var(--muted);line-height:1.6}
-.welcome{position:relative;overflow:hidden;background:linear-gradient(125deg,#e9f0ff,#f1ebff 58%,#e5f8f8);border:1px solid #dfe6fb;border-radius:23px;padding:21px 18px;margin:3px 0 18px;box-shadow:var(--shadow)}
-.welcome:after{content:"✦";position:absolute;right:18px;top:7px;font-size:72px;color:#7665d522}
-.welcome h2{font-size:24px;color:#294bb4;margin:0 0 7px;max-width:290px}.welcome p{color:#68758d;margin:0;max-width:300px}
-.hero-art{position:absolute;right:13px;bottom:12px;width:110px;height:92px;border-radius:24px;background:linear-gradient(145deg,#ffffffaa,#dce9ff99);display:grid;place-items:center;font-size:48px;transform:rotate(4deg)}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:19px 0 10px}.section-title h3{margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile,.card,.item-row{background:var(--surface);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
-.tile{padding:14px 12px;min-height:112px;text-align:left;cursor:pointer;transition:.18s}.tile:active{transform:scale(.98)}
-.tile-icon{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#e6edff,#eee8ff 65%,#e5f7fa);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;margin-bottom:9px}
-.tile strong{display:block;font-size:14px}.tile small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.45}
-.card{padding:15px;margin:11px 0}.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-button{border:0;border-radius:13px;padding:12px 15px;background:linear-gradient(110deg,var(--blue),var(--purple) 72%,#237fba);color:#fff;font-size:13px;font-weight:700;cursor:pointer;margin:3px;box-shadow:0 7px 16px #5269d526}
-button:active{transform:scale(.98)}button.secondary{background:var(--soft);color:var(--blue);box-shadow:none;border:1px solid var(--line)}
-button.light{background:var(--soft);color:var(--ink);box-shadow:none}button.danger{background:#fff0f0;color:#c43d50;box-shadow:none}
-button:disabled{opacity:.55;cursor:not-allowed}
-input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;margin:7px 0;font-size:14px;background:var(--surface);color:var(--ink);outline:none;font-family:inherit}
-input:focus,textarea:focus,select:focus{border-color:#879cff;box-shadow:0 0 0 3px #879cff22}
-textarea{min-height:90px;resize:vertical;line-height:1.6}label{font-size:12px;font-weight:700;color:var(--muted)}
-.chat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.online{font-size:11px;color:#159c75}.online:before{content:"";display:inline-block;width:7px;height:7px;background:#21bd82;border-radius:50%;margin-right:5px}
-.chatbox{background:radial-gradient(circle at 100% 0%,#7865dc12,transparent 35%),var(--bg);border:1px solid var(--line);border-radius:19px;padding:12px;min-height:43vh;max-height:58vh;overflow-y:auto;margin:8px 0 10px;scroll-behavior:smooth}
-.msg{position:relative;max-width:92%;padding:11px 13px;border-radius:16px;margin:8px 0;line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
-.msg.teacher{background:var(--surface);border:1px solid var(--line);border-top-left-radius:5px;margin-right:auto}
-.msg.student{background:linear-gradient(120deg,#e5edff,#eeeaff);color:#17223b;border:1px solid #dce3ff;border-top-right-radius:5px;margin-left:auto}
-.msg-label{display:block;font-size:10px;font-weight:800;color:#77829a;margin-bottom:3px}
-.msg-tools{display:flex;gap:5px;margin-top:6px}.msg-tools button{font-size:10px;padding:5px 8px;margin:0;background:var(--soft);color:var(--muted);box-shadow:none}
-.typing{display:flex;gap:4px;align-items:center}.typing i{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:bounce .8s infinite alternate}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes bounce{to{transform:translateY(-5px);opacity:.45}}
+<title>MY AI SCHOOL Premium</title>
 
-/* ChatGPT-inspired composer */
-.chat-compose{background:var(--surface);border:1px solid #dce2f1;border-radius:25px;padding:10px 12px 9px;box-shadow:0 8px 28px rgba(37,51,93,.10);position:sticky;bottom:76px;z-index:5}
-body.dark .chat-compose{border-color:#3b4863}
-.chat-compose textarea{border:0!important;box-shadow:none!important;margin:0;min-height:55px;max-height:180px;padding:9px 5px;resize:none;font-size:15px;background:transparent;outline:none}
-.compose-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:8px}
-.tool-buttons{display:flex;gap:7px;align-items:center}
-.tool-buttons button{width:39px;height:39px;padding:0;font-size:19px;background:var(--soft);color:var(--blue);box-shadow:none;border-radius:50%;margin:0}
-#askButton{width:43px;height:43px;border-radius:50%;padding:0;font-size:19px;margin:0;box-shadow:0 5px 14px #5269d540}
+<style>
+:root{
+--blue:#3157d5;--purple:#7651d8;--ink:#17223b;
+--muted:#77829a;--line:#e5e9f3;--bg:#f4f6fc;
+--surface:#fff;--soft:#eef2ff;
+--shadow:0 8px 28px rgba(37,51,93,.08)
+}
+*{box-sizing:border-box}
+body{
+margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;
+background:var(--bg);color:var(--ink);
+transition:.2s
+}
+body.dark{
+--ink:#edf1ff;--muted:#a6b0c8;--line:#303a53;
+--bg:#101827;--surface:#1b2538;--soft:#263450;
+--shadow:0 8px 28px #0004
+}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer;border:0}
+header{
+height:64px;position:sticky;top:0;z-index:20;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 15px;background:var(--surface);
+border-bottom:1px solid var(--line)
+}
+.brand{
+font-size:19px;font-weight:900;
+background:linear-gradient(100deg,var(--blue),var(--purple));
+-webkit-background-clip:text;color:transparent
+}
+.header-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.header-actions{display:flex;gap:7px}
+.icon{
+width:39px;height:39px;border-radius:13px;
+background:var(--soft);color:var(--blue);font-size:19px
+}
+main{max-width:850px;margin:auto;padding:15px 13px 100px}
+.screen{display:none}
+.screen.active{display:block}
+h2{font-size:21px;margin:8px 0}
+h3{font-size:16px;margin:5px 0 10px}
+p{line-height:1.65}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+.card,.tile,.item{
+background:var(--surface);border:1px solid var(--line);
+border-radius:19px;padding:15px;margin:10px 0;
+box-shadow:var(--shadow)
+}
+.welcome{
+padding:23px 18px;border-radius:23px;
+background:linear-gradient(125deg,#e9f0ff,#f1ebff,#e5f8f8);
+border:1px solid #dfe6fb;margin:5px 0 17px
+}
+.welcome h2{color:#294bb4;font-size:24px}
+.welcome p{color:#68758d}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{margin:0;padding:14px 12px;min-height:112px;cursor:pointer}
+.tile:active{transform:scale(.98)}
+.tile-icon{
+width:42px;height:42px;border-radius:14px;
+background:linear-gradient(135deg,#e6edff,#eee8ff);
+display:grid;place-items:center;font-size:21px;margin-bottom:9px
+}
+.tile strong{font-size:14px;display:block}
+.tile small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.5}
+button.primary{
+background:linear-gradient(110deg,var(--blue),var(--purple));
+color:white;padding:12px 16px;border-radius:13px;
+font-size:13px;font-weight:bold
+}
+button.secondary{
+background:var(--soft);color:var(--blue);
+padding:11px 14px;border-radius:12px;font-size:13px;font-weight:bold
+}
+button.danger{background:#fff0f0;color:#c43d50;padding:10px;border-radius:11px}
+input,textarea,select{
+width:100%;padding:13px;border:1px solid var(--line);
+border-radius:13px;margin:7px 0;font-size:14px;
+background:var(--surface);color:var(--ink);outline:none
+}
+textarea{min-height:90px;resize:vertical;line-height:1.6}
+label{font-size:12px;color:var(--muted);font-weight:bold}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1;min-width:0}
+.pill{background:var(--soft);color:var(--blue);padding:5px 10px;border-radius:30px;font-size:11px}
+.divider{height:1px;background:var(--line);margin:12px 0}
+
+/* CHAT */
+.chat-heading{display:flex;justify-content:space-between;align-items:center}
+.online{font-size:11px;color:#159c75}
+.online:before{content:"";display:inline-block;width:7px;height:7px;background:#21bd82;border-radius:50%;margin-right:5px}
+.chatbox{
+background:var(--bg);border:1px solid var(--line);
+border-radius:18px;padding:12px;
+height:calc(100dvh - 260px);min-height:350px;
+max-height:680px;overflow-y:auto;margin:12px 0;
+display:flex;flex-direction:column;gap:9px
+}
+.msg{
+max-width:90%;padding:12px 14px;border-radius:17px;
+font-size:14px;line-height:1.75;white-space:pre-wrap;
+overflow-wrap:anywhere
+}
+.msg.student{
+align-self:flex-end;background:linear-gradient(120deg,#e5edff,#eeeaff);
+color:#17223b;border-top-right-radius:5px
+}
+.msg.teacher{
+align-self:flex-start;background:var(--surface);
+border:1px solid var(--line);border-top-left-radius:5px
+}
+.msg-label{font-size:10px;color:var(--muted);font-weight:bold;display:block;margin-bottom:4px}
+.msg img{max-width:100%;max-height:240px;object-fit:contain;border-radius:12px;margin-top:8px}
+.msg-tools{display:flex;gap:6px;margin-top:7px}
+.msg-tools button{font-size:10px;background:var(--soft);color:var(--muted);padding:6px 9px;border-radius:9px}
+.chat-compose{
+position:sticky;bottom:75px;background:var(--surface);
+border:1px solid var(--line);border-radius:24px;
+padding:10px 12px;box-shadow:var(--shadow);z-index:5
+}
+.chat-compose textarea{
+border:0!important;box-shadow:none!important;
+margin:0;min-height:55px;max-height:160px;
+resize:none;padding:8px;background:transparent;font-size:15px
+}
+.compose-actions{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.tool-buttons{display:flex;gap:7px}
+.tool-buttons button{
+width:40px;height:40px;border-radius:50%;
+background:var(--soft);color:var(--blue);font-size:19px
+}
+#sendBtn{width:44px;height:44px;border-radius:50%;font-size:20px;padding:0}
 .file-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.attach-preview-card{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);padding:8px;border-radius:14px;margin:5px 0 9px}
-.attach-preview-card img{width:62px;height:62px;object-fit:cover;border-radius:10px}
-.attach-preview-info{min-width:0;flex:1;font-size:12px;overflow-wrap:anywhere}
-.attach-preview-info b{display:block;margin-bottom:3px}
-.attach-preview-card button{margin:0;padding:7px 10px}
-.preview{width:100%;max-height:220px;object-fit:contain;border-radius:13px;margin-top:8px;background:var(--soft)}
-.answer{background:linear-gradient(135deg,#eff4ff,#f4efff);color:#202c48;border:1px solid #e1e5fb;border-radius:15px;padding:13px;margin-top:10px;line-height:1.8;white-space:pre-wrap}
-.illustration{border-radius:16px;background:linear-gradient(135deg,#e9f1ff,#f5edff,#e6f8f7);padding:15px;text-align:center;margin:10px 0;color:#304a9b}
-.illustration .emoji{font-size:42px}.illustration small{display:block;color:#68758d;margin-top:4px}
-.word-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.word-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;cursor:pointer;box-shadow:var(--shadow)}
-.word-item strong{display:block;font-size:21px;color:var(--blue);margin-bottom:5px}.word-item span{font-size:12px;color:var(--muted)}
-.lesson{text-align:center;padding:16px}.bigletter{font-size:65px;font-weight:bold;color:var(--blue);margin:5px}
-.lesson-word{font-size:24px;color:var(--blue);font-weight:bold;margin:8px}.lesson-text{font-size:15px;line-height:1.8}
-.item-row{padding:13px;margin:8px 0;overflow-wrap:anywhere}
-.profile-head{text-align:center;padding:20px}.avatar{width:70px;height:70px;border-radius:23px;background:linear-gradient(135deg,#e5edff,#eee7ff);color:#4c5fd5;display:grid;place-items:center;font-size:27px;font-weight:900;margin:0 auto 10px}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:12px 8px;text-align:center;background:var(--soft);border-radius:14px}
-.stat b{display:block;font-size:20px;color:var(--blue)}.stat span{font-size:10px;color:var(--muted)}
-.progress{height:9px;background:var(--soft);border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple),var(--teal));border-radius:20px}
-.badge-list{display:flex;gap:8px;flex-wrap:wrap}.achievement{background:linear-gradient(135deg,#fff6d9,#ffedc0);color:#78531a;border:1px solid #f2dca2;border-radius:13px;padding:9px 11px;font-size:12px;font-weight:700}
-nav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 2px calc(7px + env(safe-area-inset-bottom));z-index:30}
-nav button{background:transparent;color:var(--muted);font-size:10px;padding:7px 3px;margin:0;flex:1;border-radius:11px;box-shadow:none}
-nav button.active{color:var(--blue);background:var(--soft)}.nav-icon{display:block;font-size:18px;margin-bottom:3px}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.pill{display:inline-block;background:var(--soft);color:var(--blue);padding:5px 9px;border-radius:30px;font-size:11px}
-.nctb-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.nctb-toolbar button{flex:1;min-width:120px}
-.nctb-frame-wrap{display:none;margin-top:12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
-.nctb-frame-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:var(--soft);font-size:12px;font-weight:bold}
-.nctb-frame{width:100%;height:68vh;min-height:430px;border:0;background:white}
-.nctb-note{padding:10px 12px;background:var(--soft);border-radius:12px;font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}
-.nctb-status{font-size:12px;color:var(--muted);margin:8px 0;line-height:1.6}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.chatbox{min-height:420px;max-height:560px}}
-@media(max-width:370px){main{padding:11px 10px 95px}.tile{padding:11px 9px}.welcome{padding:18px 14px}.hero-art{width:80px;height:75px;font-size:37px}.welcome h2{font-size:21px}.msg{max-width:96%}}
+.preview{width:100%;max-height:220px;object-fit:contain;border-radius:12px;margin-top:8px}
+.attach{display:flex;align-items:center;gap:10px;background:var(--soft);padding:9px;border-radius:13px;margin-bottom:8px}
+.attach img{width:55px;height:55px;object-fit:cover;border-radius:9px}
+.attach span{flex:1;font-size:12px;overflow-wrap:anywhere}
+.typing{color:var(--blue);font-size:12px;padding:10px}
+
+/* LOGIN */
+#loginScreen{
+position:fixed;inset:0;z-index:100;
+background:linear-gradient(140deg,#eaf0ff,#f5efff,#e9fafa);
+display:none;align-items:center;justify-content:center;padding:20px
+}
+.login-card{
+background:white;color:#17223b;width:100%;max-width:390px;
+padding:25px;border-radius:25px;box-shadow:0 15px 45px #293d7730
+}
+.login-card h2{color:#3157d5}
+.login-card input,.login-card select{background:white;color:#17223b}
+
+/* JOBS */
+.job-card{border:1px solid var(--line);background:var(--surface);padding:14px;border-radius:16px;margin:10px 0}
+.job-card h3{margin:0 0 7px}
+.job-card p{font-size:12px;color:var(--muted);margin:5px 0}
+.job-card a{color:var(--blue);font-size:13px;font-weight:bold;text-decoration:none}
+.job-category{font-size:10px;background:var(--soft);color:var(--blue);padding:5px 9px;border-radius:20px}
+.job-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.job-links a{background:var(--soft);padding:10px;border-radius:10px;text-decoration:none;color:var(--blue);font-size:12px}
+.answer{background:var(--soft);padding:14px;border-radius:14px;white-space:pre-wrap;line-height:1.8;margin-top:10px}
+nav{
+position:fixed;bottom:0;left:0;right:0;z-index:30;
+display:flex;justify-content:space-around;
+background:var(--surface);border-top:1px solid var(--line);
+padding:7px 2px calc(7px + env(safe-area-inset-bottom))
+}
+nav button{flex:1;background:transparent;color:var(--muted);font-size:10px;padding:7px 2px}
+nav button.active{color:var(--blue);background:var(--soft);border-radius:11px}
+.nav-icon{display:block;font-size:19px;margin-bottom:3px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:370px){.brand{font-size:16px}.tile{padding:10px}.msg{max-width:96%}}
 </style>
 </head>
+
 <body>
+
+<div id="loginScreen">
+ <div class="login-card">
+  <div style="font-size:35px">🎓</div>
+  <h2>MY AI SCHOOL</h2>
+  <p class="small">তোমার স্মার্ট AI সহকারী। শুরু করতে নিজের পরিচয় দাও।</p>
+  <label>তোমার নাম</label>
+  <input id="loginName" placeholder="নাম লিখো">
+  <label>তোমার পেশা</label>
+  <select id="loginProfession">
+   <option value="">পেশা নির্বাচন করো</option>
+   <option>শিক্ষার্থী</option>
+   <option>শিক্ষক</option>
+   <option>চাকরিপ্রার্থী</option>
+   <option>চাকরিজীবী</option>
+   <option>ব্যবসায়ী</option>
+   <option>অন্যান্য</option>
+  </select>
+  <button class="primary" style="width:100%;margin-top:12px" onclick="completeLogin()">শুরু করো →</button>
+ </div>
+</div>
+
 <header>
- <div><div class="brand">MY AI SCHOOL</div><div class="header-small">Learn Smart. Learn Better.</div></div>
- <div class="header-actions"><span class="badge">AI LEARNING</span><button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☾</button></div>
+ <div>
+  <div class="brand">MY AI SCHOOL</div>
+  <div class="header-sub">Learn Smart. Learn Better.</div>
+ </div>
+ <div class="header-actions">
+  <button class="icon" onclick="showScreen('settings')">⚙</button>
+  <button class="icon" id="themeBtn" onclick="toggleTheme()">☾</button>
+ </div>
 </header>
+
 <main>
 
+<!-- HOME -->
 <section id="home" class="screen active">
- <div class="welcome"><h2>স্বাগতম MY AI SCHOOL-এ!</h2><p>প্রযুক্তির সাহায্যে শেখো নতুন কিছু, প্রতিদিন।</p><br><button onclick="showScreen('study')">পড়াশোনা শুরু করো →</button><div class="hero-art">🎓📚</div></div>
- <div class="card"><div class="card-head"><h3>তোমার পড়াশোনার অগ্রগতি</h3><span class="pill">Student</span></div><div class="stat-grid"><div class="stat"><b id="homeChats">0</b><span>AI প্রশ্ন</span></div><div class="stat"><b id="homeQuizzes">0</b><span>পরীক্ষা</span></div><div class="stat"><b id="homeBadges">0</b><span>ব্যাজ</span></div></div></div>
- <div class="section-title"><h3>তোমার পড়াশোনা</h3></div>
+ <div class="welcome">
+  <h2>স্বাগতম MY AI SCHOOL-এ!</h2>
+  <p>পড়াশোনা, চাকরি ও দৈনন্দিন কাজে AI-এর সহায়তা নাও।</p>
+  <button class="primary" onclick="showScreen('study')">AI-এর সঙ্গে কথা বলো →</button>
+ </div>
+
+ <div class="card">
+  <h3>তোমার অ্যাকাউন্ট</h3>
+  <b id="homeName">ব্যবহারকারী</b>
+  <p class="small" id="homeProfession">স্বাগতম!</p>
+ </div>
+
+ <div class="section-title"><h3>তোমার জন্য সেবা</h3></div>
  <div class="grid">
-  <div class="tile" onclick="showScreen('study')"><div class="tile-icon">💬</div><strong>AI Study Tutor</strong><small>Messenger-এর মতো প্রশ্ন ও উত্তর</small></div>
-  <div class="tile" onclick="showScreen('imageTutor')"><div class="tile-icon">📷</div><strong>ছবি দিয়ে সমাধান</strong><small>অংক ও প্রশ্নের ছবি পাঠাও</small></div>
-  <div class="tile" onclick="showScreen('nctb')"><div class="tile-icon">📚</div><strong>NCTB Books</strong><small>বই ও PDF খুঁজে নাও</small></div>
-  <div class="tile" onclick="showScreen('quiz')"><div class="tile-icon">📝</div><strong>Online Exam</strong><small>পরীক্ষা ও ফলাফল</small></div>
-  <div class="tile" onclick="showScreen('english')"><div class="tile-icon">🇬🇧</div><strong>English Speaking</strong><small>ইংরেজিতে কথা বলার চর্চা</small></div>
-  <div class="tile" onclick="showScreen('routine')"><div class="tile-icon">📅</div><strong>Study Routine</strong><small>রুটিন ও রিমাইন্ডার</small></div>
-  <div class="tile" onclick="showScreen('picture')"><div class="tile-icon">🧩</div><strong>Picture Book</strong><small>বর্ণ ও শব্দ শেখো</small></div>
-  <div class="tile" onclick="showScreen('notes')"><div class="tile-icon">📒</div><strong>My Notes</strong><small>নিজের নোট সংরক্ষণ</small></div>
-  <div class="tile" onclick="showScreen('dashboard')"><div class="tile-icon">📊</div><strong>Student Dashboard</strong><small>অগ্রগতি ও অর্জন</small></div>
+  <div class="tile" onclick="showScreen('study')"><div class="tile-icon">💬</div><strong>AI Assistant</strong><small>প্রশ্ন, উত্তর ও গল্প</small></div>
+  <div class="tile" onclick="showScreen('imageTutor')"><div class="tile-icon">📷</div><strong>ছবি দিয়ে শেখা</strong><small>ছবি তুলে প্রশ্ন করো</small></div>
+  <div class="tile" onclick="showScreen('jobs')"><div class="tile-icon">💼</div><strong>সরকারি নিয়োগ</strong><small>চাকরির বিজ্ঞপ্তি ও আবেদন</small></div>
+  <div class="tile" onclick="showScreen('career')"><div class="tile-icon">🎯</div><strong>Career & Skills</strong><small>দক্ষতা ও ক্যারিয়ার গাইড</small></div>
+  <div class="tile" onclick="showScreen('quiz')"><div class="tile-icon">📝</div><strong>Online Exam</strong><small>নিজেকে যাচাই করো</small></div>
+  <div class="tile" onclick="showScreen('english')"><div class="tile-icon">🌐</div><strong>English Tutor</strong><small>ইংরেজি চর্চা</small></div>
+  <div class="tile" onclick="showScreen('routine')"><div class="tile-icon">📅</div><strong>Study Routine</strong><small>নিজের সময়সূচি</small></div>
+  <div class="tile" onclick="showScreen('notes')"><div class="tile-icon">📒</div><strong>My Notes</strong><small>নোট সংরক্ষণ</small></div>
+  <div class="tile" onclick="showScreen('history')"><div class="tile-icon">🕘</div><strong>Chat History</strong><small>আগের কথোপকথন</small></div>
  </div>
 </section>
 
+<!-- CHAT -->
 <section id="study" class="screen">
- <div class="chat-top"><div><h2>AI Study Tutor</h2><span class="small">তোমার স্মার্ট AI শিক্ষক</span></div><div><span class="online">Online</span><button class="icon-btn" onclick="newChat()">＋</button></div></div>
- <div id="studyChat" class="chatbox" aria-live="polite"></div>
+ <div class="chat-heading">
+  <div><h2>AI Assistant</h2><span class="small">তোমার স্মার্ট AI সহকারী</span></div>
+  <div><span class="online">Online</span><button class="secondary" onclick="newChat()">＋ নতুন</button></div>
+ </div>
+
+ <div id="studyChat" class="chatbox"></div>
  <div id="attachPreview"></div>
+
  <div class="chat-compose">
-  <textarea id="question" placeholder="তোমার পড়াশোনার প্রশ্ন লিখো..." oninput="autoGrow(this)" onkeydown="handleStudyKey(event)"></textarea>
+  <textarea id="question" placeholder="এখানে মেসেজ লিখো..." oninput="autoGrow(this)" onkeydown="handleKey(event)"></textarea>
   <div class="compose-actions">
    <div class="tool-buttons">
-    <button onclick="document.getElementById('chatImage').click()" title="ছবি যুক্ত করো">＋</button>
-    <button onclick="startVoiceInput('question')" title="ভয়েসে বলো">🎙</button>
-    <button onclick="speakLastAnswer()" title="উত্তর শুনো">🔊</button>
-    <input class="file-hidden" type="file" id="chatImage" accept="image/*" onchange="handleChatImage(event)">
+    <button onclick="document.getElementById('chatImage').click()" title="ছবি">＋</button>
+    <button onclick="startVoice('question')" title="ভয়েস">🎙</button>
+    <button onclick="speakLast()" title="উত্তর শুনো">🔊</button>
+    <input class="file-hidden" id="chatImage" type="file" accept="image/*" onchange="selectChatImage(event)">
    </div>
-   <button id="askButton" onclick="askAI()">↑</button>
+   <button class="primary" id="sendBtn" onclick="askAI()">↑</button>
   </div>
  </div>
- <p class="small">＋ দিয়ে ছবি যুক্ত করো · Enter পাঠাবে · Shift+Enter নতুন লাইন</p>
- <button class="light" onclick="newChat()">নতুন কথোপকথন</button>
+ <p class="small">ছবি, ক্যামেরা থেকে ছবি অথবা ভয়েস দিয়ে প্রশ্ন করতে পারো।</p>
 </section>
 
-<section id="picture" class="screen">
- <h2>Picture Book</h2><p class="small">শব্দ, বর্ণ ও বাক্য শুনে শেখো।</p>
- <div class="illustration"><div class="emoji">🍎 🥭 🐘</div><b>দেখে শেখো, শুনে মনে রাখো</b><small>প্রতিটি শব্দে চাপ দিলে পাঠ শুনতে পারবে</small></div>
- <div class="card"><label>বিষয় নির্বাচন করো</label><select id="pictureCategory" onchange="showPictureCategory()"><option value="bangla">বাংলা বর্ণমালা</option><option value="english">English Alphabet</option><option value="number">সংখ্যা</option><option value="fruit">ফল</option><option value="animal">প্রাণী</option></select></div>
- <div id="pictureWords" class="word-list"></div>
- <div id="pictureLesson" class="card lesson" style="display:none"><div class="bigletter" id="lessonLetter"></div><div class="lesson-word" id="lessonWord"></div><div class="lesson-text" id="lessonText"></div><button onclick="speakText(currentLesson)">🔊 শুনে শেখো</button><button class="secondary" onclick="stopSpeaking()">বন্ধ করো</button></div>
-</section>
-
+<!-- IMAGE TUTOR -->
 <section id="imageTutor" class="screen">
- <h2>AI Image Tutor</h2><p class="small">ক্যামেরা বা Gallery থেকে অংক/প্রশ্নের ছবি দাও।</p>
- <div class="illustration"><div class="emoji">📐 ➗ 🧠</div><b>ছবি থেকে ধাপে ধাপে সমাধান</b><small>পরিষ্কার আলোতে পুরো প্রশ্নের ছবি তুলবে</small></div>
+ <h2>📷 ছবি দিয়ে পড়া শেখা</h2>
+ <p class="small">বই, অঙ্ক, প্রশ্ন অথবা যেকোনো প্রয়োজনীয় ছবি দিয়ে AI-কে প্রশ্ন করো।</p>
  <div class="card">
-  <input class="file-hidden" type="file" id="cameraImage" accept="image/*" capture="environment" onchange="handleImageSelect(event)">
-  <input class="file-hidden" type="file" id="galleryImage" accept="image/*" onchange="handleImageSelect(event)">
-  <div class="row"><button onclick="document.getElementById('cameraImage').click()">📷 ছবি তোলো</button><button class="secondary" onclick="document.getElementById('galleryImage').click()">▧ Gallery</button></div>
-  <img id="imagePreview" class="preview" alt="নির্বাচিত ছবির Preview" style="display:none">
-  <button id="deleteImageButton" class="danger" style="display:none" onclick="clearStudyImage()">🗑 ছবি মুছে ফেলো</button>
-  <label for="imageQuestion">অতিরিক্ত নির্দেশনা (ঐচ্ছিক)</label><textarea id="imageQuestion" placeholder="যেমন: ২ নম্বর অংকটি ধাপে ধাপে বুঝিয়ে দাও।"></textarea>
-  <button onclick="analyzeStudyImage()" id="imageButton">ছবিটি বুঝিয়ে দাও</button>
+  <input class="file-hidden" type="file" id="cameraImage" accept="image/*" capture="environment" onchange="selectStudyImage(event)">
+  <input class="file-hidden" type="file" id="galleryImage" accept="image/*" onchange="selectStudyImage(event)">
+  <div class="row">
+   <button class="primary" onclick="$('cameraImage').click()">📷 ক্যামেরা</button>
+   <button class="secondary" onclick="$('galleryImage').click()">▧ Gallery</button>
+  </div>
+  <img id="imagePreview" class="preview" style="display:none">
+  <button class="danger" id="removeImage" style="display:none" onclick="clearStudyImage()">ছবি মুছুন</button>
+  <label>ছবি সম্পর্কে কী জানতে চাও?</label>
+  <textarea id="imageQuestion" placeholder="যেমন: এই অঙ্কটি ধাপে ধাপে বুঝিয়ে দাও।"></textarea>
+  <button class="primary" id="imageButton" style="width:100%" onclick="analyzeStudyImage()">AI দিয়ে বিশ্লেষণ করো</button>
   <div id="imageAnswer" class="answer" style="display:none"></div>
-  <button class="secondary" id="imageSpeak" style="display:none" onclick="speakText(document.getElementById('imageAnswer').innerText)">🔊 উত্তর শুনো</button>
+  <button id="imageSpeak" class="secondary" style="display:none" onclick="speak($('imageAnswer').innerText)">🔊 উত্তর শুনো</button>
  </div>
 </section>
 
-<section id="nctb" class="screen">
- <h2>📚 NCTB Digital Books</h2><p class="small">শিক্ষাবর্ষ, শ্রেণি ও ভার্সন নির্বাচন করে অফিসিয়াল বইয়ের তালিকা দেখো।</p>
- <div class="illustration"><div class="emoji">📚📖🎒</div><b>জাতীয় পাঠ্যপুস্তক ও শিক্ষাক্রম</b><small>MY AI SCHOOL-এর NCTB Books Library</small></div>
+<!-- GOVERNMENT JOBS -->
+<section id="jobs" class="screen">
+ <h2>💼 সরকারি চাকরির নিয়োগ</h2>
+ <p class="small">চাকরিপ্রার্থীদের জন্য সরকারি নিয়োগ বিজ্ঞপ্তি ও অফিসিয়াল আবেদন ওয়েবসাইট।</p>
+
+ <div class="welcome">
+  <h2>চাকরি খুঁজছেন?</h2>
+  <p>সরকারি চাকরির বিজ্ঞপ্তি, যোগ্যতা ও আবেদন সংক্রান্ত তথ্য খুঁজে নিন।</p>
+ </div>
+
  <div class="card">
-  <label>শিক্ষাবর্ষ নির্বাচন করো</label><select id="bookYear"><option value="2026">২০২৬ শিক্ষাবর্ষ</option><option value="2025">২০২৫ শিক্ষাবর্ষ</option><option value="2024">২০২৪ শিক্ষাবর্ষ</option></select>
-  <label>তোমার শ্রেণি নির্বাচন করো</label>
-  <select id="bookClass"><option value="প্রাক-প্রাথমিক">প্রাক-প্রাথমিক</option><option value="১ম শ্রেণি">১ম শ্রেণি</option><option value="২য় শ্রেণি">২য় শ্রেণি</option><option value="৩য় শ্রেণি">৩য় শ্রেণি</option><option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option><option value="৫ম শ্রেণি">৫ম শ্রেণি</option><option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option><option value="৭ম শ্রেণি">৭ম শ্রেণি</option><option value="৮ম শ্রেণি">৮ম শ্রেণি</option><option value="৯ম শ্রেণি">৯ম শ্রেণি</option><option value="১০ম শ্রেণি">১০ম শ্রেণি</option><option value="একাদশ-দ্বাদশ">একাদশ-দ্বাদশ</option></select>
-  <label>বইয়ের ভার্সন</label><select id="bookVersion"><option value="বাংলা ভার্সন">বাংলা ভার্সন</option><option value="ইংরেজি ভার্সন">ইংরেজি ভার্সন</option></select>
-  <button style="width:100%" onclick="loadNCTBBooks()">📖 বইয়ের তালিকা দেখো</button>
-  <div class="nctb-status" id="nctbStatus">শ্রেণি নির্বাচন করে বইয়ের তালিকা দেখো।</div>
-  <div class="nctb-toolbar"><button class="secondary" onclick="openCurrentNCTBPage()">↗ নতুন ট্যাবে খোলো</button><button class="secondary" onclick="closeNCTBViewer()">✕ বন্ধ করো</button></div>
-  <div class="nctb-frame-wrap" id="nctbViewer"><div class="nctb-frame-head"><span id="nctbFrameTitle">NCTB Books</span><span>Official</span></div><iframe class="nctb-frame" id="nctbFrame" title="NCTB Official Books" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <div class="nctb-note">নোট: NCTB-এর ওয়েবসাইটে সরাসরি PDF লিংক থাকলে সেখান থেকে বই খোলা বা ডাউনলোড করা যাবে। NCTB নিরাপত্তার কারণে iframe বন্ধ রাখলে নতুন ট্যাবে খুলে বই দেখতে হবে।</div>
+  <h3>নিয়োগ বিজ্ঞপ্তি খুঁজুন</h3>
+  <input id="jobSearch" placeholder="যেমন: পুলিশ, প্রাথমিক শিক্ষক, BCS">
+  <button class="primary" style="width:100%" onclick="searchJobs()">🔎 নিয়োগ খুঁজুন</button>
+  <div id="jobSearchResult" class="small"></div>
  </div>
- <div class="card"><b>🌐 NCTB অফিসিয়াল ওয়েবসাইট</b><p class="small">জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড</p><a href="https://nctb.gov.bd/" target="_blank" rel="noopener">nctb.gov.bd খুলুন ↗</a></div>
+
+ <div class="section-title"><h3>সরকারি চাকরির অফিসিয়াল পোর্টাল</h3></div>
+
+ <div class="job-card">
+  <span class="job-category">সরকারি চাকরি</span>
+  <h3>বাংলাদেশ সরকারি নিয়োগ পোর্টাল</h3>
+  <p>সরকারি চাকরির বিজ্ঞপ্তি ও আবেদন সংক্রান্ত তথ্য খুঁজুন।</p>
+  <div class="job-links">
+   <a href="https://smartjob.portal.gov.bd/" target="_blank">Smart Job ↗</a>
+   <a href="https://alljobs.teletalk.com.bd/" target="_blank">All Jobs Teletalk ↗</a>
+  </div>
+ </div>
+
+ <div class="job-card">
+  <span class="job-category">BCS ও সরকারি পরীক্ষা</span>
+  <h3>বাংলাদেশ সরকারি কর্ম কমিশন</h3>
+  <p>BCS, নন-ক্যাডার ও অন্যান্য নিয়োগ বিজ্ঞপ্তি।</p>
+  <a href="https://bpsc.gov.bd/" target="_blank">BPSC অফিসিয়াল ওয়েবসাইট ↗</a>
+ </div>
+
+ <div class="job-card">
+  <span class="job-category">শিক্ষা বিভাগ</span>
+  <h3>প্রাথমিক শিক্ষা অধিদপ্তর</h3>
+  <p>প্রাথমিক শিক্ষক ও শিক্ষা বিভাগের নিয়োগ সংক্রান্ত তথ্য।</p>
+  <a href="https://dpe.gov.bd/" target="_blank">DPE অফিসিয়াল ওয়েবসাইট ↗</a>
+ </div>
+
+ <div class="job-card">
+  <span class="job-category">পুলিশ</span>
+  <h3>বাংলাদেশ পুলিশ</h3>
+  <p>পুলিশের নিয়োগ বিজ্ঞপ্তি ও যোগ্যতা দেখুন।</p>
+  <a href="https://www.police.gov.bd/" target="_blank">Police Website ↗</a>
+ </div>
+
+ <div class="job-card">
+  <span class="job-category">সশস্ত্র বাহিনী</span>
+  <h3>বাংলাদেশ সেনাবাহিনী</h3>
+  <p>সেনাবাহিনীর নিয়োগ সংক্রান্ত তথ্য।</p>
+  <a href="https://joinbangladesharmy.army.mil.bd/" target="_blank">Army Recruitment ↗</a>
+ </div>
+
+ <div class="job-card">
+  <span class="job-category">আনসার</span>
+  <h3>বাংলাদেশ আনসার ও গ্রাম প্রতিরক্ষা বাহিনী</h3>
+  <p>আনসার ও ভিডিপির নিয়োগ সংক্রান্ত তথ্য।</p>
+  <a href="https://ansarvdp.gov.bd/" target="_blank">Ansar Official ↗</a>
+ </div>
+
+ <div class="job-card">
+  <span class="job-category">চাকরির আবেদন</span>
+  <h3>অনলাইন আবেদন ও টেলিটক</h3>
+  <p>নিয়োগ বিজ্ঞপ্তির আবেদন লিংক ও আবেদন সংক্রান্ত তথ্য।</p>
+  <a href="https://alljobs.teletalk.com.bd/" target="_blank">Teletalk Jobs ↗</a>
+ </div>
+
+ <div class="card">
+  <h3>📄 নিয়োগ বিজ্ঞপ্তির ছবি বুঝুন</h3>
+  <p class="small">যেকোনো নিয়োগ বিজ্ঞপ্তির ছবি আপলোড করে যোগ্যতা, বয়সসীমা, বেতন, আবেদনের সময় ও নিয়ম বুঝে নিন।</p>
+  <button class="primary" onclick="showScreen('imageTutor')">নিয়োগপত্রের ছবি বিশ্লেষণ করুন →</button>
+ </div>
+ <p class="small">সতর্কতা: এই পোর্টালগুলোতে গিয়ে সর্বশেষ বিজ্ঞপ্তি যাচাই করুন। সব প্রতিষ্ঠানের বর্তমান শূন্যপদ এখানে সরাসরি দেখানো হচ্ছে না। আবেদনের আগে মূল সরকারি বিজ্ঞপ্তি পড়ুন।</p>
 </section>
 
-<section id="quiz" class="screen"><h2>Online Exam</h2><p class="small">প্রশ্নের উত্তর দিয়ে পরীক্ষা দাও এবং ফলাফল দেখো।</p><div class="card"><div id="quizArea"></div><div id="quizResult" class="answer" style="display:none"></div><button onclick="nextQuestion()" id="nextQuiz">পরের প্রশ্ন</button></div><div id="examHistory"></div></section>
+<!-- CAREER -->
+<section id="career" class="screen">
+ <h2>🎯 Career & Skills</h2>
+ <p class="small">চাকরি ও ভবিষ্যৎ ক্যারিয়ারের জন্য দক্ষতা তৈরি করুন।</p>
+ <div class="grid">
+  <div class="tile" onclick="careerPrompt('আমাকে একটি ভালো CV তৈরি করতে সাহায্য করো।')"><div class="tile-icon">📄</div><strong>CV তৈরি</strong><small>চাকরির জন্য CV ও Resume</small></div>
+  <div class="tile" onclick="careerPrompt('চাকরির ইন্টারভিউ প্রস্তুতি নিতে সাহায্য করো।')"><div class="tile-icon">🎤</div><strong>Interview</strong><small>ইন্টারভিউ প্রস্তুতি</small></div>
+  <div class="tile" onclick="careerPrompt('কম্পিউটার ও ডিজিটাল দক্ষতা শেখার পরিকল্পনা তৈরি করো।')"><div class="tile-icon">💻</div><strong>Computer Skills</strong><small>কম্পিউটার শেখা</small></div>
+  <div class="tile" onclick="careerPrompt('ইংরেজিতে কথা বলা শেখার পরিকল্পনা দাও।')"><div class="tile-icon">🌐</div><strong>English Skills</strong><small>ইংরেজি শেখা</small></div>
+  <div class="tile" onclick="careerPrompt('আমার জন্য চাকরির প্রস্তুতির রুটিন তৈরি করো।')"><div class="tile-icon">📚</div><strong>Job Preparation</strong><small>চাকরির প্রস্তুতি</small></div>
+  <div class="tile" onclick="careerPrompt('আমাকে নতুন কোনো পেশাগত দক্ষতা শেখার পরামর্শ দাও।')"><div class="tile-icon">🚀</div><strong>New Skills</strong><small>নতুন দক্ষতা অর্জন</small></div>
+ </div>
+ <button class="primary" style="width:100%;margin-top:15px" onclick="showScreen('study')">AI-এর সঙ্গে ক্যারিয়ার নিয়ে কথা বলো</button>
+</section>
 
+<!-- QUIZ -->
+<section id="quiz" class="screen">
+ <h2>Online Exam</h2>
+ <div class="card">
+  <div id="quizArea"></div>
+  <div id="quizResult" class="answer" style="display:none"></div>
+  <button class="primary" id="nextQuiz" onclick="nextQuestion()">পরের প্রশ্ন</button>
+ </div>
+</section>
+
+<!-- ENGLISH -->
 <section id="english" class="screen">
- <h2>English Speaking Tutor</h2><p class="small">ইংরেজিতে কথা বলার অনুশীলন করো। ভুল হলে AI সহজভাবে ঠিক করে দেবে।</p>
- <div class="illustration"><div class="emoji">🗣️ 🇬🇧</div><b>Speak a little every day!</b><small>ভয়েসে বলো অথবা নিচে বাক্য লিখো</small></div>
- <div class="card"><label>আজকের অনুশীলন</label><select id="englishTopic"><option>Introduce yourself</option><option>Daily conversation</option><option>At school</option><option>At the market</option><option>My family</option></select><button style="width:100%" onclick="startEnglishPractice()">অনুশীলন শুরু করো</button><textarea id="englishInput" placeholder="Write or speak in English..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendEnglish()}"></textarea><div class="row"><button class="secondary" onclick="startVoiceInput('englishInput')">🎙 Speak</button><button onclick="sendEnglish()">Send ↑</button></div><div id="englishReply" class="answer" style="display:none"></div></div>
+ <h2>English Speaking Tutor</h2>
+ <div class="card">
+  <label>অনুশীলনের বিষয়</label>
+  <select id="englishTopic">
+   <option>Introduce yourself</option>
+   <option>Daily conversation</option>
+   <option>Job interview</option>
+   <option>At school</option>
+   <option>At the market</option>
+  </select>
+  <button class="secondary" onclick="englishStart()">অনুশীলন শুরু</button>
+  <textarea id="englishInput" placeholder="Write or speak in English..."></textarea>
+  <div class="row">
+   <button class="secondary" onclick="startVoice('englishInput','en-US')">🎙 Voice</button>
+   <button class="primary" onclick="sendEnglish()">Send ↑</button>
+  </div>
+  <div id="englishReply" class="answer" style="display:none"></div>
+ </div>
 </section>
 
+<!-- NOTES -->
+<section id="notes" class="screen">
+ <h2>📒 My Notes</h2>
+ <div class="card">
+  <input id="noteTitle" placeholder="নোটের শিরোনাম">
+  <textarea id="noteText" placeholder="নোট লিখুন..."></textarea>
+  <button class="primary" onclick="saveNote()">সংরক্ষণ</button>
+ </div>
+ <div id="notesList"></div>
+</section>
+
+<!-- ROUTINE -->
 <section id="routine" class="screen">
- <h2>Study Routine</h2><p class="small">নিজের পড়ার সময় নির্ধারণ করো।</p>
- <div class="card"><label>বিষয় / কাজ</label><input id="routineTask" placeholder="যেমন: গণিত অধ্যায় ২"><div class="row"><div><label>তারিখ</label><input id="routineDate" type="date"></div><div><label>সময়</label><input id="routineTime" type="time"></div></div><button onclick="saveRoutine()">রুটিন যোগ করো</button><button class="secondary" onclick="enableReminders()">🔔 Reminder চালু</button><p class="small">রিমাইন্ডার কাজ করার জন্য অ্যাপ/ব্রাউজার চালু রাখা লাগতে পারে।</p></div><div id="routineList"></div>
+ <h2>📅 Study Routine</h2>
+ <div class="card">
+  <input id="routineTask" placeholder="কী পড়বে বা কী কাজ করবে?">
+  <div class="row">
+   <input type="date" id="routineDate">
+   <input type="time" id="routineTime">
+  </div>
+  <button class="primary" onclick="saveRoutine()">রুটিন যোগ করো</button>
+ </div>
+ <div id="routineList"></div>
 </section>
 
-<section id="dashboard" class="screen">
- <h2>Student Dashboard</h2><div class="card profile-head"><div class="avatar" id="dashAvatar">S</div><h3 id="dashName">Student</h3><p class="small">তোমার শেখার অগ্রগতি</p></div>
- <div class="card"><div class="stat-grid"><div class="stat"><b id="dashQuestions">0</b><span>AI প্রশ্ন</span></div><div class="stat"><b id="dashExams">0</b><span>পরীক্ষা</span></div><div class="stat"><b id="dashNotes">0</b><span>নোট</span></div></div><hr><div class="card-head"><b>শেখার ধারাবাহিকতা</b><span id="progressText" class="pill">0%</span></div><div class="progress"><span id="progressBar" style="width:0%"></span></div></div>
- <div class="card"><h3>🏆 Achievement & Badges</h3><div id="badgeList" class="badge-list"></div></div>
+<!-- HISTORY -->
+<section id="history" class="screen">
+ <h2>🕘 Chat History</h2>
+ <div id="historyList"></div>
+ <button class="danger" onclick="clearHistory()">সব History মুছুন</button>
 </section>
 
-<section id="notes" class="screen"><h2>My Notes</h2><div class="card"><input id="noteTitle" placeholder="নোটের শিরোনাম"><textarea id="noteText" placeholder="তোমার নোট লিখো..."></textarea><button onclick="saveNote()">নোট সংরক্ষণ করো</button></div><div id="notesList"></div></section>
-<section id="history" class="screen"><h2>Study History</h2><div id="historyList"></div><button class="danger" onclick="clearHistory()">History মুছে ফেলো</button></section>
-<section id="profile" class="screen"><h2>My Profile</h2><div class="card profile-head"><div class="avatar">M</div><h3 id="profileName">Student</h3><p class="small">MY AI SCHOOL Student</p></div><div class="card"><h3>তোমার নাম</h3><input id="studentName" placeholder="তোমার নাম লিখো"><button onclick="saveProfile()">Save Profile</button></div><div class="card"><h3>About MY AI SCHOOL</h3><p>MY AI SCHOOL একটি স্মার্ট লার্নিং প্ল্যাটফর্ম।</p><hr><b>Founder & CEO</b><p>Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ)</p></div></section>
+<!-- PROFILE -->
+<section id="profile" class="screen">
+ <h2>My Profile</h2>
+ <div class="card">
+  <div style="font-size:40px">👤</div>
+  <h3 id="profileName">ব্যবহারকারী</h3>
+  <p id="profileProfession" class="small"></p>
+  <button class="secondary" onclick="showScreen('settings')">প্রোফাইল পরিবর্তন</button>
+ </div>
+ <div class="card">
+  <h3>About MY AI SCHOOL</h3>
+  <p class="small">একটি AI-ভিত্তিক শিক্ষা, চাকরি ও দক্ষতা উন্নয়ন প্ল্যাটফর্ম।</p>
+  <div class="divider"></div>
+  <b>Founder & CEO</b>
+  <p>Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ)</p>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="screen">
+ <h2>⚙ Settings</h2>
+ <div class="card">
+  <h3>👤 Profile Settings</h3>
+  <label>তোমার নাম</label>
+  <input id="settingsName" placeholder="নাম">
+  <label>পেশা</label>
+  <select id="settingsProfession">
+   <option>শিক্ষার্থী</option><option>শিক্ষক</option>
+   <option>চাকরিপ্রার্থী</option><option>চাকরিজীবী</option>
+   <option>ব্যবসায়ী</option><option>অন্যান্য</option>
+  </select>
+  <button class="primary" onclick="saveSettings()">পরিবর্তন সংরক্ষণ</button>
+ </div>
+ <div class="card">
+  <h3>🎨 Appearance</h3>
+  <p class="small">Light / Dark Mode</p>
+  <button class="secondary" onclick="toggleTheme()">থিম পরিবর্তন</button>
+ </div>
+ <div class="card">
+  <h3>🔊 Voice Settings</h3>
+  <button class="secondary" onclick="speak('স্বাগতম MY AI SCHOOL-এ।')">ভয়েস পরীক্ষা</button>
+  <button class="secondary" onclick="stopSpeaking()">ভয়েস বন্ধ</button>
+ </div>
+ <div class="card">
+  <h3>🗑 Chat Settings</h3>
+  <button class="danger" onclick="clearHistory()">Chat History মুছুন</button>
+  <button class="danger" onclick="newChat()">নতুন চ্যাট</button>
+ </div>
+ <div class="card">
+  <h3>ℹ About & Support</h3>
+  <p class="small">MY AI SCHOOL Premium</p>
+  <p class="small">Founder: Mohammad Bulbul Ahmed</p>
+  <p class="small">Learn Smart. Learn Better.</p>
+ </div>
+ <button class="danger" style="width:100%" onclick="logout()">Logout</button>
+</section>
+
 </main>
 
 <nav>
  <button class="active" onclick="showScreen('home',this)"><span class="nav-icon">⌂</span>Home</button>
  <button onclick="showScreen('study',this)"><span class="nav-icon">💬</span>Chat</button>
- <button onclick="showScreen('nctb',this)"><span class="nav-icon">📚</span>Books</button>
- <button onclick="showScreen('quiz',this)"><span class="nav-icon">📝</span>Exam</button>
- <button onclick="showScreen('profile',this)"><span class="nav-icon">○</span>Profile</button>
+ <button onclick="showScreen('jobs',this)"><span class="nav-icon">💼</span>Jobs</button>
+ <button onclick="showScreen('career',this)"><span class="nav-icon">🎯</span>Career</button>
+ <button onclick="showScreen('profile',this)"><span class="nav-icon">👤</span>Profile</button>
 </nav>
 
 <script>
 const API_URL="https://script.google.com/macros/s/AKfycbxR751qCgeZHDRnFBdCRsS5GJqYiiitozSXN2k8cyMJV_PGI2S8IACUYGegW7YdRJapfw/exec";
-const GREETING="আসসালামু আলাইকুম! আমি MY AI SCHOOL-এর AI শিক্ষক। তোমাকে পড়াশোনায় সাহায্য করতে প্রস্তুত।";
-const TEACHER_RULES="তুমি MY AI SCHOOL-এর একজন সহায়ক AI শিক্ষক। সহজ, শুদ্ধ ও স্বাভাবিক বাংলায় পড়াবে। এই কথোপকথনের প্রথম বার্তায় ছাড়া সালাম বা নিজের পরিচয় পুনরাবৃত্তি করবে না। প্রশ্নের উত্তর ধাপে ধাপে বুঝিয়ে দেবে। প্রয়োজন হলে উপযুক্ত চিত্র, ছক, ASCII ডায়াগ্রাম বা সহজে আঁকার নির্দেশনা দেবে। প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞেস করলে বলবে: MY AI SCHOOL-এর প্রতিষ্ঠাতা Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ), Founder & CEO।";
 const $=id=>document.getElementById(id);
-function readJSON(k,f){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(f))}catch(e){return f}}
+
+function readJSON(k,f){
+ try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(f))}
+ catch(e){return f}
+}
 function writeJSON(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function escapeHTML(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,180)+'px'}
+function escapeHTML(t){
+ return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+}
+
 function showScreen(id,btn){
  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
  $(id).classList.add('active');
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  if(btn)btn.classList.add('active');
- else{const n=[...document.querySelectorAll('nav button')].find(b=>b.getAttribute('onclick')?.includes("'"+id+"'"));if(n)n.classList.add('active')}
+ else{
+  const b=[...document.querySelectorAll('nav button')].find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));
+  if(b)b.classList.add('active');
+ }
  window.scrollTo(0,0);
- if(id==='picture')showPictureCategory();
  if(id==='notes')loadNotes();
- if(id==='history')loadHistory();
- if(id==='quiz')renderQuiz();
  if(id==='routine')loadRoutine();
- if(id==='dashboard')updateDashboard();
- if(id==='study')initStudyChat();
+ if(id==='history')loadHistory();
+ if(id==='settings')loadSettings();
+ if(id==='quiz')renderQuiz();
 }
+
+function completeLogin(){
+ const n=$('loginName').value.trim();
+ const p=$('loginProfession').value;
+ if(!n)return alert('তোমার নাম লিখো');
+ if(!p)return alert('পেশা নির্বাচন করো');
+ localStorage.setItem('mySchoolStudentName',n);
+ localStorage.setItem('mySchoolProfession',p);
+ $('loginScreen').style.display='none';
+ updateProfile();
+}
+
+function checkLogin(){
+ if(!localStorage.getItem('mySchoolStudentName')){
+  $('loginScreen').style.display='flex';
+ }else{
+  $('loginScreen').style.display='none';
+  updateProfile();
+ }
+}
+
+function updateProfile(){
+ const n=localStorage.getItem('mySchoolStudentName')||'ব্যবহারকারী';
+ const p=localStorage.getItem('mySchoolProfession')||'';
+ $('homeName').textContent=n;
+ $('homeProfession').textContent=p;
+ $('profileName').textContent=n;
+ $('profileProfession').textContent=p;
+}
+
+function loadSettings(){
+ $('settingsName').value=localStorage.getItem('mySchoolStudentName')||'';
+ $('settingsProfession').value=localStorage.getItem('mySchoolProfession')||'শিক্ষার্থী';
+}
+function saveSettings(){
+ const n=$('settingsName').value.trim();
+ const p=$('settingsProfession').value;
+ if(!n)return alert('নাম লিখো');
+ localStorage.setItem('mySchoolStudentName',n);
+ localStorage.setItem('mySchoolProfession',p);
+ updateProfile();
+ alert('পরিবর্তন সংরক্ষণ হয়েছে');
+}
+function logout(){
+ if(!confirm('Logout করতে চাও?'))return;
+ localStorage.removeItem('mySchoolStudentName');
+ localStorage.removeItem('mySchoolProfession');
+ location.reload();
+}
+
 function toggleTheme(){
  document.body.classList.toggle('dark');
  localStorage.setItem('mySchoolTheme',document.body.classList.contains('dark')?'dark':'light');
  $('themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾';
 }
-if(localStorage.getItem('mySchoolTheme')==='dark'){document.body.classList.add('dark');$('themeBtn').textContent='☀'}
-
-let chatAttachment=null,chatAttachmentUrl=null,lastAnswer='';
-function addChatMessage(who,text,opts={}){
- const chat=$('studyChat'),div=document.createElement('div');
- div.className='msg '+(who==='student'?'student':'teacher');
- const label=document.createElement('span');label.className='msg-label';label.textContent=who==='student'?'তুমি':'AI শিক্ষক';
- const body=document.createElement('div');body.textContent=text;
- div.append(label,body);
- if(opts.image){const im=document.createElement('img');im.src=opts.image;im.className='preview';div.appendChild(im)}
- const tools=document.createElement('div');tools.className='msg-tools';
- const del=document.createElement('button');del.textContent='মুছুন';del.onclick=()=>div.remove();tools.append(del);
- if(who==='teacher'){
-  const copy=document.createElement('button');copy.textContent='কপি';copy.onclick=()=>navigator.clipboard?.writeText(text);
-  const voice=document.createElement('button');voice.textContent='শুনুন';voice.onclick=()=>speakText(text);
-  tools.append(copy,voice);lastAnswer=text;
- }
- div.append(tools);chat.appendChild(div);chat.scrollTop=chat.scrollHeight;return div;
+if(localStorage.getItem('mySchoolTheme')==='dark'){
+ document.body.classList.add('dark');$('themeBtn').textContent='☀';
 }
-function initStudyChat(){if(!$('studyChat').children.length)addChatMessage('teacher',GREETING)}
+
+/* CHAT */
+let chatAttachment=null,chatAttachmentUrl=null,lastAnswer='';
+
+function autoGrow(el){
+ el.style.height='auto';
+ el.style.height=Math.min(el.scrollHeight,160)+'px';
+}
+function handleKey(e){
+ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAI()}
+}
+function addMessage(who,text,image){
+ const d=document.createElement('div');
+ d.className='msg '+(who==='student'?'student':'teacher');
+ const label=document.createElement('span');
+ label.className='msg-label';
+ label.textContent=who==='student'?'তুমি':'MY AI SCHOOL AI';
+ const body=document.createElement('div');
+ body.textContent=text;
+ d.append(label,body);
+ if(image){
+  const im=document.createElement('img');
+  im.src=image;d.appendChild(im);
+ }
+ const tools=document.createElement('div');
+ tools.className='msg-tools';
+ const del=document.createElement('button');
+ del.textContent='মুছুন';
+ del.onclick=()=>d.remove();
+ tools.append(del);
+ if(who==='teacher'){
+  lastAnswer=text;
+  const copy=document.createElement('button');
+  copy.textContent='কপি';
+  copy.onclick=()=>navigator.clipboard?.writeText(text);
+  const voice=document.createElement('button');
+  voice.textContent='শুনুন';
+  voice.onclick=()=>speak(text);
+  tools.append(copy,voice);
+ }
+ d.append(tools);
+ $('studyChat').appendChild(d);
+ $('studyChat').scrollTop=$('studyChat').scrollHeight;
+ return d;
+}
 function newChat(){
  if(!confirm('নতুন কথোপকথন শুরু করবে?'))return;
- $('studyChat').innerHTML='';$('question').value='';clearChatAttachment();initStudyChat();
+ $('studyChat').innerHTML='';
+ $('question').value='';
+ clearChatImage();
 }
-function showTyping(){
- const d=document.createElement('div');d.className='msg teacher';d.id='typingMsg';
- d.innerHTML='<span class="msg-label">AI শিক্ষক</span><span class="typing"><i></i><i></i><i></i></span> <small>উত্তর লিখছে...</small>';
- $('studyChat').appendChild(d);$('studyChat').scrollTop=$('studyChat').scrollHeight;return d;
+function speakLast(){if(lastAnswer)speak(lastAnswer)}
+
+function selectChatImage(e){
+ const f=e.target.files?.[0];
+ if(!f)return;
+ if(!f.type.startsWith('image/'))return alert('ছবি নির্বাচন করো');
+ if(f.size>10*1024*1024)return alert('ছবির সাইজ ১০ MB-এর কম রাখো');
+ clearChatImage();
+ chatAttachment=f;
+ chatAttachmentUrl=URL.createObjectURL(f);
+ const box=document.createElement('div');
+ box.className='attach';
+ const im=document.createElement('img');im.src=chatAttachmentUrl;
+ const span=document.createElement('span');span.textContent='ছবি সংযুক্ত হয়েছে: '+f.name;
+ const b=document.createElement('button');b.className='danger';b.textContent='✕';b.onclick=clearChatImage;
+ box.append(im,span,b);
+ $('attachPreview').appendChild(box);
+ e.target.value='';
 }
-function handleStudyKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAI()}}
-function founderQuestion(q){return /(প্রতিষ্ঠাতা|founder|কে তৈরি|কে বানিয়েছে|কে বানিয়েছে|creator)/i.test(q)}
-function handleChatImage(e){
- const f=e.target.files?.[0];if(!f)return;
- if(!f.type.startsWith('image/'))return alert('শুধু ছবি নির্বাচন করো');
- if(f.size>10*1024*1024)return alert('১০ MB-এর কম ছবি দাও');
- clearChatAttachment();chatAttachment=f;chatAttachmentUrl=URL.createObjectURL(f);
- $('attachPreview').innerHTML='';
- const box=document.createElement('div');box.className='attach-preview-card';
- const img=document.createElement('img');img.src=chatAttachmentUrl;
- const info=document.createElement('div');info.className='attach-preview-info';
- const name=document.createElement('b');name.textContent='ছবি সংযুক্ত হয়েছে';
- const size=document.createElement('span');size.textContent=f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB';
- info.append(name,size);
- const remove=document.createElement('button');remove.className='danger';remove.textContent='✕';remove.onclick=clearChatAttachment;
- box.append(img,info,remove);$('attachPreview').appendChild(box);e.target.value='';
-}
-function clearChatAttachment(){
+function clearChatImage(){
  chatAttachment=null;
- if(chatAttachmentUrl){URL.revokeObjectURL(chatAttachmentUrl);chatAttachmentUrl=null}
+ if(chatAttachmentUrl)URL.revokeObjectURL(chatAttachmentUrl);
+ chatAttachmentUrl=null;
  if($('attachPreview'))$('attachPreview').innerHTML='';
 }
+
+function founderQuestion(q){
+ return /(প্রতিষ্ঠাতা|founder|কে তৈরি|কে বানিয়েছে|কে বানিয়েছে|creator)/i.test(q);
+}
+
 async function askAI(){
- const input=$('question'),q=input.value.trim();
+ const q=$('question').value.trim();
  if(!q&&!chatAttachment)return;
- const btn=$('askButton');btn.disabled=true;btn.textContent='…';
- let imageUrl=null;
- if(chatAttachment)imageUrl=URL.createObjectURL(chatAttachment);
- addChatMessage('student',q||'এই ছবিটি বুঝিয়ে দাও',{image:imageUrl});
- input.value='';input.style.height='55px';
+ const btn=$('sendBtn');
+ btn.disabled=true;btn.textContent='…';
+
  const file=chatAttachment;
- const typing=showTyping();
+ let imgUrl=null;
+ if(file)imgUrl=URL.createObjectURL(file);
+
+ addMessage('student',q||'এই ছবিটি বুঝিয়ে দাও',imgUrl);
+ $('question').value='';
+ $('question').style.height='55px';
+
+ const typing=document.createElement('div');
+ typing.className='typing';
+ typing.textContent='AI উত্তর তৈরি করছে...';
+ $('studyChat').appendChild(typing);
+
  try{
-  let answer;
+  let answer='';
   if(founderQuestion(q)){
-   answer='MY AI SCHOOL-এর প্রতিষ্ঠাতা হলেন Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ), Founder & CEO।';
+   answer='MY AI SCHOOL-এর প্রতিষ্ঠাতা Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ), Founder & CEO।';
   }else if(file){
-   if(window.firebaseAIReady)await window.firebaseAIReady;
-   if(!window.analyzeChatImage)throw Error(window.firebaseAIError||'Firebase AI চালু হয়নি।');
+   await window.firebaseAIReady;
+   if(!window.analyzeChatImage)throw Error(window.firebaseAIError||'Firebase AI চালু হয়নি');
    answer=await window.analyzeChatImage(file,q);
   }else{
-   const prompt=TEACHER_RULES+'\nশিক্ষার্থীর প্রশ্ন: '+q;
-   const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'askAI',question:prompt})});
-   if(!res.ok)throw Error('API response: '+res.status);
-   const data=await res.json();answer=data.answer||data.response||data.text||'দুঃখিত, উত্তর পাওয়া যায়নি।';
+   const prompt=
+   "তুমি MY AI SCHOOL-এর সহায়ক AI। সহজ, স্বাভাবিক ও সুন্দর বাংলায় উত্তর দেবে। পড়াশোনার প্রশ্ন ধাপে ধাপে বুঝিয়ে দেবে। সাধারণ প্রশ্ন, গল্প, ক্যারিয়ার, সরকারি চাকরি ও দৈনন্দিন বিষয়ে সাহায্য করবে। অজানা তথ্য বানিয়ে বলবে না। প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞেস করলে বলবে: Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ), Founder & CEO।\nপ্রশ্ন: "+q;
+   const res=await fetch(API_URL,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'askAI',question:prompt})
+   });
+   if(!res.ok)throw Error('API সংযোগ সমস্যা');
+   const data=await res.json();
+   answer=data.answer||data.response||data.text||'উত্তর পাওয়া যায়নি।';
   }
-  typing.remove();addChatMessage('teacher',answer);saveHistory(q||'ছবি সংযুক্ত',answer);incrementStat('questions');
+  typing.remove();
+  addMessage('teacher',answer);
+  saveHistory(q||'ছবি দিয়ে প্রশ্ন',answer);
  }catch(e){
-  console.error('AI chat error:',e);typing.remove();
-  addChatMessage('teacher','দুঃখিত, উত্তর তৈরি করা যায়নি।\nসম্ভাব্য সমস্যা: '+(e.message||'ইন্টারনেট বা AI সংযোগে সমস্যা')+'\nইন্টারনেট পরীক্ষা করে আবার চেষ্টা করো।');
+  console.error(e);
+  typing.remove();
+  addMessage('teacher','দুঃখিত, উত্তর তৈরি করা যায়নি।\nসমস্যা: '+(e.message||'ইন্টারনেট বা AI সংযোগ পরীক্ষা করো।'));
  }
- if(imageUrl)setTimeout(()=>URL.revokeObjectURL(imageUrl),60000);
- clearChatAttachment();btn.disabled=false;btn.textContent='↑';input.focus();updateDashboard();
-}
-function saveHistory(q,a){let d=readJSON('mySchoolHistory',[]);d.unshift({question:q,answer:a,date:new Date().toLocaleString('bn-BD')});writeJSON('mySchoolHistory',d.slice(0,60))}
-function speakText(t,lang='bn-BD'){
- if(!t)return;if(!('speechSynthesis'in window))return alert('এই ব্রাউজারে ভয়েস সাপোর্ট নেই');
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.88;speechSynthesis.speak(u);
-}
-function speakLastAnswer(){if(lastAnswer)speakText(lastAnswer)}
-function stopSpeaking(){if('speechSynthesis'in window)speechSynthesis.cancel()}
-function startVoiceInput(target){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR)return alert('এই ব্রাউজারে ভয়েস ইনপুট সাপোর্ট নেই। Chrome-এ চেষ্টা করো।');
- const rec=new SR();rec.lang=target==='englishInput'?'en-US':'bn-BD';rec.interimResults=false;
- rec.onresult=e=>{$(target).value+=( $(target).value?' ':'')+e.results[0][0].transcript;if(target==='question')autoGrow($(target))};
- rec.onerror=()=>alert('ভয়েস নেওয়া যায়নি। Microphone permission পরীক্ষা করো।');rec.start();
+ if(imgUrl)setTimeout(()=>URL.revokeObjectURL(imgUrl),60000);
+ clearChatImage();
+ btn.disabled=false;btn.textContent='↑';
+ $('question').focus();
 }
 
-const categories={
- bangla:[['অ','অজগর'],['আ','আম'],['ই','ইলিশ'],['ঈ','ঈগল'],['উ','উট'],['ঊ','ঊষা'],['ঋ','ঋষি'],['এ','একতারা'],['ঐ','ঐক্য'],['ও','ওল'],['ঔ','ঔষধ'],['ক','কলম'],['খ','খরগোশ'],['গ','গরু'],['ঘ','ঘড়ি'],['চ','চশমা'],['ছ','ছাতা'],['জ','জাহাজ'],['ট','টমেটো'],['ড','ডাব'],['ত','তরমুজ'],['দ','দোয়েল'],['ন','নৌকা'],['প','পাখি'],['ফ','ফুল'],['ব','বই'],['ম','মাছ'],['র','রাজা'],['ল','লিচু'],['শ','শাপলা'],['স','সাপ'],['হ','হাতি']],
- english:[['A','Apple'],['B','Ball'],['C','Cat'],['D','Dog'],['E','Elephant'],['F','Fish'],['G','Goat'],['H','Hat'],['I','Ice'],['J','Jug'],['K','Kite'],['L','Lion'],['M','Mango'],['N','Nest'],['O','Orange'],['P','Pen'],['Q','Queen'],['R','Rose'],['S','Sun'],['T','Tiger'],['U','Umbrella'],['V','Van'],['W','Watch'],['X','Xylophone'],['Y','Yak'],['Z','Zebra']],
- number:[['১','এক'],['২','দুই'],['৩','তিন'],['৪','চার'],['৫','পাঁচ'],['৬','ছয়'],['৭','সাত'],['৮','আট'],['৯','নয়'],['১০','দশ']],
- fruit:[['আম','মিষ্টি ফল 🥭'],['কলা','পুষ্টিকর ফল 🍌'],['আপেল','সুস্বাদু ফল 🍎'],['কমলা','রসালো ফল 🍊'],['লিচু','মিষ্টি ফল 🍒'],['পেয়ারা','ভিটামিনসমৃদ্ধ ফল']],
- animal:[['গরু','গৃহপালিত প্রাণী 🐄'],['বাঘ','বন্য প্রাণী 🐅'],['হাতি','বড় প্রাণী 🐘'],['সিংহ','বনের রাজা 🦁'],['বিড়াল','গৃহপালিত প্রাণী 🐈'],['কুকুর','মানুষের বন্ধু 🐕']]
-};
-let currentLesson='';
-function showPictureCategory(){
- const cat=$('pictureCategory').value,area=$('pictureWords');area.innerHTML='';$('pictureLesson').style.display='none';
- (categories[cat]||[]).forEach(item=>{const d=document.createElement('div');d.className='word-item';d.innerHTML='<strong>'+escapeHTML(item[0])+'</strong><span>'+escapeHTML(item[1])+'</span>';d.onclick=()=>showPictureLesson(cat,item);area.appendChild(d)});
+function careerPrompt(q){
+ showScreen('study');
+ $('question').value=q;
+ autoGrow($('question'));
+ $('question').focus();
 }
-function showPictureLesson(cat,item){
- const letter=item[0],word=item[1];let sentence=cat==='english'?letter+' for '+word+'. This is the letter '+letter+'.':cat==='number'?letter+' অর্থ '+word+'।':word;
- currentLesson=sentence;$('lessonLetter').innerText=letter;$('lessonWord').innerText=word;$('lessonText').innerText=sentence;$('pictureLesson').style.display='block';$('pictureLesson').scrollIntoView({behavior:'smooth'});
+
+function saveHistory(q,a){
+ let h=readJSON('mySchoolHistory',[]);
+ h.unshift({question:q,answer:a,date:new Date().toLocaleString('bn-BD')});
+ writeJSON('mySchoolHistory',h.slice(0,60));
 }
-let selectedImageUrl=null;
-function handleImageSelect(e){
- const f=e.target.files?.[0];if(!f)return;
- if(!f.type.startsWith('image/'))return alert('শুধু ছবি নির্বাচন করো');
- if(f.size>12*1024*1024)return alert('ছবির সাইজ ১২ MB-এর কম রাখো');
- window.selectedStudyImage=f;if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);
- selectedImageUrl=URL.createObjectURL(f);$('imagePreview').src=selectedImageUrl;$('imagePreview').style.display='block';
- $('deleteImageButton').style.display='inline-block';$('imageAnswer').style.display='none';$('imageSpeak').style.display='none';e.target.value='';
+function loadHistory(){
+ $('historyList').innerHTML=readJSON('mySchoolHistory',[]).map(x=>
+ `<div class="item"><b>${escapeHTML(x.question)}</b><p>${escapeHTML(x.answer)}</p><span class="small">${escapeHTML(x.date)}</span></div>`
+ ).join('')||'<p class="small">এখনো কোনো History নেই।</p>';
+}
+function clearHistory(){
+ if(!confirm('সব History মুছে ফেলতে চাও?'))return;
+ localStorage.removeItem('mySchoolHistory');
+ loadHistory();
+}
+
+/* IMAGE TUTOR */
+let selectedStudyImage=null,selectedImageUrl=null;
+function selectStudyImage(e){
+ const f=e.target.files?.[0];
+ if(!f)return;
+ if(!f.type.startsWith('image/'))return alert('ছবি নির্বাচন করো');
+ if(f.size>12*1024*1024)return alert('১২ MB-এর কম ছবি দাও');
+ selectedStudyImage=f;
+ if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);
+ selectedImageUrl=URL.createObjectURL(f);
+ $('imagePreview').src=selectedImageUrl;
+ $('imagePreview').style.display='block';
+ $('removeImage').style.display='inline-block';
+ $('imageAnswer').style.display='none';
+ e.target.value='';
 }
 function clearStudyImage(){
- window.selectedStudyImage=null;$('cameraImage').value='';$('galleryImage').value='';
- $('imagePreview').removeAttribute('src');$('imagePreview').style.display='none';$('deleteImageButton').style.display='none';
- if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);selectedImageUrl=null;
+ selectedStudyImage=null;
+ $('cameraImage').value='';
+ $('galleryImage').value='';
+ $('imagePreview').removeAttribute('src');
+ $('imagePreview').style.display='none';
+ $('removeImage').style.display='none';
+ if(selectedImageUrl)URL.revokeObjectURL(selectedImageUrl);
+ selectedImageUrl=null;
 }
 async function analyzeStudyImage(){
- const file=window.selectedStudyImage;if(!file)return alert('প্রথমে ছবি দাও');
- const btn=$('imageButton');btn.disabled=true;btn.textContent='বিশ্লেষণ হচ্ছে...';
+ if(!selectedStudyImage)return alert('প্রথমে ছবি দাও');
+ const btn=$('imageButton');
+ btn.disabled=true;btn.textContent='বিশ্লেষণ হচ্ছে...';
+ $('imageAnswer').style.display='block';
+ $('imageAnswer').textContent='AI ছবিটি পড়ছে...';
  try{
-  if(window.firebaseAIReady)await window.firebaseAIReady;
+  await window.firebaseAIReady;
   if(!window.runImageTutor)throw Error(window.firebaseAIError||'Firebase AI চালু হয়নি');
-  await window.runImageTutor(file,$('imageQuestion').value.trim());
- }catch(e){$('imageAnswer').style.display='block';$('imageAnswer').textContent='সমস্যা: '+(e.message||'ছবি বিশ্লেষণ করা যায়নি')}
- finally{btn.disabled=false;btn.textContent='ছবিটি বুঝিয়ে দাও'}
+  await window.runImageTutor(selectedStudyImage,$('imageQuestion').value.trim());
+ }catch(e){
+  $('imageAnswer').textContent='ছবি বিশ্লেষণ করা যায়নি। '+e.message;
+ }
+ btn.disabled=false;btn.textContent='AI দিয়ে বিশ্লেষণ করো';
 }
-function saveNote(){
- const title=$('noteTitle').value.trim(),text=$('noteText').value.trim();if(!title||!text)return alert('শিরোনাম ও নোট লিখো');
- let n=readJSON('mySchoolNotes',[]);n.unshift({title,text,date:new Date().toLocaleDateString('bn-BD')});writeJSON('mySchoolNotes',n);
- $('noteTitle').value='';$('noteText').value='';loadNotes();updateDashboard();alert('নোট সংরক্ষণ হয়েছে');
-}
-function loadNotes(){$('notesList').innerHTML=readJSON('mySchoolNotes',[]).map((x,i)=>`<div class="item-row"><b>${escapeHTML(x.title)}</b><p>${escapeHTML(x.text)}</p><span class="small">${escapeHTML(x.date||'')}</span><br><button class="danger" onclick="deleteNote(${i})">মুছে ফেলো</button></div>`).join('')||'<p class="small">এখনো কোনো নোট নেই।</p>'}
-function deleteNote(i){let n=readJSON('mySchoolNotes',[]);n.splice(i,1);writeJSON('mySchoolNotes',n);loadNotes();updateDashboard()}
-function loadHistory(){$('historyList').innerHTML=readJSON('mySchoolHistory',[]).map(x=>`<div class="item-row"><b>প্রশ্ন: ${escapeHTML(x.question)}</b><p>${escapeHTML(x.answer)}</p><span class="small">${escapeHTML(x.date||'')}</span></div>`).join('')||'<p class="small">এখনো কোনো History নেই।</p>'}
-function clearHistory(){if(confirm('সব History মুছে ফেলতে চাও?')){localStorage.removeItem('mySchoolHistory');loadHistory();updateDashboard()}}
-const questions=[
- {q:'বাংলাদেশের জাতীয় ফুল কোনটি?',a:['গোলাপ','শাপলা','জবা','বেলি'],correct:1},
- {q:'২ + ৩ = কত?',a:['৪','৫','৬','৭'],correct:1},
- {q:'বাংলা বর্ণমালার প্রথম স্বরবর্ণ কোনটি?',a:['আ','ই','অ','উ'],correct:2},
- {q:'সূর্য কোন দিকে ওঠে?',a:['পশ্চিম','উত্তর','দক্ষিণ','পূর্ব'],correct:3},
- {q:'বাংলাদেশের জাতীয় ফল কোনটি?',a:['আম','কাঁঠাল','লিচু','কলা'],correct:1}
-];
-let quizIndex=0,quizScore=0,quizAnswered=false;
-function renderQuiz(){
- const q=questions[quizIndex];quizAnswered=false;$('quizResult').style.display='none';
- $('quizArea').innerHTML=`<span class="pill">প্রশ্ন ${quizIndex+1}/${questions.length}</span><h3>${q.q}</h3>${q.a.map((a,i)=>`<button class="secondary" style="display:block;width:100%;text-align:left" onclick="answerQuiz(${i})">${a}</button>`).join('')}`;
- $('nextQuiz').textContent=quizIndex===questions.length-1?'ফলাফল দেখো':'পরের প্রশ্ন';
-}
-function answerQuiz(i){if(quizAnswered)return;quizAnswered=true;const q=questions[quizIndex],ok=i===q.correct;if(ok)quizScore++;$('quizResult').style.display='block';$('quizResult').textContent=ok?'সঠিক উত্তর! 🎉':'সঠিক উত্তর: '+q.a[q.correct]}
-function nextQuestion(){
- if(!quizAnswered)return alert('আগে একটি উত্তর নির্বাচন করো');
- if(quizIndex===questions.length-1){
-  let hist=readJSON('mySchoolExams',[]);hist.unshift({score:quizScore,total:questions.length,date:new Date().toLocaleString('bn-BD')});writeJSON('mySchoolExams',hist);
-  alert('তোমার ফলাফল: '+quizScore+'/'+questions.length);incrementStat('exams');quizIndex=0;quizScore=0;updateDashboard();
- }else quizIndex++;renderQuiz();
-}
-function incrementStat(k){let s=readJSON('mySchoolStats',{});s[k]=(s[k]||0)+1;writeJSON('mySchoolStats',s)}
-function updateDashboard(){
- const s=readJSON('mySchoolStats',{}),name=localStorage.getItem('mySchoolStudentName')||'Student',notes=readJSON('mySchoolNotes',[]).length,exams=readJSON('mySchoolExams',[]).length,q=s.questions||0;
- const badges=[];if(q>=1)badges.push('🌟 প্রথম প্রশ্ন');if(q>=5)badges.push('🧠 কৌতূহলী শিক্ষার্থী');if(exams>=1)badges.push('🏅 প্রথম পরীক্ষা');if(notes>=1)badges.push('📒 নোট নির্মাতা');if(exams>=5)badges.push('🏆 পরীক্ষার তারকা');
- $('dashName').textContent=name;$('dashAvatar').textContent=name.charAt(0);$('dashQuestions').textContent=q;$('dashExams').textContent=exams;$('dashNotes').textContent=notes;
- $('progressText').textContent=Math.min(100,q*5+exams*10+notes*5)+'%';$('progressBar').style.width=Math.min(100,q*5+exams*10+notes*5)+'%';
- $('badgeList').innerHTML=badges.map(x=>'<span class="achievement">'+x+'</span>').join('')||'<span class="small">পড়াশোনা শুরু করো, ব্যাজ অর্জন করো!</span>';
- $('homeChats').textContent=q;$('homeQuizzes').textContent=exams;$('homeBadges').textContent=badges.length;
-}
-function saveProfile(){const n=$('studentName').value.trim();if(!n)return alert('নাম লিখো');localStorage.setItem('mySchoolStudentName',n);updateProfile();updateDashboard();alert('Profile সংরক্ষণ হয়েছে')}
-function updateProfile(){const n=localStorage.getItem('mySchoolStudentName')||'Student';$('profileName').textContent=n;$('studentName').value=n==='Student'?'':n}
-const officialBooks={
- "2026":{"প্রাক-প্রাথমিক":"https://nctb.gov.bd/pages/static-pages/695b9a96c4774958d7b70809","১ম শ্রেণি":"https://nctb.gov.bd/pages/static-pages/695b9adec4774958d7b708cd","২য় শ্রেণি":"https://nctb.gov.bd/pages/static-pages/695b9935c4774958d7b70508","৩য় শ্রেণি":"https://nctb.gov.bd/pages/static-pages/695b9b7cc4774958d7b70a12","৪র্থ শ্রেণি":"https://nctb.gov.bd/pages/static-pages/695b9b7cc4774958d7b70a12","৫ম শ্রেণি":"https://nctb.gov.bd/pages/static-pages/695b9b7cc4774958d7b70a12","৬ষ্ঠ শ্রেণি":"https://nctb.gov.bd/pages/static-pages/695b98afc4774958d7b7044c","৭ম শ্রেণি":"https://nctb.gov.bd/pages/static-pages/695b98afc4774958d7b7044c","৮ম শ্রেণি":"https://nctb.gov.bd/pages/static-pages/695b98afc4774958d7b7044c","৯ম শ্রেণি":"https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612","১০ম শ্রেণি":"https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612","একাদশ-দ্বাদশ":"https://nctb.gov.bd/pages/static-pages/695b98afc4774958d7b7044c"}
-};
-let currentNCTBUrl='https://nctb.gov.bd/';
-function getNCTBUrl(){const year=$('bookYear').value,cls=$('bookClass').value;return officialBooks[year]?.[cls]||'https://nctb.gov.bd/'}
-function loadNCTBBooks(){
- const year=$('bookYear').value,cls=$('bookClass').value,version=$('bookVersion').value;currentNCTBUrl=getNCTBUrl();
- $('nctbFrameTitle').textContent=year+' · '+cls+' · '+version;$('nctbStatus').textContent='NCTB-এর অফিসিয়াল বইয়ের তালিকা লোড হচ্ছে...';$('nctbViewer').style.display='block';
- const frame=$('nctbFrame');frame.src='about:blank';setTimeout(()=>{frame.src=currentNCTBUrl;$('nctbStatus').textContent='অফিসিয়াল NCTB তালিকা দেখানো হচ্ছে। তালিকায় PDF থাকলে সেটি নির্বাচন করো।'},100);
- $('nctbViewer').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function openCurrentNCTBPage(){window.open(currentNCTBUrl||getNCTBUrl(),'_blank','noopener,noreferrer')}
-function closeNCTBViewer(){$('nctbFrame').src='about:blank';$('nctbViewer').style.display='none';$('nctbStatus').textContent='তালিকা বন্ধ করা হয়েছে। আবার দেখতে বইয়ের তালিকা দেখো বাটনে চাপো।'}
-async function startEnglishPractice(){const topic=$('englishTopic').value;$('englishInput').value='';$('englishReply').style.display='block';$('englishReply').textContent='Let’s practice: '+topic+'. Write or say a sentence about this topic, then press Send.';speakText('Let us practice '+topic,'en-US')}
-async function sendEnglish(){
- const q=$('englishInput').value.trim();if(!q)return;const out=$('englishReply');out.style.display='block';out.textContent='AI উত্তর তৈরি করছে...';
- try{
-  const prompt=TEACHER_RULES+'\nYou are also a friendly English speaking tutor. Correct the learner gently, show a natural version, explain briefly in Bengali, and ask one simple follow-up question. Learner says: '+q;
-  const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'askAI',question:prompt})});
-  const d=await res.json();out.textContent=d.answer||d.response||d.text||'Try again.';speakText(out.text,'en-US');
- }catch(e){out.textContent='সংযোগ করা যায়নি। আবার চেষ্টা করো।'}
-}
-function saveRoutine(){
- const task=$('routineTask').value.trim(),date=$('routineDate').value,time=$('routineTime').value;if(!task||!date||!time)return alert('কাজ, তারিখ ও সময় দাও');
- let r=readJSON('mySchoolRoutine',[]);r.push({task,date,time,id:Date.now()});r.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));writeJSON('mySchoolRoutine',r);$('routineTask').value='';loadRoutine();alert('রুটিন যোগ হয়েছে');
-}
-function loadRoutine(){$('routineList').innerHTML=readJSON('mySchoolRoutine',[]).map(x=>`<div class="item-row"><b>${escapeHTML(x.task)}</b><p class="small">${escapeHTML(x.date)} · ${escapeHTML(x.time)}</p><button class="danger" onclick="deleteRoutine(${x.id})">মুছুন</button></div>`).join('')||'<p class="small">এখনো রুটিন যোগ করা হয়নি।</p>'}
-function deleteRoutine(id){writeJSON('mySchoolRoutine',readJSON('mySchoolRoutine',[]).filter(x=>x.id!==id));loadRoutine()}
-async function enableReminders(){
- if(!('Notification'in window))return alert('এই ব্রাউজারে notification নেই');
- const p=await Notification.requestPermission();alert(p==='granted'?'Reminder permission চালু হয়েছে। নির্ধারিত সময়ে অ্যাপ খোলা থাকলে রিমাইন্ডার দেখাবে।':'Notification permission দেওয়া হয়নি।');
-}
-function checkReminders(){
- if(!('Notification'in window)||Notification.permission!=='granted')return;
- const now=new Date(),key=now.toISOString().slice(0,16);let sent=readJSON('mySchoolRemindersSent',[]);
- readJSON('mySchoolRoutine',[]).forEach(x=>{if(x.date+'T'+x.time===key&&!sent.includes(x.id)){new Notification('MY AI SCHOOL',{body:'এখন পড়ার সময়: '+x.task});sent.push(x.id)}});
- writeJSON('mySchoolRemindersSent',sent.slice(-100));
-}
-function updateHome(){updateDashboard();setInterval(checkReminders,30000)}
-updateProfile();showPictureCategory();initStudyChat();updateHome();$('routineDate').value=new Date().toISOString().slice(0,10);
 
-/* Firebase module readiness signal */
+/* VOICE */
+function speak(t,lang='bn-BD'){
+ if(!t)return;
+ if(!('speechSynthesis'in window))return alert('Voice support নেই');
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);
+ u.lang=lang;u.rate=.9;
+ speechSynthesis.speak(u);
+}
+function stopSpeaking(){
+ if('speechSynthesis'in window)speechSynthesis.cancel();
+}
+function startVoice(target,lang){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return alert('Chrome ব্রাউজারে Voice ব্যবহার করো');
+ const rec=new SR();
+ rec.lang=lang||'bn-BD';
+ rec.interimResults=false;
+ rec.onresult=e=>{
+  $(target).value+=($(target).value?' ':'')+e.results[0][0].transcript;
+  if(target==='question')autoGrow($(target));
+ };
+ rec.onerror=()=>alert('Microphone permission পরীক্ষা করো');
+ rec.start();
+}
+
+/* JOB SEARCH */
+function searchJobs(){
+ const q=$('jobSearch').value.trim();
+ if(!q)return alert('চাকরির নাম লিখুন');
+ const url='https://www.google.com/search?q='+encodeURIComponent(q+' Bangladesh government job official circular');
+ $('jobSearchResult').innerHTML=
+ 'এই বিষয়ে সরকারি নিয়োগ বিজ্ঞপ্তি খুঁজতে নিচের লিংকে যাও:<br><br>'+
+ '<a href="'+url+'" target="_blank">🔎 '+escapeHTML(q)+' নিয়োগ বিজ্ঞপ্তি খুঁজুন ↗</a>'+
+ '<p>আবেদনের আগে সংশ্লিষ্ট প্রতিষ্ঠানের অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।</p>';
+}
+
+/* ENGLISH */
+async function englishStart(){
+ const topic=$('englishTopic').value;
+ $('englishReply').style.display='block';
+ $('englishReply').textContent='Let us practice: '+topic+'. Write a sentence about this topic.';
+ speak('Let us practice '+topic,'en-US');
+}
+async function sendEnglish(){
+ const q=$('englishInput').value.trim();
+ if(!q)return;
+ const out=$('englishReply');
+ out.style.display='block';
+ out.textContent='AI উত্তর তৈরি করছে...';
+ try{
+  const res=await fetch(API_URL,{
+   method:'POST',
+   headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify({
+    action:'askAI',
+    question:'Act as a friendly English teacher. Correct this sentence, explain in Bengali, give a natural version and ask one follow-up question: '+q
+   })
+  });
+  const d=await res.json();
+  out.textContent=d.answer||d.response||d.text||'আবার চেষ্টা করো।';
+ }catch(e){out.textContent='সংযোগ করা যায়নি।'}
+}
+
+/* NOTES */
+function saveNote(){
+ const title=$('noteTitle').value.trim();
+ const text=$('noteText').value.trim();
+ if(!title||!text)return alert('শিরোনাম ও নোট লিখো');
+ let n=readJSON('mySchoolNotes',[]);
+ n.unshift({title,text,date:new Date().toLocaleDateString('bn-BD')});
+ writeJSON('mySchoolNotes',n);
+ $('noteTitle').value='';$('noteText').value='';
+ loadNotes();alert('নোট সংরক্ষণ হয়েছে');
+}
+function loadNotes(){
+ $('notesList').innerHTML=readJSON('mySchoolNotes',[]).map((x,i)=>
+ `<div class="item"><b>${escapeHTML(x.title)}</b><p>${escapeHTML(x.text)}</p><span class="small">${escapeHTML(x.date)}</span><br><button class="danger" onclick="deleteNote(${i})">মুছুন</button></div>`
+ ).join('')||'<p class="small">এখনো কোনো নোট নেই।</p>';
+}
+function deleteNote(i){
+ let n=readJSON('mySchoolNotes',[]);
+ n.splice(i,1);writeJSON('mySchoolNotes',n);loadNotes();
+}
+
+/* ROUTINE */
+function saveRoutine(){
+ const task=$('routineTask').value.trim();
+ const date=$('routineDate').value;
+ const time=$('routineTime').value;
+ if(!task||!date||!time)return alert('সব তথ্য পূরণ করো');
+ let r=readJSON('mySchoolRoutine',[]);
+ r.push({task,date,time,id:Date.now()});
+ r.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ writeJSON('mySchoolRoutine',r);
+ $('routineTask').value='';
+ loadRoutine();
+}
+function loadRoutine(){
+ $('routineList').innerHTML=readJSON('mySchoolRoutine',[]).map(x=>
+ `<div class="item"><b>${escapeHTML(x.task)}</b><p class="small">${escapeHTML(x.date)} · ${escapeHTML(x.time)}</p><button class="danger" onclick="deleteRoutine(${x.id})">মুছুন</button></div>`
+ ).join('')||'<p class="small">এখনো কোনো রুটিন নেই।</p>';
+}
+function deleteRoutine(id){
+ writeJSON('mySchoolRoutine',readJSON('mySchoolRoutine',[]).filter(x=>x.id!==id));
+ loadRoutine();
+}
+
+/* QUIZ */
+const questions=[
+ {q:'বাংলাদেশের জাতীয় ফুল কোনটি?',a:['গোলাপ','শাপলা','জবা','বেলি'],c:1},
+ {q:'২ + ৩ = কত?',a:['৪','৫','৬','৭'],c:1},
+ {q:'বাংলা বর্ণমালার প্রথম স্বরবর্ণ কোনটি?',a:['আ','ই','অ','উ'],c:2},
+ {q:'সূর্য কোন দিকে ওঠে?',a:['পশ্চিম','উত্তর','দক্ষিণ','পূর্ব'],c:3},
+ {q:'বাংলাদেশের জাতীয় ফল কোনটি?',a:['আম','কাঁঠাল','লিচু','কলা'],c:1}
+];
+let qi=0,score=0,answered=false;
+function renderQuiz(){
+ const q=questions[qi];answered=false;
+ $('quizResult').style.display='none';
+ $('quizArea').innerHTML=
+ `<span class="pill">প্রশ্ন ${qi+1}/${questions.length}</span><h3>${q.q}</h3>`+
+ q.a.map((a,i)=>`<button class="secondary" style="display:block;width:100%;text-align:left;margin:7px 0" onclick="answerQuiz(${i})">${a}</button>`).join('');
+ $('nextQuiz').textContent=qi===questions.length-1?'ফলাফল দেখো':'পরের প্রশ্ন';
+}
+function answerQuiz(i){
+ if(answered)return;
+ answered=true;
+ const q=questions[qi],ok=i===q.c;
+ if(ok)score++;
+ $('quizResult').style.display='block';
+ $('quizResult').textContent=ok?'সঠিক উত্তর! 🎉':'সঠিক উত্তর: '+q.a[q.c];
+}
+function nextQuestion(){
+ if(!answered)return alert('আগে উত্তর নির্বাচন করো');
+ if(qi===questions.length-1){
+  let h=readJSON('mySchoolExams',[]);
+  h.unshift({score,total:questions.length,date:new Date().toLocaleString('bn-BD')});
+  writeJSON('mySchoolExams',h);
+  alert('তোমার ফলাফল: '+score+'/'+questions.length);
+  qi=0;score=0;
+ }else qi++;
+ renderQuiz();
+}
+
+/* INITIALIZE */
+if(localStorage.getItem('mySchoolTheme')==='dark'){
+ document.body.classList.add('dark');
+ $('themeBtn').textContent='☀';
+}
+$('routineDate').value=new Date().toISOString().slice(0,10);
+checkLogin();
+updateProfile();
+
+/* Firebase AI readiness */
 window.firebaseAIError='Firebase AI এখনো প্রস্তুত হয়নি।';
 window.firebaseAIReady=new Promise(resolve=>{window.resolveFirebaseAI=resolve});
 </script>
@@ -481,12 +977,12 @@ const firebaseConfig={
  measurementId:"G-DW71J9YTEM"
 };
 
-function readFileAsBase64(file){
+function readBase64(file){
  return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result.split(',')[1]);
-  reader.onerror=()=>reject(new Error('ছবিটি পড়া যায়নি। আবার ছবি নির্বাচন করো।'));
-  reader.readAsDataURL(file);
+  const r=new FileReader();
+  r.onload=()=>resolve(r.result.split(',')[1]);
+  r.onerror=()=>reject(new Error('ছবি পড়া যায়নি'));
+  r.readAsDataURL(file);
  });
 }
 
@@ -496,47 +992,44 @@ try{
  const model=getGenerativeModel(ai,{model:"gemini-2.5-flash"});
 
  window.analyzeChatImage=async function(file,prompt){
-  if(!file)throw new Error('কোনো ছবি পাওয়া যায়নি');
-  const base64=await readFileAsBase64(file);
+  const base64=await readBase64(file);
   const result=await model.generateContent([
    {inlineData:{data:base64,mimeType:file.type||'image/jpeg'}},
-   'তুমি MY AI SCHOOL-এর শিক্ষক। ছবির প্রশ্ন থাকলে আগে প্রশ্নটি ভালোভাবে পড়বে। এরপর সহজ বাংলায় ধাপে ধাপে সমাধান করবে। অংকে সূত্র, হিসাব ও চূড়ান্ত উত্তর আলাদা করে দেখাবে। ছবি অস্পষ্ট হলে কোন অংশ পড়া যাচ্ছে না তা জানাবে। '+(prompt?'শিক্ষার্থীর নির্দেশনা: '+prompt:'ছবির প্রশ্নটি সমাধান করো।')
+   "তুমি MY AI SCHOOL-এর AI শিক্ষক। ছবিটি মনোযোগ দিয়ে দেখো। ছবির লেখা, প্রশ্ন, বই বা অঙ্ক বুঝে সহজ বাংলায় উত্তর দাও। অঙ্ক হলে সূত্র, ধাপ ও উত্তর দেখাও। নিয়োগ বিজ্ঞপ্তি হলে পদ, যোগ্যতা, বয়স, বেতন, আবেদন সময় ও নিয়ম আলাদা করে বুঝিয়ে দাও। ছবি অস্পষ্ট হলে তা জানাও। "+(prompt||"ছবিটি বিশ্লেষণ করে বুঝিয়ে দাও।")
   ]);
   const answer=result.response.text();
-  if(!answer)throw new Error('AI কোনো উত্তর দেয়নি। আবার চেষ্টা করো।');
+  if(!answer)throw new Error('AI উত্তর দেয়নি');
   return answer;
  };
 
  window.runImageTutor=async function(file,prompt){
   const out=document.getElementById('imageAnswer');
-  const speak=document.getElementById('imageSpeak');
-  out.style.display='block';out.textContent='ছবিটি বিশ্লেষণ করা হচ্ছে...';speak.style.display='none';
+  const speakBtn=document.getElementById('imageSpeak');
   try{
-   const base64=await readFileAsBase64(file);
+   const base64=await readBase64(file);
    const result=await model.generateContent([
     {inlineData:{data:base64,mimeType:file.type||'image/jpeg'}},
-    "তুমি MY AI SCHOOL-এর একজন অভিজ্ঞ শিক্ষক। ছবির প্রশ্ন থাকলে সঠিকভাবে পড়ে ধাপে ধাপে সহজ বাংলায় সমাধান করবে। অংকে সূত্র, হিসাব ও উত্তর আলাদা করে দেখাবে। বিজ্ঞান বা অন্য বিষয়ের প্রশ্ন হলে সহজভাবে বুঝিয়ে দেবে। ছবিতে যা দেখা যাচ্ছে শুধু সেটির ভিত্তিতে উত্তর দেবে। ছবি অস্পষ্ট হলে শিক্ষার্থীকে পরিষ্কার ছবি দিতে বলবে। "+(prompt?"শিক্ষার্থীর নির্দেশনা: "+prompt:"ছবির বিষয়বস্তু ব্যাখ্যা করো।")
+    "তুমি MY AI SCHOOL-এর একজন অভিজ্ঞ AI শিক্ষক। ছবির সব লেখা ও বিষয় বুঝে সহজ বাংলায় ব্যাখ্যা করবে। অঙ্ক হলে সূত্র ও ধাপে ধাপে সমাধান করবে। বই হলে অধ্যায়ের বিষয় শেখাবে। সরকারি নিয়োগ বিজ্ঞপ্তি হলে পদ, যোগ্যতা, বয়সসীমা, বেতন, আবেদন শুরুর ও শেষ তারিখ, আবেদন পদ্ধতি এবং প্রয়োজনীয় কাগজপত্র বুঝিয়ে দেবে। ছবিতে তথ্য না থাকলে অনুমান করবে না। "+(prompt||"ছবিটি বিশ্লেষণ করে বুঝিয়ে দাও।")
    ]);
    const answer=result.response.text();
-   if(!answer)throw new Error('AI কোনো উত্তর দেয়নি।');
-   out.textContent=answer;speak.style.display='inline-block';
-   if(window.saveHistory)window.saveHistory('ছবি দিয়ে পড়াশোনা'+(prompt?' — '+prompt:''),answer);
+   if(!answer)throw new Error('AI উত্তর দেয়নি');
+   out.textContent=answer;
+   speakBtn.style.display='inline-block';
   }catch(e){
-   console.error('Image Tutor error:',e);
-   out.textContent='ছবি বিশ্লেষণ করা যায়নি।\nকারণ: '+(e.message||'অজানা সমস্যা')+'\nইন্টারনেট, Firebase AI চালু আছে কি না এবং Gemini মডেল অ্যাক্সেস পরীক্ষা করো।';
+   console.error(e);
+   out.textContent='ছবি বিশ্লেষণ করা যায়নি।\nসমস্যা: '+(e.message||'Firebase AI সেটিংস, মডেল অ্যাক্সেস ও ইন্টারনেট পরীক্ষা করো।');
   }
  };
 
  window.firebaseAIError='';
  window.resolveFirebaseAI?.(true);
- console.log('MY AI SCHOOL Firebase AI ready');
+ console.log('MY AI SCHOOL AI Ready');
 }catch(e){
- console.error('Firebase initialization error:',e);
- window.firebaseAIError='Firebase AI চালু করা যায়নি: '+(e.message||'Firebase configuration বা network সমস্যা');
- window.analyzeChatImage=null;
- window.runImageTutor=null;
+ console.error('Firebase error:',e);
+ window.firebaseAIError='Firebase AI চালু করা যায়নি: '+(e.message||'সেটিংস পরীক্ষা করো');
  window.resolveFirebaseAI?.(false);
 }
 </script>
+
 </body>
-</html>
+   </html>
