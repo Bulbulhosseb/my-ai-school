@@ -818,9 +818,9 @@ const status=document.getElementById('status');
 window.MY_AI_SCHOOL_FIREBASE_KEY = "AIzaSyAt7FWyFQ_n9L_G0WB9pYWrOaFsEjqeXq0",
 
 try{
- const apiKey=window.window.MY_AI_SCHOOL_FIREBASE_KEY = "key";
+ const apiKey=window.MY_AI_SCHOOL_FIREBASE_KEY;
 
- if(!apiKey||apiKey.trim()==="(   )"){
+ if(!apiKey || apiKey.trim()==="(   )"){
   throw new Error('Firebase API Key বসানো হয়নি।');
  }
  const firebaseConfig={
