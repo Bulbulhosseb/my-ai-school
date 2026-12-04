@@ -3,63 +3,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#3157d5">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <title>MY AI SCHOOL Premium</title>
 
 <style>
-:root{--blue:#3157d5;--purple:#7651d8;--ink:#17223b;--muted:#77829a;--line:#e7eaf2;--bg:#f4f6fb;--card:#fff}
+:root{
+ --blue:#3157d5;
+ --purple:#7651d8;
+ --ink:#17223b;
+ --muted:#77829a;
+ --line:#e7eaf2;
+ --bg:#f4f6fb;
+ --card:#fff;
+ --header-height:63px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+body{background:var(--bg);color:var(--ink)}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:var(--blue);color:white;font-weight:650}
+button{
+ cursor:pointer;border:0;border-radius:12px;padding:11px 14px;
+ background:var(--blue);color:white;font-weight:650
+}
 button:disabled{opacity:.55;cursor:not-allowed}
 button.secondary{background:#edf1ff;color:var(--blue)}
 button.ghost{background:transparent;color:var(--ink)}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 15px;display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#fff;font-weight:900}
+
+header{
+ position:sticky;top:0;z-index:20;
+ min-height:calc(var(--header-height) + env(safe-area-inset-top));
+ padding:calc(10px + env(safe-area-inset-top)) 15px 10px;
+ background:#fff;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;gap:10px
+}
+.logo{
+ width:38px;height:38px;flex-shrink:0;border-radius:12px;
+ background:linear-gradient(135deg,var(--blue),var(--purple));
+ display:grid;place-items:center;color:#fff;font-weight:900
+}
 .brand{font-weight:850;line-height:1.15}
 .brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:3px}
-#status{margin-left:auto;font-size:11px;color:var(--muted)}
-.layout{display:flex;min-height:calc(100dvh - 63px)}
-nav{width:230px;background:#fff;border-right:1px solid var(--line);padding:12px;flex-shrink:0}
-nav button{width:100%;text-align:left;background:transparent;color:#4b5874;margin:2px 0;font-weight:600}
+#status{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+#mobileMenu{display:none}
+
+.layout{display:flex;min-height:calc(100dvh - var(--header-height))}
+nav{
+ width:230px;background:#fff;border-right:1px solid var(--line);
+ padding:12px;flex-shrink:0
+}
+nav button{
+ width:100%;text-align:left;background:transparent;color:#4b5874;
+ margin:2px 0;font-weight:600
+}
 nav button.active,nav button:hover{background:#edf1ff;color:var(--blue)}
 main{flex:1;min-width:0;max-width:1050px;margin:auto;padding:18px;width:100%}
 .page{display:none}
 .page.active{display:block}
-.welcome{background:linear-gradient(120deg,#3157d5,#7651d8);color:#fff;border-radius:20px;padding:22px;margin-bottom:16px}
+.welcome{
+ background:linear-gradient(120deg,#3157d5,#7651d8);
+ color:#fff;border-radius:20px;padding:22px;margin-bottom:16px
+}
 .welcome h1{margin:0 0 7px;font-size:25px}
 .welcome p{margin:0;opacity:.9}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}
-.tile{cursor:pointer;min-height:105px}
+.tile{cursor:pointer;min-height:105px;transition:transform .15s}
+.tile:active{transform:scale(.98)}
 .tile b{display:block;margin:8px 0 3px}
 .tile span{font-size:12px;color:var(--muted)}
 h2{font-size:20px;margin:4px 0 14px}
 h3{font-size:16px;margin:0 0 10px}
-input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink);outline:none}
+input,textarea,select{
+ width:100%;border:1px solid var(--line);border-radius:12px;
+ padding:12px;background:#fff;color:var(--ink);outline:none
+}
 textarea{min-height:90px;resize:vertical}
 .row{display:flex;gap:8px;align-items:center}
 .row>*{min-width:0}
 .row input{flex:1}
-.chatbox{height:min(55dvh,520px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}
-.msg{max-width:90%;padding:11px 13px;border-radius:14px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.chatbox{
+ height:min(55dvh,520px);overflow:auto;background:#fff;
+ border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0
+}
+.msg{
+ max-width:90%;padding:11px 13px;border-radius:14px;
+ margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55
+}
 .msg.user{margin-left:auto;background:#eaf0ff}
 .msg.ai{background:#f0f2f7}
 .small{font-size:12px;color:var(--muted)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.listitem{padding:11px 0;border-bottom:1px solid var(--line)}
+.listitem{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .listitem:last-child{border:0}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-#mobileMenu{display:none}
+
+/* Mobile menu */
 @media(max-width:700px){
- nav{display:none;position:fixed;z-index:10;top:63px;bottom:0;left:0;width:250px;box-shadow:0 10px 30px #0002;overflow:auto}
+ #mobileMenu{display:block;padding:9px 12px}
+ nav{
+  display:none;position:fixed;z-index:30;
+  top:calc(var(--header-height) + env(safe-area-inset-top));
+  bottom:0;left:0;width:270px;
+  box-shadow:0 10px 30px #0002;overflow:auto
+ }
  nav.open{display:block}
- #mobileMenu{display:block}
  main{padding:13px}
  .welcome{padding:18px}
- .chatbox{height:52dvh}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tile{padding:13px;min-height:100px}
+}
+
+/* ChatGPT-like chat screen */
+@media(max-width:700px){
+ #chat.page.active{
+  display:flex;
+  flex-direction:column;
+  height:calc(100dvh - var(--header-height) - env(safe-area-inset-top) - 26px);
+  min-height:300px;
+  overflow:hidden
+ }
+ #chat h2,#chat>.small{flex-shrink:0}
+ #chat .chatbox{
+  flex:1;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  overflow-y:auto;
+  border:0;
+  background:transparent;
+  padding:8px 2px;
+  margin:8px 0;
+  scroll-behavior:smooth
+ }
+ #chat .msg{max-width:94%;padding:13px 15px;border-radius:18px}
+ #chat .msg.user{background:#e5eaff;color:#17223b}
+ #chat .msg.ai{background:#fff;border:1px solid #e7eaf2}
+ #chat .row{
+  flex-shrink:0;
+  background:var(--bg);
+  padding:8px 0;
+  position:sticky;
+  bottom:0;
+  z-index:3
+ }
+ #chat .row input{height:48px;border-radius:24px;padding:12px 16px}
+ #chat .row button{height:48px;border-radius:24px}
+ #chat .actions{flex-shrink:0;margin-top:5px}
 }
 </style>
 </head>
@@ -97,14 +187,23 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <h1>স্বাগতম MY AI SCHOOL-এ</h1>
 <p>পড়াশোনা, শেখা ও নিজের দক্ষতা বাড়ানোর স্মার্ট সহকারী।</p>
 </div>
+
 <div class="grid">
 <div class="card tile" data-go="chat">💬<b>AI চ্যাট</b><span>যেকোনো প্রশ্ন করো</span></div>
 <div class="card tile" data-go="image">🖼️<b>ছবি বিশ্লেষণ</b><span>ছবি থেকে বুঝে নাও</span></div>
+<div class="card tile" data-go="voice">🎙️<b>ভয়েস সহকারী</b><span>কথা বলে প্রশ্ন করো</span></div>
 <div class="card tile" data-go="quiz">📝<b>কুইজ</b><span>নিজেকে যাচাই করো</span></div>
 <div class="card tile" data-go="english">🇬🇧<b>ইংরেজি শেখা</b><span>অনুশীলন ও অনুবাদ</span></div>
 <div class="card tile" data-go="career">🎯<b>ক্যারিয়ার</b><span>দক্ষতা ও পরিকল্পনা</span></div>
+<div class="card tile" data-go="jobs">💼<b>চাকরির তথ্য</b><span>CV ও ইন্টারভিউ প্রস্তুতি</span></div>
+<div class="card tile" data-go="routine">📅<b>পড়ার রুটিন</b><span>সময় অনুযায়ী পরিকল্পনা</span></div>
+<div class="card tile" data-go="notes">📒<b>আমার নোট</b><span>নিজের লেখা সংরক্ষণ</span></div>
+<div class="card tile" data-go="history">🕘<b>চ্যাট হিস্টোরি</b><span>আগের প্রশ্ন ও উত্তর</span></div>
 <div class="card tile" data-go="districts">🇧🇩<b>বাংলাদেশ</b><span>বিভাগ ও জেলা জানো</span></div>
+<div class="card tile" data-go="profile">👤<b>প্রোফাইল</b><span>নিজের তথ্য</span></div>
+<div class="card tile" data-go="settings">⚙️<b>সেটিংস</b><span>অ্যাপের তথ্য</span></div>
 </div>
+
 <div class="card">
 <h3>আজকের শেখার পরামর্শ</h3>
 <p id="tip">প্রতিদিন অল্প অল্প করে শেখো এবং যা শিখেছ তা নিজে অনুশীলন করো।</p>
@@ -118,11 +217,11 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div class="msg ai">আমি MY AI SCHOOL-এর AI শিক্ষক। কী শিখতে চাও?</div>
 </div>
 <div class="row">
-<input id="chatInput" placeholder="তোমার প্রশ্ন লিখো…">
+<input id="chatInput" placeholder="তোমার প্রশ্ন লিখো…" autocomplete="off">
 <button id="sendChat">পাঠাও</button>
 </div>
 <div class="actions">
-<button class="secondary" id="clearChat">চ্যাট মুছো</button>
+<button class="secondary" id="clearChat">নতুন চ্যাট</button>
 <button class="secondary" id="speakLast">উত্তর শুনো</button>
 </div>
 </section>
@@ -166,7 +265,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <option>বাংলাদেশ</option>
 </select>
 <button id="makeQuiz" style="margin-top:10px">নতুন কুইজ তৈরি করো</button>
-<div id="quizArea"></div>
+<div id="quizArea" class="msg ai"></div>
 </div>
 </section>
 
@@ -286,7 +385,7 @@ let lastAnswer='';
 let currentPage='home';
 
 function showPage(page){
- if(!$(''+page))page='home';
+ if(!document.getElementById(page))page='home';
  currentPage=page;
 
  document.querySelectorAll('.page').forEach(p=>{
@@ -298,6 +397,10 @@ function showPage(page){
  });
 
  $('nav').classList.remove('open');
+
+ if(page==='chat'){
+  setTimeout(()=>scrollChat(),100);
+ }
 }
 
 function go(page){
@@ -332,12 +435,17 @@ function clean(s){
  .trim();
 }
 
+function scrollChat(){
+ const box=$('chatBox');
+ if(box)box.scrollTop=box.scrollHeight;
+}
+
 function addMsg(text,who='ai'){
  const d=document.createElement('div');
  d.className='msg '+who;
  d.textContent=clean(text);
  $('chatBox').appendChild(d);
- $('chatBox').scrollTop=$('chatBox').scrollHeight;
+ scrollChat();
 }
 
 function saveHistory(q,a){
@@ -356,7 +464,7 @@ function fileToBase64(file){
  });
 }
 
-/* AI request with retry */
+/* AI request */
 async function askAI(prompt,opts={}){
  if(!window.schoolModel){
   throw new Error('Firebase AI চালু হয়নি। API Key ও Firebase সেটিংস পরীক্ষা করো।');
@@ -444,6 +552,7 @@ async function sendChat(){
  loading.className='msg ai';
  loading.textContent='উত্তর তৈরি হচ্ছে…';
  $('chatBox').appendChild(loading);
+ scrollChat();
 
  try{
   const a=await askAI(q);
@@ -455,13 +564,17 @@ async function sendChat(){
  }finally{
   $('sendChat').disabled=false;
   $('sendChat').textContent='পাঠাও';
-  $('chatBox').scrollTop=$('chatBox').scrollHeight;
+  scrollChat();
  }
 }
 
 $('clearChat').onclick=()=>{
  $('chatBox').innerHTML='';
  lastAnswer='';
+ const welcome=document.createElement('div');
+ welcome.className='msg ai';
+ welcome.textContent='নতুন চ্যাট শুরু হয়েছে। কী জানতে চাও?';
+ $('chatBox').appendChild(welcome);
 };
 
 $('speakLast').onclick=()=>speak(lastAnswer);
@@ -819,9 +932,9 @@ renderNotes();
 renderHistory();
 </script>
 
-<!-- 
+<!-- এখানে নতুন Firebase API Key বসাবে -->
 <script>
-window.MY_AI_SCHOOL_FIREBASE_KEY = "এখানে_নতুন_API_KEY_বসাও";
+window.MY_AI_SCHOOL_FIREBASE_KEY = "(   )";
 </script>
 
 <!-- Firebase AI -->
@@ -838,7 +951,6 @@ const status=document.getElementById('status');
 try{
  const firebaseConfig={
   apiKey:window.MY_AI_SCHOOL_FIREBASE_KEY,
-  AIzaSyAt7FWyFQ_n9L_G0WB9pYWrOaFsEjqeXq0
   authDomain:"my-ai-school.firebaseapp.com",
   projectId:"my-ai-school",
   storageBucket:"my-ai-school.firebasestorage.app",
@@ -849,9 +961,9 @@ try{
 
  if(
   !firebaseConfig.apiKey||
-  firebaseConfig.apiKey.includes('এখানে_')
+  firebaseConfig.apiKey.trim()==="(   )"
  ){
-  throw new Error('নতুন Firebase API Key বসানো হয়নি।');
+  throw new Error('Firebase API Key বসানো হয়নি।');
  }
 
  const app=initializeApp(firebaseConfig);
@@ -871,7 +983,6 @@ try{
 
 }catch(error){
  console.error('Firebase initialization error:',error);
-
  status.textContent='AI সংযোগ হয়নি';
  status.style.color='#c0392b';
 }
