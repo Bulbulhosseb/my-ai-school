@@ -801,10 +801,16 @@ renderHistory();
 window.MY_AI_SCHOOL_FIREBASE_KEY = "AIzaSyAt7FWyFQ_n9L_G0WB9pYWrOaFsEjqeXq0";
 </script>
 
-<!-- FIREBASE AI CONNECTION -->
+<!-- FIREBASE AI + APP CHECK CONNECTION -->
 <script type="module">
-import {initializeApp}
+
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+ initializeAppCheck,
+ ReCaptchaEnterpriseProvider
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app-check.js";
 
 import {
  getAI,
@@ -812,46 +818,59 @@ import {
  GoogleAIBackend
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
 
-const status=document.getElementById('status');
+const status = document.getElementById('status');
 
-try{
- const apiKey=window.MY_AI_SCHOOL_FIREBASE_KEY;
+try {
 
- if(!apiKey || !apiKey.trim()){
+ const apiKey = window.MY_AI_SCHOOL_FIREBASE_KEY;
+
+ if (!apiKey || !apiKey.trim() || apiKey.trim() === '(   )') {
   throw new Error('Firebase API Key বসানো হয়নি।');
  }
 
- const firebaseConfig={
-  apiKey:apiKey.trim(),
-  authDomain:"my-ai-school.firebaseapp.com",
-  projectId:"my-ai-school",
-  storageBucket:"my-ai-school.firebasestorage.app",
-  messagingSenderId:"1095457577591",
-  appId:"1:1095457577591:web:01524cabe70a016561c472",
-  measurementId:"G-DW71J9YTEM"
+ const firebaseConfig = {
+  apiKey: apiKey.trim(),
+  authDomain: "my-ai-school.firebaseapp.com",
+  projectId: "my-ai-school",
+  storageBucket: "my-ai-school.firebasestorage.app",
+  messagingSenderId: "1095457577591",
+  appId: "1:1095457577591:web:01524cabe70a016561c472",
+  measurementId: "G-DW71J9YTEM"
  };
 
- const app=initializeApp(firebaseConfig);
+ const app = initializeApp(firebaseConfig);
 
- const ai=getAI(app,{
-  backend:new GoogleAIBackend()
+ // APP CHECK
+ const appCheck = initializeAppCheck(app, {
+  provider: new ReCaptchaEnterpriseProvider("6LehQT8uAAAAAE9q8X4aoHVdq_artj65se_mL36A"),
+  isTokenAutoRefreshEnabled: true
  });
 
- window.schoolModel=getGenerativeModel(ai,{
-  model:"gemini-2.5-flash"
+ // FIREBASE AI
+ const ai = getAI(app, {
+  backend: new GoogleAIBackend()
  });
 
- status.textContent='AI প্রস্তুত';
- status.style.color='#16834a';
+ window.schoolModel = getGenerativeModel(ai, {
+  model: "gemini-2.5-flash"
+ });
+
+ status.textContent = 'AI প্রস্তুত';
+ status.style.color = '#16834a';
 
  console.log('MY AI SCHOOL AI connected');
+ console.log('Firebase App Check initialized');
 
-}catch(error){
- console.error('Firebase error:',error);
- status.textContent='AI সংযোগ হয়নি';
- status.style.color='#c0392b';
+} catch (error) {
+
+ console.error('Firebase error:', error);
+
+ status.textContent = 'AI সংযোগ হয়নি';
+ status.style.color = '#c0392b';
+
 }
+
 </script>
 
 </body>
- </html>
+</html>
