@@ -3,824 +3,884 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2563eb">
-<title>MY AI SCHOOL — Learn • Practice • Grow</title>
+<meta name="theme-color" content="#16866B">
+<title>অভ্যাস — নিজের পরিবর্তনের যাত্রা</title>
 
 <style>
 :root{
- --blue:#2563eb;--purple:#7c3aed;--gold:#f59e0b;--green:#10b981;
- --bg:#f8fafc;--panel:#ffffff;--ink:#0f172a;
- --muted:#64748b;--line:#e2e8f0;
- --soft:#eff6ff;--user:#2563eb;--user-ink:#ffffff;
- --shadow:0 4px 20px rgba(15,23,42,.05);
- --header:64px;
+ --green:#16866B;--green2:#20A582;--blue:#3976D8;
+ --gold:#D69B35;--red:#E05252;
+ --bg:#F5F8F7;--panel:#fff;--ink:#172B27;
+ --muted:#71817D;--line:#E5ECE9;--soft:#EAF5F1;
+ --shadow:0 4px 20px rgba(20,65,52,.055);
 }
 [data-theme="dark"]{
- --bg:#0b1120;--panel:#131c31;--ink:#f1f5f9;
- --muted:#94a3b8;--line:#1e293b;
- --soft:#1e293b;--user:#2563eb;--user-ink:#ffffff;
- --shadow:0 6px 24px rgba(0,0,0,.35);
+ --bg:#0D1715;--panel:#15231F;--ink:#EAF4F0;
+ --muted:#9AAEA6;--line:#293C35;--soft:#1D382F;
+ --shadow:0 5px 22px #0004;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-body{background:var(--bg);color:var(--ink);overflow:hidden}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:system-ui,"Noto Sans Bengali",sans-serif;
+}
 button,input,textarea,select{font:inherit}
 button{
- cursor:pointer;border:0;border-radius:12px;padding:10px 15px;
- background:var(--blue);color:#fff;font-weight:600;
- box-shadow:0 2px 8px rgba(37,99,235,.22)
+ border:0;border-radius:12px;padding:11px 15px;
+ background:var(--green);color:white;font-weight:700;cursor:pointer
 }
-button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
-button.secondary{background:var(--soft);color:var(--blue);box-shadow:none}
-button.ghost{background:transparent;color:var(--ink);box-shadow:none}
-button.iconbtn{
- width:40px;height:40px;padding:0;display:grid;place-items:center;
- background:var(--soft);color:var(--ink);font-size:17px;box-shadow:none
-}
-.pro-pill{
- background:linear-gradient(135deg,#f59e0b,#d97706);
- color:#fff;font-size:11px;font-weight:800;padding:6px 11px;
- border-radius:999px;letter-spacing:.4px;box-shadow:0 2px 10px rgba(245,158,11,.3)
-}
-.badge{
- display:inline-block;padding:4px 9px;border-radius:999px;
- font-size:11px;font-weight:700;background:var(--soft);color:var(--blue)
-}
-.badge.gold{background:rgba(245,158,11,.16);color:#d97706}
+button:disabled{opacity:.5}
+button.secondary{background:var(--soft);color:var(--green)}
+button.danger{background:#FCEAEA;color:var(--red)}
+button.ghost{background:transparent;color:var(--muted)}
 input,textarea,select{
- width:100%;background:var(--panel);color:var(--ink);
- border:1px solid var(--line);border-radius:12px;
- padding:12px;outline:none
+ width:100%;padding:12px;border:1px solid var(--line);
+ background:var(--panel);color:var(--ink);border-radius:12px;
+ outline:none;margin:5px 0
 }
-input:focus,textarea:focus,select:focus{border-color:var(--blue)}
-textarea{resize:vertical;min-height:90px}
-
+textarea{resize:vertical;min-height:85px}
 header{
- height:calc(var(--header) + env(safe-area-inset-top));
- padding:env(safe-area-inset-top) 14px 0;
- position:relative;z-index:30;
- display:flex;align-items:center;gap:10px;
- background:color-mix(in srgb,var(--panel) 88%,transparent);
- backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
- border-bottom:1px solid var(--line)
+ position:sticky;top:0;z-index:20;height:64px;
+ display:flex;align-items:center;gap:10px;padding:0 15px;
+ background:var(--panel);border-bottom:1px solid var(--line)
 }
 .logo{
- width:38px;height:38px;border-radius:12px;
- background:linear-gradient(135deg,var(--blue),var(--purple));
- color:#fff;display:grid;place-items:center;font-weight:900;
- box-shadow:0 4px 12px rgba(37,99,235,.28)
+ width:39px;height:39px;border-radius:13px;
+ background:linear-gradient(135deg,var(--green),#53B99A);
+ display:grid;place-items:center;color:white;font-size:22px
 }
-.brand{font-weight:800;font-size:15px;line-height:1.15;letter-spacing:-.2px}
-.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;margin-top:2px;letter-spacing:.6px}
-#status{
- font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap;
- background:var(--soft);padding:5px 9px;border-radius:999px
-}
-#mobileMenu{display:none}
-
-.layout{height:calc(100dvh - var(--header) - env(safe-area-inset-top));display:flex}
+.brand{font-size:18px;font-weight:900}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600}
+#menu{display:none}
+#status{margin-left:auto;font-size:11px;color:var(--muted)}
+.layout{display:flex;min-height:calc(100dvh - 64px)}
 nav{
- width:250px;flex-shrink:0;background:var(--panel);
- border-right:1px solid var(--line);padding:12px;
- overflow-y:auto;display:flex;flex-direction:column;gap:4px
+ width:245px;flex-shrink:0;background:var(--panel);
+ border-right:1px solid var(--line);padding:13px;
+ display:flex;flex-direction:column;gap:4px
 }
 nav button{
  text-align:left;background:transparent;color:var(--muted);
- font-weight:600;width:100%;padding:11px 12px;box-shadow:none
+ box-shadow:none;padding:12px
 }
-nav button.active,nav button:hover{background:var(--soft);color:var(--blue)}
-nav .navlabel{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:14px 10px 4px}
-nav button.my-id-btn{
- font-size:12px;padding:9px 11px;margin-top:auto;
- border-top:1px solid var(--line);border-radius:10px;color:var(--purple);font-weight:700
-}
-
-main{flex:1;min-width:0;overflow-y:auto;padding:22px}
-.page{display:none;max-width:1100px;margin:0 auto}
+nav button.active,nav button:hover{background:var(--soft);color:var(--green)}
+nav .label{font-size:10px;color:var(--muted);padding:14px 10px 5px}
+main{flex:1;min-width:0;padding:20px;overflow-x:hidden}
+.page{display:none;max-width:1050px;margin:auto}
 .page.active{display:block}
-h1{font-size:24px;font-weight:800;margin:0 0 8px}
-h2{font-size:20px;font-weight:750;margin:4px 0 12px}
+h1{font-size:25px;margin:0 0 8px}
+h2{font-size:21px;margin:5px 0 15px}
 h3{font-size:16px;margin:0 0 10px}
-p{line-height:1.65}
+p{line-height:1.6}
 .small{font-size:12px;color:var(--muted)}
-.welcome{
- background:linear-gradient(135deg,#2563eb,#7c3aed);
- color:#fff;border-radius:22px;padding:24px;margin-bottom:18px;
- box-shadow:0 10px 28px rgba(37,99,235,.22)
-}
-.welcome p{margin:6px 0 14px;opacity:.92}
-.welcome .hero-btn{
- background:#fff;color:#1e3a8a;font-weight:700;
- padding:9px 16px;border-radius:11px;box-shadow:none
-}
-.welcome .hero-sub{
- background:rgba(255,255,255,.18);color:#fff;font-weight:600;
- padding:9px 14px;border-radius:11px;box-shadow:none
-}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .card{
  background:var(--panel);border:1px solid var(--line);
- border-radius:18px;padding:16px;margin-bottom:12px;
+ border-radius:18px;padding:16px;margin-bottom:13px;
  box-shadow:var(--shadow)
 }
-.pro-card{
- border:1.5px solid #f59e0b;
- background:linear-gradient(180deg,color-mix(in srgb,#f59e0b 8%,var(--panel)),var(--panel))
+.hero{
+ background:linear-gradient(135deg,#14765F,#26A786);
+ border-radius:22px;padding:23px;color:white;margin-bottom:16px
 }
-.tile{cursor:pointer;min-height:108px;display:flex;flex-direction:column;justify-content:center}
-.tile b{display:block;margin:8px 0 4px;font-size:14.5px}
-.tile span{font-size:12px;color:var(--muted);line-height:1.4}
-.row{display:flex;gap:8px;align-items:center}
+.hero h1{font-size:25px}
+.hero p{opacity:.9;margin-bottom:15px}
+.hero button{background:white;color:#14765F}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{
+ padding:13px;background:var(--soft);border-radius:14px
+}
+.stat b{display:block;font-size:23px;color:var(--green)}
+.stat span{font-size:11px;color:var(--muted)}
+.tile{cursor:pointer;min-height:110px}
+.tile .emoji{font-size:25px}
+.tile b{display:block;margin:7px 0 3px}
+.tile span{font-size:11px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:9px}
 .row>*{min-width:0}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-
-.msg{
- max-width:86%;padding:12px 15px;border-radius:18px;
- margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;
- line-height:1.6;font-size:14.5px
+.row .grow{flex:1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.progress{
+ height:10px;background:var(--line);border-radius:99px;overflow:hidden
 }
-.msg.user{
- margin-left:auto;background:var(--user);color:var(--user-ink);
- border-bottom-right-radius:5px;box-shadow:0 3px 12px rgba(37,99,235,.18)
+.progress div{height:100%;background:var(--green);border-radius:99px}
+.habit{
+ display:flex;align-items:center;gap:10px;padding:12px 0;
+ border-bottom:1px solid var(--line)
 }
-.msg.ai{
- background:var(--soft);color:var(--ink);
- border:1px solid var(--line);border-bottom-left-radius:5px
+.habit:last-child{border:0}
+.habit .info{flex:1}
+.habit b{font-size:14px}
+.habit small{display:block;color:var(--muted);font-size:11px}
+.check{
+ width:32px;height:32px;border-radius:50%;display:grid;
+ place-items:center;background:var(--soft);color:var(--green);
+ font-weight:900;cursor:pointer
 }
-.msg .msgtools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.msgtools button{font-size:11px;padding:5px 10px;box-shadow:none}
-.chatpage{
- height:100%;max-width:100%;display:flex;flex-direction:column;
- overflow:hidden;padding:0
+.check.done{background:var(--green);color:white}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:15px 0 10px}
+.badge{
+ display:inline-block;background:var(--soft);color:var(--green);
+ border-radius:30px;padding:5px 10px;font-size:11px;font-weight:800
 }
-.chathead{display:flex;align-items:center;gap:8px;padding:8px 0;flex-shrink:0}
-.chathead h2{margin:0;flex:1}
-.chatbox{
- flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
- background:var(--panel);border:1px solid var(--line);
- border-radius:20px;padding:14px;margin:7px 0;box-shadow:var(--shadow)
+.badge.gold{background:#FFF4D9;color:#B77A15}
+.badge.red{background:#FCEAEA;color:var(--red)}
+.challenge{
+ background:linear-gradient(135deg,#153E34,#16866B);
+ color:white;border-radius:20px;padding:19px;margin-bottom:15px
 }
-.chatwelcome{text-align:center;margin:35px auto 20px;max-width:420px}
-.chatwelcome .biglogo{
- width:62px;height:62px;border-radius:20px;
- display:grid;place-items:center;margin:auto auto 14px;
- background:linear-gradient(135deg,var(--blue),var(--purple));
- color:#fff;font-size:26px;font-weight:900;
- box-shadow:0 8px 22px rgba(37,99,235,.25)
+.challenge .progress{background:#ffffff35}
+.challenge .progress div{background:#F4C76B}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:13px}
+.day{
+ aspect-ratio:1;border-radius:9px;background:var(--soft);
+ display:grid;place-items:center;font-size:12px;font-weight:700
 }
-.composer{
- flex-shrink:0;background:var(--panel);
- border:1.5px solid var(--line);border-radius:20px;
- padding:8px;box-shadow:var(--shadow)
+.day.complete{background:var(--green);color:white}
+.day.today{outline:2px solid var(--gold)}
+.day.missed{background:#FCEAEA;color:var(--red)}
+.checkin{
+ border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:11px
 }
-.composer:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-.composer textarea{
- border:0;background:transparent;resize:none;
- min-height:42px;max-height:130px;padding:8px;
- font-size:15px
-}
-.composerbottom{display:flex;align-items:center;gap:6px}
-.composerbottom button{padding:8px 12px}
-.composerbottom .send{margin-left:auto;border-radius:14px}
-.chatfoot{text-align:center;font-size:10px;color:var(--muted);padding:6px}
-
-.listitem{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.checkin h3{display:flex;align-items:center;gap:8px}
+.checkin.done{border-color:var(--green)}
+.listitem{padding:12px 0;border-bottom:1px solid var(--line)}
 .listitem:last-child{border:0}
-.historyitem{padding:11px;border-radius:12px;cursor:pointer;margin:5px 0;border:1px solid transparent}
-.historyitem:hover{background:var(--soft);border-color:var(--line)}
-.historyitem b{font-size:13px}
-.historyitem small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.preview-img{max-width:100%;max-height:240px;border-radius:14px;margin-top:10px;border:1px solid var(--line);display:none}
-.result-box{white-space:pre-wrap;line-height:1.65;font-size:14px;background:var(--soft);padding:14px;border-radius:14px;border:1px solid var(--line);margin-top:10px}
 .toast{
- position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
- background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;
- font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;
- z-index:60;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.25)
+ position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
+ background:#172B27;color:white;padding:11px 17px;border-radius:30px;
+ z-index:50;font-size:13px;display:none
 }
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
-.overlay{
- display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);
- backdrop-filter:blur(3px);z-index:35
-}
+.toast.show{display:block}
+.overlay{display:none;position:fixed;inset:64px 0 0;background:#0007;z-index:25}
 .overlay.show{display:block}
-
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(max-width:700px){
- #mobileMenu{display:grid}
+ #menu{display:block}
  nav{
-  display:none;position:fixed;z-index:40;top:calc(var(--header) + env(safe-area-inset-top));
-  bottom:0;left:0;width:275px;box-shadow:0 14px 36px rgba(0,0,0,.25)
+  display:none;position:fixed;z-index:30;top:64px;bottom:0;
+  left:0;width:270px;box-shadow:0 10px 30px #0003
  }
  nav.open{display:flex}
- main{padding:14px}
- .welcome{padding:20px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .tile{padding:13px;min-height:98px}
- #chat.page.active{display:flex;height:100%;padding:0;overflow:hidden}
- .chatbox{border-radius:16px;padding:10px 9px}
- .msg{max-width:92%}
- .composer{border-radius:18px}
+ main{padding:13px}
+ .hero{padding:19px}
+ .stats{gap:6px}
+ .stat{padding:10px}
+ .stat b{font-size:20px}
 }
 </style>
 </head>
 
 <body>
 <header>
- <button id="mobileMenu" class="iconbtn" aria-label="মেনু">☰</button>
- <div class="logo">AI</div>
- <div class="brand">MY AI SCHOOL<small>LEARN • PRACTICE • GROW</small></div>
- <div id="status">AI প্রস্তুত</div>
- <button class="pro-pill" data-page="pro">⭐ PRO</button>
- <button class="iconbtn" id="themeToggle" title="থিম পরিবর্তন">☀️</button>
+ <button id="menu" class="secondary">☰</button>
+ <div class="logo">🌱</div>
+ <div class="brand">অভ্যাস<small>নিজেকে বদলানোর প্রতিদিনের সঙ্গী</small></div>
+ <div id="status">আপনার যাত্রা শুরু করুন</div>
+ <button class="secondary" id="themeBtn">🌙</button>
 </header>
-
-<div class="layout">
-<nav id="nav">
- <div class="navlabel">মূল মেনু</div>
- <button class="active" data-page="home">🏠 হোম</button>
- <button data-page="chat">💬 AI চ্যাট</button>
- <button data-page="image">🖼️ ছবি বিশ্লেষণ</button>
- <button data-page="voice">🎙️ ভয়েস সহকারী</button>
- <button data-page="quiz">📝 কুইজ</button>
- <button data-page="english">🇬🇧 ইংরেজি শিক্ষক</button>
- <button data-page="routine">📅 পড়ার রুটিন</button>
- <button data-page="notes">📒 আমার নোট</button>
- <button data-page="history">🕘 চ্যাট হিস্টোরি</button>
- <div class="navlabel">অ্যাকাউন্ট ও অ্যাপ</div>
- <button data-page="pro">⭐ প্রিমিয়াম প্ল্যান</button>
- <button data-page="profile">👤 প্রোফাইল</button>
- <button data-page="settings">⚙️ সেটিংস</button>
- <button class="my-id-btn" data-page="myid">🪪 আমার পরিচয়</button>
-</nav>
 
 <div class="overlay" id="overlay"></div>
 
-<main id="main">
+<div class="layout">
+<nav id="nav">
+ <div class="label">মূল মেনু</div>
+ <button class="active" data-page="home">🏠 হোম ড্যাশবোর্ড</button>
+ <button data-page="habits">🌱 ভালো অভ্যাস</button>
+ <button data-page="bad">🔄 খারাপ অভ্যাস পরিবর্তন</button>
+ <button data-page="challenge">🏆 ৩৯ দিনের চ্যালেঞ্জ</button>
+ <button data-page="checkin">📝 দৈনিক ৩ বেলার আপডেট</button>
+ <div class="label">জীবনযাপন</div>
+ <button data-page="routine">⏰ দৈনিক রুটিন</button>
+ <button data-page="life">❤️ সুন্দর জীবনযাপন</button>
+ <button data-page="journal">📔 আমার পরিবর্তনের গল্প</button>
+ <button data-page="report">📊 আমার রিপোর্ট</button>
+ <div class="label">অ্যাকাউন্ট</div>
+ <button data-page="profile">👤 প্রোফাইল</button>
+ <button data-page="settings">⚙️ সেটিংস</button>
+ <button data-page="about">ℹ️ অ্যাপ সম্পর্কে</button>
+</nav>
 
+<main>
+
+<!-- HOME -->
 <section class="page active" id="home">
- <div class="welcome">
-  <h1>স্বাগতম MY AI SCHOOL-এ</h1>
-  <p>সহজ বাংলায় পড়াশোনা, কুইজ, ইংরেজি অনুশীলন ও স্মার্ট এআই সহায়তা।</p>
-  <div class="actions">
-   <button class="hero-btn" data-go="chat">💬 এখনই প্রশ্ন করো</button>
-   <button class="hero-sub" data-go="myid">🪪 আমার পরিচয়</button>
-  </div>
+ <div class="hero">
+  <span class="badge" style="background:#ffffff25;color:white">নিজের পরিবর্তনের যাত্রা</span>
+  <h1 id="greeting">স্বাগতম! 🌱</h1>
+  <p>ছোট ছোট ভালো অভ্যাস গড়ে তুলুন। প্রতিদিন একটু একটু করে এগিয়ে যান।</p>
+  <button data-go="challenge">🏆 ৩৯ দিনের চ্যালেঞ্জ শুরু</button>
  </div>
+
+ <div class="card">
+  <div class="section-title">
+   <h3>আজকের অগ্রগতি</h3>
+   <span class="badge" id="todayDate"></span>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="goodCount">০</b><span>ভালো অভ্যাস</span></div>
+   <div class="stat"><b id="badCount">০</b><span>পরিবর্তনের লক্ষ্য</span></div>
+   <div class="stat"><b id="checkCount">০/৩</b><span>দৈনিক আপডেট</span></div>
+  </div>
+  <p class="small" id="todaySummary">আজকের যাত্রা শুরু করুন।</p>
+ </div>
+
+ <div class="card">
+  <div class="section-title"><h3>আজকের ভালো অভ্যাস</h3><button class="secondary" data-go="habits">সব দেখুন</button></div>
+  <div id="homeHabits"></div>
+ </div>
+
  <div class="grid">
-  <div class="card tile" data-go="chat">💬<b>AI চ্যাট</b><span>যেকোনো প্রশ্ন করো</span></div>
-  <div class="card tile" data-go="image">🖼️<b>ছবি বিশ্লেষণ</b><span>ছবি থেকে বুঝে নাও</span></div>
-  <div class="card tile" data-go="voice">🎙️<b>ভয়েস সহকারী</b><span>কথা বলে শেখো</span></div>
-  <div class="card tile" data-go="quiz">📝<b>কুইজ</b><span>নিজেকে যাচাই করো</span></div>
-  <div class="card tile" data-go="english">🇬🇧<b>ইংরেজি শিক্ষক</b><span>স্পোকেন ও গ্রামার</span></div>
-  <div class="card tile" data-go="routine">📅<b>পড়ার রুটিন</b><span>স্মার্ট স্টাডি প্ল্যান</span></div>
-  <div class="card tile" data-go="notes">📒<b>আমার নোট</b><span>গুরুত্বপূর্ণ পয়েন্ট</span></div>
-  <div class="card tile" data-go="myid">🪪<b>আমার পরিচয়</b><span>প্রতিষ্ঠাতা ও অ্যাপ তথ্য</span></div>
+  <div class="card tile" data-go="bad"><div class="emoji">🔄</div><b>খারাপ অভ্যাস বদলান</b><span>নিজের পরিবর্তনের লক্ষ্য তৈরি করুন</span></div>
+  <div class="card tile" data-go="checkin"><div class="emoji">📝</div><b>৩ বেলার আপডেট</b><span>সকাল, দুপুর ও রাতের হিসাব</span></div>
+  <div class="card tile" data-go="challenge"><div class="emoji">🏆</div><b>৩৯ দিনের চ্যালেঞ্জ</b><span>নিজেকে নতুনভাবে গড়ুন</span></div>
+  <div class="card tile" data-go="report"><div class="emoji">📊</div><b>আমার রিপোর্ট</b><span>নিজের উন্নতি দেখুন</span></div>
  </div>
+ <footer>অভ্যাস • প্রতিদিন একটু একটু করে নিজেকে গড়ুন</footer>
 </section>
 
-<section class="page chatpage" id="chat">
- <div class="chathead">
-  <h2>💬 AI চ্যাট</h2>
-  <button class="secondary" id="newChatBtn">+ নতুন চ্যাট</button>
- </div>
- <div class="chatbox" id="chatbox">
-  <div class="chatwelcome" id="chatwelcome">
-   <div class="biglogo">AI</div>
-   <h3>কী শিখতে বা জানতে চান?</h3>
-   <p class="small">বিষয়, গণিত, বিজ্ঞানের ধারণা বা প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞাসা করুন।</p>
-  </div>
- </div>
- <div class="composer">
-  <textarea id="chatInput" placeholder="এখানে আপনার প্রশ্ন লিখুন... (Enter দিলে সেন্ড হবে)" rows="1"></textarea>
-  <div class="composerbottom">
-   <button class="secondary" id="quickPromptBtn">💡 সাজেশন</button>
-   <button class="ghost" id="clearChatBtn">মুছুন</button>
-   <button class="send" id="sendChatBtn">পাঠান ➤</button>
-  </div>
- </div>
- <div class="chatfoot">MY AI SCHOOL • Learn • Practice • Grow</div>
-</section>
-
-<section class="page" id="image">
- <h2>🖼️ ছবি বিশ্লেষণ</h2>
+<!-- GOOD HABITS -->
+<section class="page" id="habits">
+ <h2>🌱 ভালো অভ্যাস</h2>
+ <p class="small">নিজের ভালো অভ্যাস তৈরি করুন এবং প্রতিদিন সম্পন্ন হলে চিহ্নিত করুন।</p>
  <div class="card">
-  <p class="small">প্রশ্ন, নোট বা ডায়াগ্রামের ছবি আপলোড করে সহজ ব্যাখ্যা নিন।</p>
-  <input type="file" id="imgFile" accept="image/*">
-  <img id="imgPreview" class="preview-img" alt="ছবির প্রিভিউ">
-  <input type="text" id="imgPrompt" placeholder="ছবি নিয়ে কী জানতে চান?" style="margin-top:10px">
-  <div class="actions"><button id="analyzeImgBtn">বিশ্লেষণ করো</button></div>
-  <div id="imgResult" class="result-box" style="display:none"></div>
+  <h3>নতুন ভালো অভ্যাস যোগ করুন</h3>
+  <input id="goodName" placeholder="যেমন: প্রতিদিন ২০ মিনিট বই পড়া">
+  <select id="goodCategory">
+   <option>স্বাস্থ্য</option><option>পড়াশোনা</option>
+   <option>ধর্ম ও ইবাদত</option><option>পরিবার</option>
+   <option>ব্যক্তিগত উন্নয়ন</option><option>অর্থনৈতিক জীবন</option>
+   <option>সময় ব্যবস্থাপনা</option><option>অন্যান্য</option>
+  </select>
+  <button id="addGood">+ অভ্যাস যোগ করুন</button>
+ </div>
+ <div class="card">
+  <div class="section-title"><h3>আমার অভ্যাসের তালিকা</h3><span class="badge" id="goodTotal">০টি</span></div>
+  <div id="goodList"></div>
  </div>
 </section>
 
-<section class="page" id="voice">
- <h2>🎙️ ভয়েস সহকারী</h2>
+<!-- BAD HABITS -->
+<section class="page" id="bad">
+ <h2>🔄 খারাপ অভ্যাস পরিবর্তন</h2>
+ <p class="small">নিজের ক্ষতিকর অভ্যাস চিনুন। ধীরে ধীরে পরিবর্তনের চেষ্টা করুন।</p>
  <div class="card">
+  <h3>কোন অভ্যাসটি পরিবর্তন করতে চান?</h3>
+  <input id="badName" placeholder="যেমন: অতিরিক্ত মোবাইল ব্যবহার">
+  <textarea id="badReason" placeholder="কেন এই অভ্যাস পরিবর্তন করতে চান?"></textarea>
+  <button id="addBad">+ পরিবর্তনের লক্ষ্য যোগ করুন</button>
+ </div>
+ <div class="card">
+  <h3>আমার পরিবর্তনের লক্ষ্য</h3>
+  <div id="badList"></div>
+ </div>
+</section>
+
+<!-- CHALLENGE -->
+<section class="page" id="challenge">
+ <h2>🏆 ৩৯ দিনের পরিবর্তন চ্যালেঞ্জ</h2>
+ <div class="challenge">
+  <span class="badge" style="background:#ffffff25;color:white">SPECIAL CHALLENGE</span>
+  <h1>নিজেকে বদলাও ৩৯ দিনে</h1>
+  <p>৩৯ দিন ধরে নিজের ভালো অভ্যাস গড়ে তুলুন। খারাপ অভ্যাস পরিবর্তনের চেষ্টা করুন।</p>
+  <h1 id="challengeProgress">০ / ৩৯ দিন</h1>
+  <div class="progress"><div id="challengeBar" style="width:0%"></div></div>
+  <p class="small" style="color:#e3f5ee" id="challengePercent">এখনো শুরু হয়নি</p>
   <div class="actions">
-   <button id="startVoiceBtn">🎤 কথা বলা শুরু করুন</button>
-   <button class="secondary" id="speakBtn">🔊 পড়ে শোনাও</button>
+   <button id="startChallenge" style="background:#F4C76B;color:#263D32">চ্যালেঞ্জ শুরু করুন</button>
+   <button id="resetChallenge" style="background:#ffffff25;color:white">রিসেট</button>
   </div>
-  <textarea id="voiceText" placeholder="আপনার কথা বা প্রশ্ন এখানে আসবে..." style="margin-top:12px"></textarea>
-  <div class="actions"><button id="askVoiceBtn">উত্তর দিন</button></div>
-  <div id="voiceResult" class="result-box" style="display:none"></div>
  </div>
-</section>
 
-<section class="page" id="quiz">
- <h2>📝 কুইজ প্র্যাকটিস</h2>
  <div class="card">
-  <div class="row">
-   <input type="text" id="quizTopic" placeholder="বিষয় লিখুন (যেমন: সাধারণ জ্ঞান, গণিত, বিজ্ঞান)">
-   <button id="genQuizBtn">কুইজ বানাও</button>
+  <h3>৩৯ দিনের ক্যালেন্ডার</h3>
+  <p class="small">সবুজ: সফল দিন। সোনালি: আজ। ধূসর: বাকি দিন।</p>
+  <div class="daygrid" id="dayGrid"></div>
+ </div>
+
+ <div class="card">
+  <h3>৩টি পর্যায়ে নিজের উন্নতি</h3>
+  <div class="listitem"><b>দিন ১–১৩: নতুন শুরু</b><p class="small">নিজের অভ্যাস চিনুন, ছোট লক্ষ্য তৈরি করুন।</p></div>
+  <div class="listitem"><b>দিন ১৪–২৬: নিয়মিত হওয়ার চেষ্টা</b><p class="small">ভালো অভ্যাস ধরে রাখুন এবং অগ্রগতি লিখুন।</p></div>
+  <div class="listitem"><b>দিন ২৭–৩৯: পরিবর্তন ধরে রাখা</b><p class="small">নিজের উন্নতি মূল্যায়ন করুন।</p></div>
+ </div>
+
+ <div class="card" id="rewardCard">
+  <h3>🎁 ৩৯ দিনের পুরস্কার</h3>
+  <p class="small">৩৯ দিন সফলভাবে সম্পন্ন হলে বিশেষ ডিজিটাল সার্টিফিকেট ও গোল্ডেন ব্যাজ পাবেন।</p>
+  <div id="rewardStatus" class="badge">চ্যালেঞ্জ সম্পন্ন হলে আনলক হবে</div>
+  <div class="actions"><button id="certificateBtn" disabled>🏆 সার্টিফিকেট দেখুন</button></div>
+  <div id="certificate" style="display:none;text-align:center;border:3px double #D69B35;padding:20px;border-radius:15px;margin-top:15px">
+   <h2 style="color:#D69B35">🏆 CERTIFICATE</h2>
+   <h3>অভ্যাস পরিবর্তনের বিজয়ী</h3>
+   <p>এই স্বীকৃতিপত্র প্রদান করা হলো</p>
+   <h2 id="certName">ব্যবহারকারী</h2>
+   <p>৩৯ দিনের পরিবর্তন চ্যালেঞ্জ সফলভাবে সম্পন্ন করার জন্য।</p>
+   <b>অভ্যাস • Champion of Change</b>
+   <p class="small" id="certDate"></p>
+   <button onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ</button>
   </div>
-  <div id="quizResult" class="result-box" style="display:none"></div>
  </div>
 </section>
 
-<section class="page" id="english">
- <h2>🇬🇧 ইংরেজি শিক্ষক</h2>
+<!-- CHECKINS -->
+<section class="page" id="checkin">
+ <h2>📝 দৈনিক ৩ বেলার আপডেট</h2>
+ <p class="small">প্রতিদিন সকালে, দুপুরে ও রাতে নিজের অগ্রগতি লিখে রাখুন।</p>
  <div class="card">
-  <textarea id="engInput" placeholder="ইংরেজি বাক্য বা অনুচ্ছেদ লিখুন..."></textarea>
-  <div class="actions"><button id="engCheckBtn">চেক ও ব্যাখ্যা করো</button></div>
-  <div id="engResult" class="result-box" style="display:none"></div>
+  <div class="row"><div class="grow"><b>আজকের তারিখ</b><div class="small" id="checkDate"></div></div><span class="badge" id="checkStatus">০/৩ সম্পন্ন</span></div>
+ </div>
+
+ <div class="checkin" id="morningBox">
+  <h3>🌅 সকালের আপডেট <span class="badge">সকাল</span></h3>
+  <p class="small">আজকের দিনটি কীভাবে শুরু করলেন?</p>
+  <textarea id="morningText" placeholder="আজ সকালে কী ভালো কাজ করলেন? কী লক্ষ্য ঠিক করলেন?"></textarea>
+  <button id="morningSave">সকালের আপডেট জমা দিন</button>
+  <span class="small" id="morningState"></span>
+ </div>
+
+ <div class="checkin" id="noonBox">
+  <h3>☀️ দুপুরের আপডেট <span class="badge">দুপুর</span></h3>
+  <p class="small">সকাল থেকে এখন পর্যন্ত আপনার অগ্রগতি কেমন?</p>
+  <textarea id="noonText" placeholder="কী কী সম্পন্ন করেছেন? কোনো সমস্যার মুখোমুখি হয়েছেন?"></textarea>
+  <button id="noonSave">দুপুরের আপডেট জমা দিন</button>
+  <span class="small" id="noonState"></span>
+ </div>
+
+ <div class="checkin" id="nightBox">
+  <h3>🌙 রাতের আপডেট <span class="badge">রাত</span></h3>
+  <p class="small">আজকের দিনটি কেমন গেল?</p>
+  <textarea id="nightText" placeholder="আজ কী শিখলেন? কোন অভ্যাস ভালো হয়েছে? আগামীকালের লক্ষ্য কী?"></textarea>
+  <button id="nightSave">রাতের আপডেট জমা দিন</button>
+  <span class="small" id="nightState"></span>
+ </div>
+ <div class="card">
+  <h3>আজকের সারাংশ</h3>
+  <div class="progress"><div id="checkBar" style="width:0%"></div></div>
+  <p class="small" id="checkSummary">আজকের আপডেট শুরু করুন।</p>
  </div>
 </section>
 
+<!-- ROUTINE -->
 <section class="page" id="routine">
- <h2>📅 পড়ার রুটিন</h2>
+ <h2>⏰ আমার দৈনিক রুটিন</h2>
  <div class="card">
-  <div class="row">
-   <input type="text" id="routineGoal" placeholder="যেমন: প্রতিদিন ৪ ঘণ্টা পড়া ও কুইজ অনুশীলন">
-   <button id="genRoutineBtn">রুটিন বানাও</button>
-  </div>
-  <div id="routineResult" class="result-box" style="display:none"></div>
+  <h3>নতুন রুটিন যোগ করুন</h3>
+  <input id="routineName" placeholder="যেমন: সকালে হাঁটা">
+  <input id="routineTime" type="time">
+  <select id="routinePeriod"><option>সকাল</option><option>দুপুর</option><option>বিকেল</option><option>রাত</option></select>
+  <button id="addRoutine">+ রুটিন যোগ করুন</button>
  </div>
+ <div class="card"><h3>আমার রুটিন</h3><div id="routineList"></div></div>
 </section>
 
-<section class="page" id="notes">
- <h2>📒 আমার নোট</h2>
+<!-- LIFE -->
+<section class="page" id="life">
+ <h2>❤️ সুন্দর জীবনযাপন</h2>
+ <p class="small">জীবনের বিভিন্ন দিকের যত্ন নেওয়ার জন্য ছোট ছোট লক্ষ্য তৈরি করুন।</p>
+ <div class="grid" id="lifeGrid">
+  <div class="card tile"><div class="emoji">🏃</div><b>স্বাস্থ্য</b><span>হাঁটা, ব্যায়াম, ঘুম ও পানি পান</span></div>
+  <div class="card tile"><div class="emoji">📚</div><b>জ্ঞান</b><span>বই পড়া ও নতুন কিছু শেখা</span></div>
+  <div class="card tile"><div class="emoji">❤️</div><b>সম্পর্ক</b><span>পরিবার, সম্মান ও ভালো ব্যবহার</span></div>
+  <div class="card tile"><div class="emoji">💰</div><b>অর্থনৈতিক জীবন</b><span>সঞ্চয় ও খরচের হিসাব</span></div>
+  <div class="card tile"><div class="emoji">🧠</div><b>মানসিক উন্নয়ন</b><span>ধৈর্য ও আত্মনিয়ন্ত্রণ</span></div>
+  <div class="card tile"><div class="emoji">🕌</div><b>আধ্যাত্মিক জীবন</b><span>ইবাদত ও আত্মশুদ্ধি</span></div>
+ </div>
  <div class="card">
-  <input type="text" id="noteTitle" placeholder="নোটের শিরোনাম...">
-  <textarea id="noteBody" placeholder="গুরুত্বপূর্ণ পয়েন্ট লিখুন..." style="margin-top:8px"></textarea>
-  <div class="actions"><button id="saveNoteBtn">নোট সংরক্ষণ করুন</button></div>
+  <h3>আজকের নিজের কাছে প্রশ্ন</h3>
+  <p>আজ আমি নিজের জীবনে কী ভালো পরিবর্তন এনেছি?</p>
+  <textarea id="lifeAnswer" placeholder="নিজের উত্তর লিখুন..."></textarea>
+  <button id="saveLife">উত্তর সংরক্ষণ</button>
  </div>
- <div class="card" id="notesList"></div>
 </section>
 
-<section class="page" id="history">
- <h2>🕘 চ্যাট হিস্টোরি</h2>
+<!-- JOURNAL -->
+<section class="page" id="journal">
+ <h2>📔 আমার পরিবর্তনের গল্প</h2>
  <div class="card">
-  <div class="row">
-   <span class="small" style="flex:1">সংরক্ষিত চ্যাট সেশনগুলো</span>
-   <button class="secondary" id="clearHistoryBtn">সব মুছুন</button>
-  </div>
-  <div id="historyList" style="margin-top:10px"></div>
+  <h3>আজকের ডায়েরি</h3>
+  <textarea id="journalText" placeholder="আজকের অভিজ্ঞতা, অর্জন ও আগামীকালের পরিকল্পনা লিখুন..."></textarea>
+  <button id="saveJournal">ডায়েরি সংরক্ষণ</button>
+ </div>
+ <div class="card"><h3>পুরোনো লেখা</h3><div id="journalList"></div></div>
+</section>
+
+<!-- REPORT -->
+<section class="page" id="report">
+ <h2>📊 আমার রিপোর্ট</h2>
+ <div class="stats">
+  <div class="stat"><b id="reportGood">০</b><span>ভালো অভ্যাস</span></div>
+  <div class="stat"><b id="reportDays">০</b><span>সম্পন্ন চ্যালেঞ্জ দিন</span></div>
+  <div class="stat"><b id="reportChecks">০</b><span>মোট আপডেট</span></div>
+ </div>
+ <div class="card">
+  <h3>৩৯ দিনের অগ্রগতি</h3>
+  <div class="progress"><div id="reportBar" style="width:0%"></div></div>
+  <p class="small" id="reportText">আপনার যাত্রা শুরু করুন।</p>
+ </div>
+ <div class="card">
+  <h3>দৈনিক আপডেটের ইতিহাস</h3>
+  <div id="reportHistory"></div>
  </div>
 </section>
 
-<section class="page" id="pro">
- <h2>⭐ MY AI SCHOOL প্রিমিয়াম</h2>
- <div class="two-col">
-  <div class="card">
-   <span class="badge">FREE</span>
-   <h3 style="margin-top:10px">বেসিক প্ল্যান</h3>
-   <div class="listitem">✓ চ্যাট, কুইজ ও ইংরেজি অনুশীলন</div>
-   <div class="listitem">✓ নোট ও রুটিন সেভ</div>
-  </div>
-  <div class="card pro-card">
-   <span class="badge gold">PRO</span>
-   <h3 style="margin-top:10px">প্রিমিয়াম প্ল্যান</h3>
-   <div class="listitem">★ দ্রুত AI সহায়তা ও বাড়তি কুইজ</div>
-   <div class="listitem">★ অ্যাড-ফ্রি ও প্রিমিয়াম স্টাডি মোড</div>
-   <div class="actions"><button id="activateProBtn">PRO স্ট্যাটাস বদলান</button></div>
-  </div>
- </div>
-</section>
-
+<!-- PROFILE -->
 <section class="page" id="profile">
- <h2>👤 প্রোফাইল</h2>
+ <h2>👤 আমার প্রোফাইল</h2>
  <div class="card">
-  <input type="text" id="profName" placeholder="আপনার নাম" style="margin-bottom:10px">
-  <input type="text" id="profLevel" placeholder="শ্রেণি বা পড়াশোনার স্তর" style="margin-bottom:10px">
-  <button id="saveProfileBtn">সেভ করুন</button>
+  <h3>ব্যক্তিগত তথ্য</h3>
+  <input id="profileName" placeholder="আপনার নাম">
+  <input id="profileAge" type="number" placeholder="বয়স (ঐচ্ছিক)">
+  <textarea id="profileGoal" placeholder="জীবনের প্রধান লক্ষ্য কী?"></textarea>
+  <button id="saveProfile">প্রোফাইল সংরক্ষণ</button>
  </div>
 </section>
 
+<!-- SETTINGS -->
 <section class="page" id="settings">
  <h2>⚙️ সেটিংস</h2>
  <div class="card">
-  <h3>Gemini API Key</h3>
-  <p class="small">API Key ডিফল্টভাবে যুক্ত আছে; চাইলে এখান থেকে পরিবর্তন বা সেভ করতে পারেন।</p>
-  <input type="password" id="geminiKeyInput" placeholder="AIzaSy... (আপনার Gemini API Key)">
-  <div class="actions">
-   <button id="saveApiBtn">API Key সেভ করুন</button>
-   <button class="secondary" id="testApiBtn">যাচাই করুন</button>
-  </div>
+  <h3>Gemini AI Coach</h3>
+  <p class="small">AI পরামর্শ ব্যবহার করতে নিজের API Key দিন। Key এই ডিভাইসের ব্রাউজারে রাখা হবে। নিরাপত্তার জন্য সার্ভারভিত্তিক API ব্যবহার উত্তম।</p>
+  <input type="password" id="apiKey" placeholder="Gemini API Key">
+  <button id="saveKey">API Key সংরক্ষণ</button>
+  <div class="actions"><button class="secondary" id="aiCoach">AI Habit Coach-কে প্রশ্ন করুন</button></div>
+  <textarea id="coachQuestion" placeholder="যেমন: কীভাবে মোবাইল ব্যবহারের সময় কমাতে পারি?"></textarea>
+  <div id="coachAnswer" class="small"></div>
+ </div>
+ <div class="card">
+  <h3>ডেটা ব্যাকআপ</h3>
+  <p class="small">আপনার তথ্য JSON ফাইল হিসেবে ডাউনলোড করতে পারবেন। অন্য ডিভাইসে নিজে থেকে সিঙ্ক হবে না।</p>
+  <button id="exportData">ডেটা ডাউনলোড</button>
+  <input type="file" id="importFile" accept=".json,application/json">
+  <button class="secondary" id="importData">ব্যাকআপ ফিরিয়ে আনুন</button>
+ </div>
+ <div class="card">
+  <h3>সব তথ্য মুছে ফেলুন</h3>
+  <p class="small">এই কাজ করলে এই ডিভাইসে সংরক্ষিত অভ্যাস, আপডেট ও রিপোর্ট মুছে যাবে।</p>
+  <button class="danger" id="clearAll">সব ডেটা মুছুন</button>
  </div>
 </section>
 
-<section class="page" id="myid">
- <h2>🪪 আমার পরিচয়</h2>
- <div class="card pro-card">
-  <span class="badge gold">FOUNDER & CEO</span>
-  <h3 style="margin-top:10px">Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ)</h3>
-  <p><strong>Founder & CEO, MY AI SCHOOL</strong></p>
-  <p class="small">মিশন: সহজ, দ্রুত ও আধুনিক প্রযুক্তির মাধ্যমে শিক্ষার্থীদের শেখা, অনুশীলন ও এগিয়ে যাওয়ার পথ সহজ করা।</p>
-  <div class="actions">
-   <button class="secondary" id="askFounderInChatBtn">চ্যাটে প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞেস করুন</button>
-  </div>
+<!-- ABOUT -->
+<section class="page" id="about">
+ <h2>ℹ️ অভ্যাস সম্পর্কে</h2>
+ <div class="card">
+  <div class="logo">🌱</div>
+  <h1>অভ্যাস</h1>
+  <h3>নিজেকে বদলানোর প্রতিদিনের সঙ্গী।</h3>
+  <p>অভ্যাস একটি ব্যক্তিগত উন্নয়ন ও জীবনযাপন সহায়ক অ্যাপ। ভালো অভ্যাস তৈরি, খারাপ অভ্যাস পরিবর্তন এবং নিজের অগ্রগতি বুঝতে এটি সাহায্য করবে।</p>
+  <hr style="border:0;border-top:1px solid var(--line)">
+  <b>Founder & CEO</b>
+  <h3>Mohammad Bulbul Ahmed</h3>
+  <p class="small">মোহাম্মদ বুলবুল আহমেদ</p>
+  <span class="badge">অভ্যাস অ্যাপ</span>
  </div>
 </section>
 
-<footer>MY AI SCHOOL • Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ) • Founder & CEO</footer>
 </main>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const DEFAULT_GEMINI_KEY = "AIzaSyAt7FWyFQ_n9L_G0WB9pYWrOaFsEjqeXq0";
-const FOUNDER_INFO = "Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ)\nFounder & CEO, MY AI SCHOOL.";
+const KEY="ovvash_app_v1";
+const APIKEY="ovvash_gemini_key";
+const $=id=>document.getElementById(id);
 
-const KEYS = {
-  api: "myaischool_api_key",
-  theme: "myaischool_theme",
-  pro: "myaischool_pro",
-  profile: "myaischool_profile",
-  notes: "myaischool_notes",
-  history: "myaischool_history"
+const today=()=>{
+ const d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 };
+const bn=n=>Number(n||0).toLocaleString("bn-BD");
+const dateText=d=>new Date(d+"T12:00:00").toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"});
 
-let currentChat = [];
-let imgBase64 = "";
-let imgMime = "image/jpeg";
-const $ = (id) => document.getElementById(id);
+let data=loadData();
 
-function toast(msg) {
-  const el = $("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.classList.remove("show"), 2300);
-}
-
-function setTheme(mode) {
-  document.documentElement.setAttribute("data-theme", mode);
-  localStorage.setItem(KEYS.theme, mode);
-  $("themeToggle").textContent = mode === "dark" ? "🌙" : "☀️";
-}
-
-function goPage(id) {
-  document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
-  document.querySelectorAll("nav button[data-page]").forEach((b) => {
-    b.classList.toggle("active", b.dataset.page === id);
-  });
-  const sec = $(id);
-  if (sec) sec.classList.add("active");
-  $("nav").classList.remove("open");
-  $("overlay").classList.remove("show");
-  if (id === "notes") renderNotes();
-  if (id === "history") renderHistory();
-}
-
-function isFounderQuestion(q) {
-  const s = (q || "").toLowerCase();
-  return (
-    s.includes("প্রতিষ্ঠাতা") ||
-    s.includes("founder") ||
-    s.includes("ceo") ||
-    s.includes("কে বানিয়েছে") ||
-    s.includes("কে তৈরি") ||
-    s.includes("মালিক") ||
-    s.includes("বুলবুল") ||
-    s.includes("bulbul")
-  );
-}
-
-function getApiKey() {
-  return (
-    $("geminiKeyInput")?.value ||
-    localStorage.getItem(KEYS.api) ||
-    DEFAULT_GEMINI_KEY
-  ).trim();
-}
-
-function updateStatus() {
-  const hasKey = Boolean(getApiKey());
-  const isPro = localStorage.getItem(KEYS.pro) === "1";
-  $("status").textContent = isPro ? "PRO • AI যুক্ত" : (hasKey ? "AI যুক্ত" : "AI প্রস্তুত");
-}
-
-async function askAI({ prompt, imageB64 = "", mime = "image/jpeg", system = "" }) {
-  if (isFounderQuestion(prompt) && !imageB64) {
-    return FOUNDER_INFO;
-  }
-
-  const apiKey = getApiKey();
-  if (!apiKey) {
-    return `প্রতিষ্ঠাতা তথ্য: ${FOUNDER_INFO}`;
-  }
-
-  const parts = [];
-  if (imageB64) {
-    parts.push({ inline_data: { mime_type: mime, data: imageB64 } });
-  }
-  parts.push({ text: prompt });
-
-  const payload = { contents: [{ role: "user", parts }] };
-  if (system) {
-    payload.systemInstruction = { parts: [{ text: system }] };
-  }
-
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data?.error?.message || "API ত্রুটি হয়েছে");
-  }
-  return data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() || "কোনো উত্তর পাওয়া যায়নি।";
-}
-
-function addBubble(role, text) {
-  const w = $("chatwelcome");
-  if (w) w.style.display = "none";
-  const box = $("chatbox");
-  const div = document.createElement("div");
-  div.className = `msg ${role}`;
-  div.textContent = text;
-
-  if (role === "ai") {
-    const tools = document.createElement("div");
-    tools.className = "msgtools";
-    const copy = document.createElement("button");
-    copy.className = "secondary";
-    copy.textContent = "কপি";
-    copy.onclick = () => {
-      navigator.clipboard?.writeText(text);
-      toast("কপি করা হয়েছে");
-    };
-    tools.appendChild(copy);
-    div.appendChild(tools);
-  }
-
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
-}
-
-function saveHistory() {
-  if (!currentChat.length) return;
-  const list = JSON.parse(localStorage.getItem(KEYS.history) || "[]");
-  list.unshift({
-    id: Date.now(),
-    title: currentChat[0].text.slice(0, 40) || "চ্যাট",
-    time: new Date().toLocaleString("bn-BD"),
-    messages: currentChat
-  });
-  localStorage.setItem(KEYS.history, JSON.stringify(list.slice(0, 25)));
-}
-
-async function sendMessage() {
-  const input = $("chatInput");
-  const text = input.value.trim();
-  if (!text) return;
-
-  input.value = "";
-  input.style.height = "auto";
-  currentChat.push({ role: "user", text });
-  addBubble("user", text);
-
-  $("sendChatBtn").disabled = true;
-  $("status").textContent = "ভাবছে…";
-
-  try {
-    const ans = await askAI({
-      prompt: text,
-      system: `তুমি MY AI SCHOOL-এর শিক্ষক ও সহকারী। সহজ বাংলায় গুছিয়ে উত্তর দাও। প্রতিষ্ঠাতা সম্পর্কে জানতে চাইলে অবশ্যই বলো: ${FOUNDER_INFO}`
-    });
-    currentChat.push({ role: "ai", text: ans });
-    addBubble("ai", ans);
-    saveHistory();
-  } catch (e) {
-    addBubble("ai", `⚠️ ${e.message}`);
-  } finally {
-    $("sendChatBtn").disabled = false;
-    updateStatus();
-  }
-}
-
-$("themeToggle").onclick = () => setTheme((document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark");
-$("mobileMenu").onclick = () => { $("nav").classList.toggle("open"); $("overlay").classList.toggle("show"); };
-$("overlay").onclick = () => { $("nav").classList.remove("open"); $("overlay").classList.remove("show"); };
-document.querySelectorAll("[data-page]").forEach((el) => el.addEventListener("click", () => goPage(el.dataset.page)));
-document.querySelectorAll("[data-go]").forEach((el) => el.addEventListener("click", () => goPage(el.dataset.go)));
-
-$("sendChatBtn").onclick = sendMessage;
-$("chatInput").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
-});
-$("chatInput").addEventListener("input", function () {
-  this.style.height = "auto";
-  this.style.height = Math.min(this.scrollHeight, 130) + "px";
-});
-
-$("newChatBtn").onclick = () => {
-  saveHistory();
-  currentChat = [];
-  $("chatbox").innerHTML = `<div class="chatwelcome" id="chatwelcome"><div class="biglogo">AI</div><h3>নতুন চ্যাট শুরু</h3><p class="small">আপনার প্রশ্ন লিখুন।</p></div>`;
-};
-$("clearChatBtn").onclick = () => {
-  currentChat = [];
-  $("chatbox").innerHTML = `<div class="chatwelcome" id="chatwelcome"><div class="biglogo">AI</div><h3>কী শিখতে বা জানতে চান?</h3><p class="small">বিষয় বা প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞাসা করুন।</p></div>`;
-};
-$("quickPromptBtn").onclick = () => {
-  const list = [
-    "প্রতিষ্ঠাতা কে?",
-    "আজকের পড়ার একটি সহজ রুটিন বানিয়ে দাও",
-    "ইংরেজি গ্রামার সহজভাবে শেখার ৫টি নিয়ম বলো"
-  ];
-  $("chatInput").value = list[Math.floor(Math.random() * list.length)];
-  $("chatInput").focus();
-};
-
-$("askFounderInChatBtn").onclick = () => {
-  goPage("chat");
-  $("chatInput").value = "প্রতিষ্ঠাতা কে?";
-  sendMessage();
-};
-
-$("imgFile").addEventListener("change", (e) => {
-  const f = e.target.files?.[0];
-  if (!f) return;
-  imgMime = f.type || "image/jpeg";
-  const r = new FileReader();
-  r.onload = () => {
-    const url = String(r.result || "");
-    $("imgPreview").src = url;
-    $("imgPreview").style.display = "block";
-    imgBase64 = url.split(",")[1] || "";
+function loadData(){
+ try{
+  return JSON.parse(localStorage.getItem(KEY))||{
+   good:[],bad:[],routine:[],checkins:{},journal:[],
+   challenge:null,profile:{},life:{}
   };
-  r.readAsDataURL(f);
-});
-$("analyzeImgBtn").onclick = async () => {
-  if (!imgBase64) return toast("আগে ছবি নির্বাচন করুন");
-  const box = $("imgResult");
-  box.style.display = "block";
-  box.textContent = "বিশ্লেষণ হচ্ছে…";
-  try {
-    box.textContent = await askAI({
-      prompt: $("imgPrompt").value.trim() || "ছবিটি সহজ বাংলায় ব্যাখ্যা করো।",
-      imageB64: imgBase64,
-      mime: imgMime
-    });
-  } catch (e) {
-    box.textContent = `⚠️ ${e.message}`;
-  }
+ }catch(e){
+  return {good:[],bad:[],routine:[],checkins:{},journal:[],challenge:null,profile:{},life:{}};
+ }
+}
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ refresh();
+}
+function toast(t){
+ $("toast").textContent=t;
+ $("toast").classList.add("show");
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>$("toast").classList.remove("show"),2300);
+}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function go(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll("nav button[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+ $(id).classList.add("active");
+ $("nav").classList.remove("open");
+ $("overlay").classList.remove("show");
+ refresh();
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+$("menu").onclick=()=>{
+ $("nav").classList.toggle("open");
+ $("overlay").classList.toggle("show");
+};
+$("overlay").onclick=()=>{
+ $("nav").classList.remove("open");
+ $("overlay").classList.remove("show");
 };
 
-$("startVoiceBtn").onclick = () => {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return toast("এই ব্রাউজারে ভয়েস সাপোর্ট নেই");
-  const rec = new SR();
-  rec.lang = "bn-BD";
-  rec.start();
-  toast("কথা বলুন...");
-  rec.onresult = (ev) => { $("voiceText").value = ev.results[0][0].transcript; };
+$("themeBtn").onclick=()=>{
+ const dark=document.documentElement.dataset.theme!=="dark";
+ document.documentElement.dataset.theme=dark?"dark":"";
+ localStorage.setItem("ovvash_theme",dark?"dark":"light");
+ $("themeBtn").textContent=dark?"☀️":"🌙";
 };
-$("askVoiceBtn").onclick = async () => {
-  const q = $("voiceText").value.trim();
-  if (!q) return;
-  const box = $("voiceResult");
-  box.style.display = "block";
-  box.textContent = "উত্তর তৈরি হচ্ছে…";
-  try {
-    box.textContent = await askAI({ prompt: q });
-  } catch (e) {
-    box.textContent = `⚠️ ${e.message}`;
-  }
-};
-$("speakBtn").onclick = () => {
-  const t = $("voiceResult").textContent || $("voiceText").value;
-  if (!t || !("speechSynthesis" in window)) return;
-  const u = new SpeechSynthesisUtterance(t);
-  u.lang = "bn-BD";
-  speechSynthesis.speak(u);
+if(localStorage.getItem("ovvash_theme")==="dark"){
+ document.documentElement.dataset.theme="dark";
+ $("themeBtn").textContent="☀️";
+}
+
+function addGood(){
+ const name=$("goodName").value.trim();
+ if(!name)return toast("অভ্যাসের নাম লিখুন");
+ data.good.push({
+  id:Date.now(),name,category:$("goodCategory").value,done:{}
+ });
+ $("goodName").value="";
+ save();toast("ভালো অভ্যাস যোগ হয়েছে");
+}
+$("addGood").onclick=addGood;
+
+function renderGood(){
+ const box=$("goodList"),home=$("homeHabits");
+ $("goodTotal").textContent=bn(data.good.length)+"টি";
+ if(!data.good.length){
+  box.innerHTML='<p class="small">এখনো কোনো অভ্যাস যোগ করা হয়নি।</p>';
+  home.innerHTML='<p class="small">আপনার প্রথম ভালো অভ্যাস যোগ করুন।</p>';
+  return;
+ }
+ const html=data.good.map(h=>{
+  const done=!!h.done[today()];
+  return `<div class="habit">
+   <div class="info"><b>${esc(h.name)}</b><small>${esc(h.category)}</small></div>
+   <div class="check ${done?"done":""}" data-check="${h.id}">${done?"✓":"+"}</div>
+   <button class="ghost" data-delete="${h.id}">✕</button>
+  </div>`;
+ }).join("");
+ box.innerHTML=html;
+ home.innerHTML=data.good.slice(0,4).map(h=>{
+  const done=!!h.done[today()];
+  return `<div class="habit"><div class="info"><b>${esc(h.name)}</b><small>${esc(h.category)}</small></div><div class="check ${done?"done":""}" data-check="${h.id}">${done?"✓":"+"}</div></div>`;
+ }).join("");
+ document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>{
+  const h=data.good.find(x=>x.id==b.dataset.check);
+  if(!h)return;
+  if(h.done[today()])delete h.done[today()];
+  else h.done[today()]=true;
+  save();
+ });
+ document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{
+  if(!confirm("এই অভ্যাসটি মুছবেন?"))return;
+  data.good=data.good.filter(x=>x.id!=b.dataset.delete);save();
+ });
+}
+
+$("addBad").onclick=()=>{
+ const name=$("badName").value.trim();
+ if(!name)return toast("অভ্যাসের নাম লিখুন");
+ data.bad.push({
+  id:Date.now(),name,reason:$("badReason").value.trim(),
+  created:today(),updates:{}
+ });
+ $("badName").value="";$("badReason").value="";
+ save();toast("পরিবর্তনের লক্ষ্য যোগ হয়েছে");
 };
 
-function hook(btn, inp, out, head) {
-  $(btn).onclick = async () => {
-    const v = $(inp).value.trim();
-    if (!v) return;
-    const box = $(out);
-    box.style.display = "block";
-    box.textContent = "তৈরি হচ্ছে…";
-    try {
-      box.textContent = await askAI({ prompt: `${head}\n\nবিষয়: ${v}` });
-    } catch (e) {
-      box.textContent = `⚠️ ${e.message}`;
-    }
+function renderBad(){
+ const box=$("badList");
+ if(!data.bad.length){
+  box.innerHTML='<p class="small">এখনো কোনো পরিবর্তনের লক্ষ্য নেই।</p>';return;
+ }
+ box.innerHTML=data.bad.map(b=>{
+  const done=!!b.updates[today()];
+  return `<div class="listitem">
+   <b>${esc(b.name)}</b>
+   <p class="small">${esc(b.reason||"নিজেকে ধীরে ধীরে পরিবর্তন করার লক্ষ্য।")}</p>
+   <span class="badge">${done?"আজকের অগ্রগতি লিখেছেন":"আজকের আপডেট বাকি"}</span>
+   <div class="actions">
+    <button class="secondary" data-badupdate="${b.id}">${done?"আজকের আপডেট দেখুন":"আজকের অগ্রগতি লিখুন"}</button>
+    <button class="ghost" data-baddel="${b.id}">মুছুন</button>
+   </div>
+   <div id="badedit${b.id}"></div>
+  </div>`;
+ }).join("");
+ document.querySelectorAll("[data-badupdate]").forEach(btn=>btn.onclick=()=>{
+  const b=data.bad.find(x=>x.id==btn.dataset.badupdate);
+  const box=$("badedit"+b.id);
+  const old=b.updates[today()]||"";
+  box.innerHTML=`<textarea id="badtext${b.id}" placeholder="আজ কীভাবে পরিবর্তনের চেষ্টা করলেন?">${esc(old)}</textarea><button data-badsave="${b.id}">আপডেট সেভ করুন</button>`;
+  box.querySelector("button").onclick=()=>{
+   b.updates[today()]=$("badtext"+b.id).value.trim();
+   save();toast("আপডেট সংরক্ষিত");
   };
-}
-hook("genQuizBtn", "quizTopic", "quizResult", "৫টি MCQ প্রশ্ন উত্তরসহ বাংলায় তৈরি করো।");
-hook("engCheckBtn", "engInput", "engResult", "ইংরেজি লেখা ঠিক করো এবং বাংলায় ব্যাখ্যা দাও।");
-hook("genRoutineBtn", "routineGoal", "routineResult", "একটি সুন্দর দৈনিক পড়ার রুটিন বাংলায় সাজিয়ে দাও।");
-
-function renderNotes() {
-  const notes = JSON.parse(localStorage.getItem(KEYS.notes) || "[]");
-  const box = $("notesList");
-  if (!notes.length) { box.innerHTML = `<p class="small">কোনো নোট নেই।</p>`; return; }
-  box.innerHTML = notes.map((n, i) => `
-    <div class="listitem">
-      <b>${n.title || "নোট"}</b>
-      <p class="small" style="white-space:pre-wrap;margin:6px 0">${n.body}</p>
-      <button class="ghost" style="padding:4px 8px;font-size:11px;color:#ef4444" data-d="${i}">মুছুন</button>
-    </div>
-  `).join("");
-  box.querySelectorAll("[data-d]").forEach((b) => {
-    b.onclick = () => {
-      notes.splice(Number(b.dataset.d), 1);
-      localStorage.setItem(KEYS.notes, JSON.stringify(notes));
-      renderNotes();
-    };
-  });
-}
-$("saveNoteBtn").onclick = () => {
-  const title = $("noteTitle").value.trim();
-  const body = $("noteBody").value.trim();
-  if (!title && !body) return;
-  const notes = JSON.parse(localStorage.getItem(KEYS.notes) || "[]");
-  notes.unshift({ title, body });
-  localStorage.setItem(KEYS.notes, JSON.stringify(notes));
-  $("noteTitle").value = ""; $("noteBody").value = "";
-  renderNotes();
-  toast("নোট সেভ হয়েছে");
-};
-
-function renderHistory() {
-  const list = JSON.parse(localStorage.getItem(KEYS.history) || "[]");
-  const box = $("historyList");
-  if (!list.length) { box.innerHTML = `<p class="small">কোনো হিস্টোরি নেই।</p>`; return; }
-  box.innerHTML = list.map((h, i) => `
-    <div class="historyitem" data-h="${i}"><b>${h.title}</b><small>${h.time}</small></div>
-  `).join("");
-  box.querySelectorAll("[data-h]").forEach((el) => {
-    el.onclick = () => {
-      const s = list[Number(el.dataset.h)];
-      if (!s) return;
-      currentChat = [...s.messages];
-      $("chatbox").innerHTML = "";
-      currentChat.forEach((m) => addBubble(m.role, m.text));
-      goPage("chat");
-    };
-  });
-}
-$("clearHistoryBtn").onclick = () => {
-  localStorage.removeItem(KEYS.history);
-  renderHistory();
-  toast("হিস্টোরি মুছে গেছে");
-};
-
-$("saveProfileBtn").onclick = () => {
-  localStorage.setItem(KEYS.profile, JSON.stringify({
-    name: $("profName").value.trim(),
-    level: $("profLevel").value.trim()
-  }));
-  toast("প্রোফাইল সেভ হয়েছে");
-};
-$("activateProBtn").onclick = () => {
-  const next = localStorage.getItem(KEYS.pro) === "1" ? "0" : "1";
-  localStorage.setItem(KEYS.pro, next);
-  updateStatus();
-  toast(next === "1" ? "PRO চালু হয়েছে" : "বেসিক মোড চালু হয়েছে");
-};
-$("saveApiBtn").onclick = () => {
-  localStorage.setItem(KEYS.api, $("geminiKeyInput").value.trim() || DEFAULT_GEMINI_KEY);
-  updateStatus();
-  toast("API Key সেভ হয়েছে");
-};
-$("testApiBtn").onclick = async () => {
-  try {
-    const r = await askAI({ prompt: "শুধু লিখো: সংযোগ ঠিক আছে" });
-    toast(r);
-  } catch (e) {
-    toast(e.message);
+ });
+ document.querySelectorAll("[data-baddel]").forEach(btn=>btn.onclick=()=>{
+  if(confirm("লক্ষ্যটি মুছবেন?")){
+   data.bad=data.bad.filter(x=>x.id!=btn.dataset.baddel);save();
   }
+ });
+}
+
+function getChecks(d=today()){
+ return data.checkins[d]||{};
+}
+function saveCheck(type){
+ const text=$(type+"Text").value.trim();
+ if(!text)return toast("আপনার আপডেট লিখুন");
+ const c=getChecks();
+ if(c[type])return toast("এই আপডেট আগে জমা দেওয়া হয়েছে");
+ c[type]={text,time:new Date().toISOString()};
+ data.checkins[today()]=c;
+ save();toast("আপডেট জমা হয়েছে");
+}
+["morning","noon","night"].forEach(type=>{
+ $(type+"Save").onclick=()=>saveCheck(type);
+});
+
+function renderCheckins(){
+ const c=getChecks();
+ const types=["morning","noon","night"];
+ types.forEach(t=>{
+  const entry=c[t];
+  $(t+"Text").value=entry?.text||"";
+  $(t+"Text").disabled=!!entry;
+  $(t+"Save").disabled=!!entry;
+  $(t+"State").textContent=entry?" ✓ জমা হয়েছে":"";
+  $(t+"Box").classList.toggle("done",!!entry);
+ });
+ const n=types.filter(t=>c[t]).length;
+ $("checkStatus").textContent=bn(n)+"/৩ সম্পন্ন";
+ $("checkCount").textContent=bn(n)+"/৩";
+ $("checkBar").style.width=(n/3*100)+"%";
+ $("checkSummary").textContent=n===3?"আজকের তিনটি আপডেট সম্পন্ন হয়েছে!": "আর "+bn(3-n)+"টি আপডেট বাকি।";
+ $("checkDate").textContent=dateText(today());
+}
+
+function challengeDays(){
+ if(!data.challenge)return 0;
+ let n=0;
+ for(let i=0;i<39;i++){
+  const d=new Date(data.challenge+"T12:00:00");
+  d.setDate(d.getDate()+i);
+  const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const c=data.checkins[key]||{};
+  if(c.morning&&c.noon&&c.night)n++;
+ }
+ return n;
+}
+function challengeDayNumber(){
+ if(!data.challenge)return 0;
+ const start=new Date(data.challenge+"T12:00:00");
+ const now=new Date(today()+"T12:00:00");
+ return Math.max(1,Math.min(39,Math.floor((now-start)/86400000)+1));
+}
+function renderChallenge(){
+ const started=!!data.challenge;
+ const done=challengeDays();
+ const pct=Math.round(done/39*100);
+ $("challengeProgress").textContent=bn(done)+" / ৩৯ দিন";
+ $("challengeBar").style.width=pct+"%";
+ $("challengePercent").textContent=started?
+  "চ্যালেঞ্জ শুরু: "+dateText(data.challenge)+" • "+bn(pct)+"% সম্পন্ন":
+  "এখনো শুরু হয়নি";
+ $("startChallenge").textContent=started?"চ্যালেঞ্জ চলছে":"চ্যালেঞ্জ শুরু করুন";
+ const grid=$("dayGrid");
+ grid.innerHTML="";
+ for(let i=0;i<39;i++){
+  const d=started?new Date(data.challenge+"T12:00:00"):null;
+  if(d)d.setDate(d.getDate()+i);
+  const key=d?d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"):"";
+  const c=key?data.checkins[key]||{}:{};
+  const complete=!!(c.morning&&c.noon&&c.night);
+  const todayDay=started&&key===today();
+  const el=document.createElement("div");
+  el.className="day"+(complete?" complete":"")+(todayDay?" today":"");
+  el.textContent=bn(i+1);
+  el.title="দিন "+(i+1);
+  grid.appendChild(el);
+ }
+ const won=done===39;
+ $("certificateBtn").disabled=!won;
+ $("rewardStatus").textContent=won?"🎉 পুরস্কার আনলক হয়েছে!":"৩৯ দিন সম্পন্ন হলে আনলক হবে";
+ $("rewardStatus").className=won?"badge gold":"badge";
+ $("certName").textContent=data.profile.name||"অভ্যাস ব্যবহারকারী";
+ $("certDate").textContent="তারিখ: "+dateText(today());
+}
+$("startChallenge").onclick=()=>{
+ if(data.challenge)return toast("আপনার চ্যালেঞ্জ ইতোমধ্যে চলছে");
+ if(!confirm("আজ থেকে ৩৯ দিনের চ্যালেঞ্জ শুরু করবেন?"))return;
+ data.challenge=today();save();toast("৩৯ দিনের যাত্রা শুরু হলো!");
+};
+$("resetChallenge").onclick=()=>{
+ if(!data.challenge)return toast("কোনো চ্যালেঞ্জ চলছে না");
+ if(confirm("চ্যালেঞ্জ রিসেট করবেন? পুরোনো চ্যালেঞ্জের তারিখ মুছে যাবে।")){
+  data.challenge=null;save();toast("চ্যালেঞ্জ রিসেট হয়েছে");
+ }
+};
+$("certificateBtn").onclick=()=>{
+ $("certificate").style.display="block";
+ $("certificate").scrollIntoView({behavior:"smooth"});
 };
 
-setTheme(localStorage.getItem(KEYS.theme) || "light");
-if (!localStorage.getItem(KEYS.api)) {
-  localStorage.setItem(KEYS.api, DEFAULT_GEMINI_KEY);
+$("addRoutine").onclick=()=>{
+ const name=$("routineName").value.trim();
+ const time=$("routineTime").value;
+ if(!name||!time)return toast("রুটিনের নাম ও সময় দিন");
+ data.routine.push({id:Date.now(),name,time,period:$("routinePeriod").value});
+ $("routineName").value="";$("routineTime").value="";
+ save();toast("রুটিন যোগ হয়েছে");
+};
+function renderRoutine(){
+ const box=$("routineList");
+ if(!data.routine.length){box.innerHTML='<p class="small">কোনো রুটিন নেই।</p>';return;}
+ box.innerHTML=data.routine.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(r=>`
+  <div class="habit">
+   <div class="info"><b>${esc(r.name)}</b><small>${esc(r.period)} • ${esc(r.time)}</small></div>
+   <button class="ghost" data-rdel="${r.id}">✕</button>
+  </div>`).join("");
+ document.querySelectorAll("[data-rdel]").forEach(b=>b.onclick=()=>{
+  data.routine=data.routine.filter(r=>r.id!=b.dataset.rdel);save();
+ });
 }
-$("geminiKeyInput").value = getApiKey();
-const p = JSON.parse(localStorage.getItem(KEYS.profile) || "{}");
-$("profName").value = p.name || "";
-$("profLevel").value = p.level || "";
-updateStatus();
+
+$("saveLife").onclick=()=>{
+ data.life[today()]=$("lifeAnswer").value.trim();
+ save();toast("উত্তর সংরক্ষণ হয়েছে");
+};
+$("saveJournal").onclick=()=>{
+ const text=$("journalText").value.trim();
+ if(!text)return toast("কিছু লিখুন");
+ data.journal.unshift({date:today(),text});
+ $("journalText").value="";save();toast("ডায়েরি সংরক্ষণ হয়েছে");
+};
+function renderJournal(){
+ $("journalList").innerHTML=data.journal.length?data.journal.map(j=>`
+  <div class="listitem"><b>${dateText(j.date)}</b><p>${esc(j.text)}</p></div>
+ `).join(""):'<p class="small">এখনো কোনো লেখা নেই।</p>';
+}
+function renderReport(){
+ const completed=challengeDays();
+ const allChecks=Object.values(data.checkins).reduce((n,c)=>n+["morning","noon","night"].filter(t=>c[t]).length,0);
+ const totalGood=data.good.reduce((n,h)=>n+Object.values(h.done||{}).filter(Boolean).length,0);
+ $("reportGood").textContent=bn(totalGood);
+ $("reportDays").textContent=bn(completed);
+ $("reportChecks").textContent=bn(allChecks);
+ $("reportBar").style.width=(completed/39*100)+"%";
+ $("reportText").textContent=bn(completed)+"টি সফল দিন। ৩৯ দিনের লক্ষ্যের "+bn(Math.round(completed/39*100))+"% সম্পন্ন।";
+ const dates=Object.keys(data.checkins).sort().reverse().slice(0,15);
+ $("reportHistory").innerHTML=dates.length?dates.map(d=>{
+  const c=data.checkins[d];
+  const n=["morning","noon","night"].filter(t=>c[t]).length;
+  return `<div class="listitem"><b>${dateText(d)}</b><span class="badge">${bn(n)}/৩ আপডেট</span></div>`;
+ }).join(""):'<p class="small">এখনো কোনো আপডেট নেই।</p>';
+}
+$("saveProfile").onclick=()=>{
+ data.profile={
+  name:$("profileName").value.trim(),
+  age:$("profileAge").value,
+  goal:$("profileGoal").value.trim()
+ };
+ save();toast("প্রোফাইল সংরক্ষিত");
+};
+
+$("saveKey").onclick=()=>{
+ localStorage.setItem(APIKEY,$("apiKey").value.trim());
+ toast("API Key সংরক্ষিত");
+};
+$("aiCoach").onclick=async()=>{
+ const key=localStorage.getItem(APIKEY);
+ const q=$("coachQuestion").value.trim();
+ if(!key)return toast("আগে Gemini API Key দিন");
+ if(!q)return toast("প্রশ্ন লিখুন");
+ $("coachAnswer").textContent="AI উত্তর তৈরি করছে...";
+ try{
+  const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(key),{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    contents:[{parts:[{text:"তুমি অভ্যাস অ্যাপের একজন সহায়ক Habit Coach। সহজ বাংলায় বাস্তবসম্মত ও নিরাপদ পরামর্শ দাও। ব্যবহারকারীকে দোষারোপ করবে না। প্রশ্ন: "+q}]}]
+   })
+  });
+  const json=await res.json();
+  if(!res.ok)throw new Error(json.error?.message||"API সমস্যা");
+  $("coachAnswer").textContent=json.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"উত্তর পাওয়া যায়নি";
+ }catch(e){$("coachAnswer").textContent="সমস্যা: "+e.message;}
+};
+
+$("exportData").onclick=()=>{
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="ovvash-backup.json";a.click();
+ URL.revokeObjectURL(url);
+};
+$("importData").onclick=()=>{
+ const f=$("importFile").files[0];
+ if(!f)return toast("ব্যাকআপ ফাইল নির্বাচন করুন");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const d=JSON.parse(reader.result);
+   if(!d.good||!d.checkins)throw new Error("ভুল ব্যাকআপ");
+   if(!confirm("বর্তমান তথ্যের জায়গায় ব্যাকআপ বসাবেন?"))return;
+   data=d;save();toast("ব্যাকআপ ফিরিয়ে আনা হয়েছে");
+  }catch(e){toast("ব্যাকআপ ফাইল সঠিক নয়");}
+ };
+ reader.readAsText(f);
+};
+$("clearAll").onclick=()=>{
+ if(!confirm("সব সংরক্ষিত তথ্য স্থায়ীভাবে মুছবেন?"))return;
+ localStorage.removeItem(KEY);
+ data=loadData();save();toast("সব তথ্য মুছে গেছে");
+};
+
+function refresh(){
+ renderGood();
+ renderBad();
+ renderCheckins();
+ renderChallenge();
+ renderRoutine();
+ renderJournal();
+ renderReport();
+
+ const done=data.good.filter(h=>h.done[today()]).length;
+ const c=getChecks();
+ const checks=["morning","noon","night"].filter(t=>c[t]).length;
+ $("goodCount").textContent=bn(done);
+ $("badCount").textContent=bn(data.bad.length);
+ $("checkCount").textContent=bn(checks)+"/৩";
+ $("todaySummary").textContent=done+"টি ভালো অভ্যাস সম্পন্ন হয়েছে।";
+ $("todayDate").textContent=dateText(today());
+ $("greeting").textContent=(data.profile.name?"শুভেচ্ছা, "+data.profile.name+"! 🌱":"স্বাগতম! 🌱");
+ $("status").textContent=data.challenge?"৩৯ দিনের যাত্রা চলছে":"নিজেকে গড়ার সময়";
+ $("lifeAnswer").value=data.life[today()]||"";
+ $("profileName").value=data.profile.name||"";
+ $("profileAge").value=data.profile.age||"";
+ $("profileGoal").value=data.profile.goal||"";
+}
+refresh();
 </script>
 </body>
  </html>
