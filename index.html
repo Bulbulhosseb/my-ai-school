@@ -252,5 +252,185 @@ try{
  };
 }catch(e){console.error('Firebase initialization error:',e);window.runImageTutor=null}
 </script>
+ <script>
+/* MY AI SCHOOL — NCTB DIGITAL BOOKS UPDATE */
+(function(){
+
+const officialBooks = {
+  "2026": {
+    "প্রাক-প্রাথমিক": "https://nctb.gov.bd/pages/static-pages/695b9a96c4774958d7b70809",
+    "১ম শ্রেণি": "https://nctb.gov.bd/pages/static-pages/695b9adec4774958d7b708cd",
+    "২য় শ্রেণি": "https://nctb.gov.bd/pages/static-pages/695b9935c4774958d7b70508",
+    "৩য় শ্রেণি": "https://nctb.gov.bd/pages/static-pages/695b9b7cc4774958d7b70a12",
+    "৪র্থ শ্রেণি": "https://nctb.gov.bd/pages/static-pages/695b9b7cc4774958d7b70a12",
+    "৫ম শ্রেণি": "https://nctb.gov.bd/pages/static-pages/695b9b7cc4774958d7b70a12",
+    "৬ষ্ঠ শ্রেণি": "https://nctb.gov.bd/pages/static-pages/695b98afc4774958d7b7044c",
+    "৭ম শ্রেণি": "https://nctb.gov.bd/pages/static-pages/695b98afc4774958d7b7044c",
+    "৮ম শ্রেণি": "https://nctb.gov.bd/pages/static-pages/695b98afc4774958d7b7044c",
+    "৯ম শ্রেণি": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "১০ম শ্রেণি": "https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612",
+    "একাদশ-দ্বাদশ": "https://nctb.gov.bd/pages/static-pages/6922e145933eb65569e2b37b"
+  }
+};
+
+const oldSection = document.getElementById("nctb");
+
+oldSection.innerHTML = `
+ <h2>📚 NCTB Digital Library</h2>
+ <p class="small">তোমার শ্রেণির সরকারি পাঠ্যবই খুঁজে পড়ো।</p>
+
+ <div class="illustration">
+   <div class="emoji">📖🎓📚</div>
+   <b>তোমার সব পাঠ্যবই এক জায়গায়</b>
+   <small>জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের বই</small>
+ </div>
+
+ <div class="card">
+   <label>শিক্ষাবর্ষ নির্বাচন</label>
+   <select id="bookYear">
+     <option value="2026">২০২৬ শিক্ষাবর্ষ</option>
+     <option value="2025">২০২৫ শিক্ষাবর্ষ</option>
+     <option value="2024">২০২৪ শিক্ষাবর্ষ</option>
+   </select>
+
+   <label>তোমার শ্রেণি নির্বাচন</label>
+   <select id="bookClass">
+     <option>প্রাক-প্রাথমিক</option>
+     <option>১ম শ্রেণি</option>
+     <option>২য় শ্রেণি</option>
+     <option>৩য় শ্রেণি</option>
+     <option>৪র্থ শ্রেণি</option>
+     <option>৫ম শ্রেণি</option>
+     <option>৬ষ্ঠ শ্রেণি</option>
+     <option>৭ম শ্রেণি</option>
+     <option>৮ম শ্রেণি</option>
+     <option>৯ম শ্রেণি</option>
+     <option>১০ম শ্রেণি</option>
+     <option>একাদশ-দ্বাদশ</option>
+   </select>
+
+   <label>ভার্সন</label>
+   <select id="bookVersion">
+     <option>বাংলা ভার্সন</option>
+     <option>ইংরেজি ভার্সন</option>
+   </select>
+
+   <button style="width:100%" onclick="loadNCTBBooks()">
+     বইয়ের তালিকা দেখাও →
+   </button>
+ </div>
+
+ <div id="nctbBookResult"></div>
+
+ <div id="nctbViewerBox" class="card" style="display:none;padding:8px">
+   <div class="card-head">
+     <b id="nctbViewerTitle">বই পড়ো</b>
+     <button class="danger" onclick="closeNCTBViewer()">✕ বন্ধ</button>
+   </div>
+   <p class="small">PDF বা বইয়ের পৃষ্ঠা নিচে দেখানো হবে।</p>
+   <iframe id="nctbBookFrame"
+     title="NCTB Book Viewer"
+     style="width:100%;height:65vh;border:1px solid var(--line);border-radius:12px;background:white"
+     allowfullscreen>
+   </iframe>
+   <button class="secondary" style="width:100%"
+     onclick="openCurrentNCTBPage()">
+     পৃষ্ঠা আলাদা করে খোলো ↗
+   </button>
+ </div>
+
+ <div class="card">
+   <b>সরকারি পাঠ্যবইয়ের উৎস</b>
+   <p class="small">বইয়ের তালিকা ও PDF NCTB-এর সরকারি ওয়েবসাইট থেকে নেওয়া হয়।</p>
+   <a href="https://nctb.gov.bd/" target="_blank" rel="noopener">
+     NCTB Official Website ↗
+   </a>
+ </div>
+`;
+
+let currentNCTBUrl = "";
+
+window.loadNCTBBooks = function(){
+
+ const year = document.getElementById("bookYear").value;
+ const cls = document.getElementById("bookClass").value;
+ const version = document.getElementById("bookVersion").value;
+
+ let url = "";
+
+ if(year === "2026"){
+   url = officialBooks["2026"][cls] || "";
+ }else{
+   url = "https://nctb.gov.bd/";
+ }
+
+ currentNCTBUrl = url;
+
+ const result = document.getElementById("nctbBookResult");
+
+ result.innerHTML = `
+  <div class="card">
+    <div class="card-head">
+      <b>📚 ${year} শিক্ষাবর্ষ</b>
+      <span class="pill">${escapeHTML(cls)}</span>
+    </div>
+    <p class="small">
+      নির্বাচিত ভার্সন: ${escapeHTML(version)}
+    </p>
+    <p class="small">
+      নিচের বোতামে চাপ দিলে সরকারি বইয়ের তালিকা অ্যাপের ভেতরে দেখানোর চেষ্টা করবে।
+    </p>
+    <button style="width:100%" onclick="showNCTBViewer()">
+      📖 বইয়ের তালিকা দেখো
+    </button>
+    <button class="secondary" style="width:100%" onclick="openNCTBExternal()">
+      সরকারি তালিকা আলাদা করে খোলো ↗
+    </button>
+  </div>
+ `;
+};
+
+window.showNCTBViewer = function(){
+
+ if(!currentNCTBUrl){
+   alert("প্রথমে শ্রেণি নির্বাচন করে বইয়ের তালিকা দেখাও।");
+   return;
+ }
+
+ document.getElementById("nctbViewerBox").style.display = "block";
+ document.getElementById("nctbViewerTitle").textContent =
+   document.getElementById("bookClass").value + " — NCTB Books";
+
+ document.getElementById("nctbBookFrame").src = currentNCTBUrl;
+
+ document.getElementById("nctbViewerBox").scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+ });
+};
+
+window.openCurrentNCTBPage = function(){
+ if(currentNCTBUrl){
+   window.open(currentNCTBUrl,"_blank","noopener");
+ }
+};
+
+window.openNCTBExternal = function(){
+ if(currentNCTBUrl){
+   window.open(currentNCTBUrl,"_blank","noopener");
+ }
+};
+
+window.closeNCTBViewer = function(){
+ document.getElementById("nctbViewerBox").style.display = "none";
+ document.getElementById("nctbBookFrame").src = "about:blank";
+};
+
+window.openNCTB = function(){
+ loadNCTBBooks();
+};
+
+})();
+ </script>
 </body>
-</html>
+   </html>
