@@ -1,14 +1,73 @@
-name: My AI School
+name: MY AI SCHOOL Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
 
 jobs:
-  check:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
+
     steps:
-      - name: Checkout code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Check repository
-        run: echo "My AI School is ready!"
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare App Files
+        run: |
+          mkdir -p www
+          cp index.html manifest.json www/
+          cp icon-192.png icon-512.png www/
+
+      - name: Install Capacitor
+        run: |
+          npm init -y
+          npm install @capacitor/core@^8 @capacitor/android@^8 @capacitor/cli@^8
+
+      - name: Configure Capacitor
+        run: |
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.bulbul.myaischool",
+            "appName": "MY AI SCHOOL",
+            "webDir": "www"
+          }
+          EOF
+
+      - name: Create Android Project
+        run: npx cap add android
+
+      - name: Sync Android
+        run: npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MY-AI-SCHOOL-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
