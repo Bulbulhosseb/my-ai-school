@@ -1,176 +1,835 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#b91c1c">
-<title>রক্তের সন্ধান — ROKTER SONDHAN</title>
-<style>
-:root{--red:#b91c1c;--red2:#dc2626;--ink:#172033;--muted:#64748b;--bg:#f5f7fb;--card:#fff;--line:#e8edf3;--green:#15803d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;min-height:100vh}.top{background:linear-gradient(120deg,#991b1b,#dc2626);color:#fff;padding:18px 18px 24px;border-radius:0 0 24px 24px}.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;gap:10px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:#fff;color:var(--red);display:grid;place-items:center;font-size:25px}.brand h1{font-size:19px;margin:0}.brand small{opacity:.85}.top p{margin:16px 0 0;font-size:14px;opacity:.94}.wrap{padding:16px}.searchbox{background:#fff;padding:12px;border-radius:16px;display:flex;gap:8px;margin-top:-2px;box-shadow:0 8px 22px #17203312}.searchbox input{border:0;outline:0;min-width:0;flex:1}.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--red);color:#fff;font-weight:650}.btn.light{background:#fff;color:var(--red)}.btn.soft{background:#fee2e2;color:#991b1b}.btn.gray{background:#eef2f7;color:#334155}.btn.green{background:var(--green)}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;min-height:94px;color:var(--ink)}.tile .ico{font-size:24px;display:block;margin-bottom:7px}.tile b{font-size:12px}.tile:active{transform:scale(.98)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#fff;border:1px solid var(--line);padding:13px;border-radius:14px}.stat strong{font-size:21px;color:var(--red);display:block}.stat span{font-size:11px;color:var(--muted)}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}.panel h3{margin:0 0 12px;font-size:16px}.page{display:none}.page.active{display:block}.back{border:0;background:transparent;color:var(--red);font-weight:700;padding:8px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#475569;font-weight:650}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #dbe2ea;border-radius:11px;background:#fff;outline-color:#fca5a5}.field textarea{min-height:80px;resize:vertical}.check{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#475569;line-height:1.5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.list{display:grid;gap:10px}.person{border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;justify-content:space-between;gap:10px;background:#fff}.person h4{margin:0 0 4px;font-size:14px}.person p{margin:2px 0;color:var(--muted);font-size:12px}.blood{min-width:43px;height:43px;border-radius:13px;background:#fee2e2;color:#991b1b;display:grid;place-items:center;font-weight:800}.pill{display:inline-block;background:#f1f5f9;border-radius:20px;padding:4px 8px;font-size:10px;color:#475569}.notice{border-left:3px solid var(--red);padding:10px 12px;background:#fff7f7;border-radius:8px;margin:8px 0;font-size:13px}.footer{text-align:center;padding:25px;color:#94a3b8;font-size:11px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 10px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 12px;font-size:12px}.tabs button.sel{background:#fee2e2;color:#991b1b;border-color:#fecaca}.empty{text-align:center;padding:24px;color:var(--muted);font-size:13px}.hidden{display:none!important}.danger{font-size:11px;color:#9a3412;background:#fff7ed;padding:10px;border-radius:10px;line-height:1.5}.herocta{background:#fff;border-radius:18px;padding:15px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink)}.herocta strong{display:block}.herocta small{color:var(--muted)}@media(min-width:700px){.wrap{padding:22px}.grid{grid-template-columns:repeat(6,1fr)}.maincols{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.top{padding:24px 28px}.brand h1{font-size:22px}}@media(max-width:390px){.grid{grid-template-columns:repeat(3,1fr)}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:repeat(3,1fr)}}
-</style>
-</head>
-<body>
-<div class="app">
-<header class="top">
- <div class="toprow"><div class="brand"><div class="logo">🩸</div><div><h1>রক্তের সন্ধান</h1><small>ROKTER SONDHAN</small></div></div><button class="btn light" onclick="showPage('profile')">আমার প্রোফাইল</button></div>
- <p>এক ফোঁটা রক্ত, বাঁচাতে পারে একটি জীবন। রক্তদাতা খুঁজুন, স্বেচ্ছায় এগিয়ে আসুন।</p>
- <div class="herocta"><div><strong>জরুরি রক্ত প্রয়োজন?</strong><small>রক্তের অনুরোধ জমা দিন</small></div><button class="btn" onclick="showPage('request')">রক্ত চাই</button></div>
-</header>
-<main class="wrap">
-<section id="home" class="page active">
- <div class="searchbox"><input id="quickSearch" placeholder="রক্তের গ্রুপ / জেলা / এলাকা লিখুন"><button class="btn" onclick="quickFind()">খুঁজুন</button></div>
- <div class="stats"><div class="stat"><strong id="donorCount">০</strong><span>নিবন্ধিত ডোনার</span></div><div class="stat"><strong id="requestCount">০</strong><span>রক্তের অনুরোধ</span></div><div class="stat"><strong>৮</strong><span>রক্তের গ্রুপ</span></div></div>
- <div class="sectionhead"><h2>সেবা সমূহ</h2><span class="muted">সব এক জায়গায়</span></div>
- <div class="grid">
-  <button class="tile" onclick="showPage('search')"><span class="ico">🔎</span><b>রক্ত খুঁজুন</b></button>
-  <button class="tile" onclick="showPage('register')"><span class="ico">🩸</span><b>রক্তদাতা হোন</b></button>
-  <button class="tile" onclick="showPage('groups')"><span class="ico">🅰️</span><b>ব্লাড গ্রুপ</b></button>
-  <button class="tile" onclick="showPage('request')"><span class="ico">🚨</span><b>জরুরি অনুরোধ</b></button>
-  <button class="tile" onclick="showPage('volunteers')"><span class="ico">🤝</span><b>ভলান্টিয়ার</b></button>
-  <button class="tile" onclick="showPage('hospitals')"><span class="ico">🏥</span><b>হাসপাতাল</b></button>
-  <button class="tile" onclick="showPage('colleges')"><span class="ico">🎓</span><b>কলেজ ও ইউনিট</b></button>
-  <button class="tile" onclick="showPage('teams')"><span class="ico">🧑‍🤝‍🧑</span><b>টিম / সংগঠন</b></button>
-  <button class="tile" onclick="showPage('tracker')"><span class="ico">📅</span><b>রক্তদানের হিসাব</b></button>
-  <button class="tile" onclick="showPage('notices')"><span class="ico">📢</span><b>নোটিশ</b></button>
-  <button class="tile" onclick="showPage('about')"><span class="ico">ℹ️</span><b>About App</b></button>
-  <button class="tile" onclick="showPage('admin')"><span class="ico">🛡️</span><b>অ্যাডমিন</b></button>
- </div>
- <div class="sectionhead"><h2>গুরুত্বপূর্ণ কথা</h2></div>
- <div class="notice">রক্তদাতা ও গ্রহীতার নিরাপত্তার জন্য তথ্য যাচাই করুন। রক্তের গ্রুপ জানা থাকলেই রক্ত দেওয়া নিশ্চিত হয় না—হাসপাতালে প্রয়োজনীয় পরীক্ষা ও ক্রসম্যাচ করতে হবে।</div>
-</section>
-
-<section id="search" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>রক্তদাতা খুঁজুন</h2></div>
- <div class="panel"><div class="formgrid"><div class="field"><label>রক্তের গ্রুপ</label><select id="sGroup"><option value="">সব গ্রুপ</option></select></div><div class="field"><label>জেলা / এলাকা</label><input id="sArea" placeholder="যেমন: গাজীপুর"></div></div><div class="actions"><button class="btn" onclick="renderDonors()">ডোনার খুঁজুন</button><button class="btn gray" onclick="resetSearch()">রিসেট</button></div></div>
- <div id="searchResults" class="list"></div>
-</section>
-
-<section id="register" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>রক্তদাতা হিসেবে নিবন্ধন</h2></div>
- <div class="danger">শুধু নিজের তথ্য দিন। আপনার পূর্ণ বাসার ঠিকানা প্রকাশ করা হবে না। ফোন নম্বর প্রকাশ ও কল করার অনুমতি আলাদাভাবে দিতে হবে।</div>
- <form id="donorForm" class="panel"><div class="formgrid">
- <div class="field"><label>পূর্ণ নাম *</label><input name="name" required maxlength="70"></div>
- <div class="field"><label>রক্তের গ্রুপ *</label><select name="group" required class="bloodOptions"></select></div>
- <div class="field"><label>মোবাইল নম্বর *</label><input name="phone" required inputmode="tel" placeholder="01XXXXXXXXX"></div>
- <div class="field"><label>জেলা *</label><input name="district" required></div>
- <div class="field"><label>থানা / উপজেলা *</label><input name="upazila" required></div>
- <div class="field"><label>এলাকা / ওয়ার্ড</label><input name="area"></div>
- <div class="field"><label>কলেজ / সংগঠন (ঐচ্ছিক)</label><input name="organization"></div>
- <div class="field"><label>সর্বশেষ রক্তদানের তারিখ (ঐচ্ছিক)</label><input name="lastDonation" type="date"></div>
- <div class="field full"><label>অতিরিক্ত তথ্য (ঐচ্ছিক)</label><textarea name="note" placeholder="যেমন: যোগাযোগের সুবিধাজনক সময়"></textarea></div>
- <div class="field full"><label class="check"><input type="checkbox" name="public" required> আমি সম্মতি দিচ্ছি যে আমার নাম, রক্তের গ্রুপ ও সাধারণ এলাকা ডোনার তালিকায় দেখা যাবে।</label></div>
- <div class="field full"><label class="check"><input type="checkbox" name="phonePublic"> আমি চাইলে আমার মোবাইল নম্বরও ডোনার তালিকায় প্রকাশ করা যাবে—এতে যে কেউ কল করতে পারবে।</label></div>
- </div><div class="actions"><button class="btn" type="submit">নিবন্ধন সংরক্ষণ</button></div></form>
-</section>
-
-<section id="groups" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>ব্লাড গ্রুপ অনুযায়ী ডোনার</h2></div>
- <div class="tabs" id="groupTabs"></div><div id="groupResults" class="list"></div>
-</section>
-
-<section id="request" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>জরুরি রক্তের অনুরোধ</h2></div>
- <div class="danger">রোগীর ব্যক্তিগত তথ্য অনুমতি ছাড়া প্রকাশ করবেন না। অনুরোধ জমা দেওয়ার আগে হাসপাতাল ও যোগাযোগের তথ্য যাচাই করুন।</div>
- <form id="requestForm" class="panel"><div class="formgrid">
- <div class="field"><label>রোগীর নাম / পরিচিতি *</label><input name="patient" required></div>
- <div class="field"><label>রক্তের গ্রুপ *</label><select name="group" required class="bloodOptions"></select></div>
- <div class="field"><label>কত ব্যাগ প্রয়োজন *</label><input name="units" type="number" min="1" max="20" required></div>
- <div class="field"><label>প্রয়োজনের তারিখ *</label><input name="date" type="date" required></div>
- <div class="field"><label>হাসপাতালের নাম *</label><input name="hospital" required></div>
- <div class="field"><label>জেলা / এলাকা *</label><input name="area" required></div>
- <div class="field"><label>যোগাযোগ নম্বর *</label><input name="phone" required inputmode="tel"></div>
- <div class="field"><label>রক্তদানের সময় / নির্দেশনা</label><input name="time"></div>
- <div class="field full"><label>অতিরিক্ত তথ্য</label><textarea name="details"></textarea></div>
- <div class="field full"><label class="check"><input type="checkbox" required> আমি তথ্যের সত্যতা নিশ্চিত করছি এবং যোগাযোগের জন্য সম্মতি দিচ্ছি।</label></div>
- </div><div class="actions"><button class="btn" type="submit">অনুরোধ জমা দিন</button></div></form><div id="requestList" class="list"></div>
-</section>
-
-<section id="volunteers" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>জরুরি যোগাযোগ ও ভলান্টিয়ার</h2></div>
- <div class="danger">এখানে বাস্তব যোগাযোগ প্রকাশের আগে ব্যক্তির সম্মতি, পরিচয় ও দায়িত্ব যাচাই করতে হবে। এই ডেমোতে কোনো বাস্তব ব্যক্তির নম্বর নেই।</div>
- <div class="panel"><h3>ভলান্টিয়ার / ইউনিটের দায়িত্বশীল যুক্ত করুন</h3><form id="volForm" class="formgrid">
- <div class="field"><label>নাম</label><input name="name" required></div><div class="field"><label>রক্তের গ্রুপ</label><select name="group" class="bloodOptions"></select></div>
- <div class="field"><label>মোবাইল</label><input name="phone" required></div><div class="field"><label>দায়িত্ব / পদ</label><input name="role" required></div>
- <div class="field"><label>সংগঠন / ইউনিট</label><input name="org"></div><div class="field"><label>জেলা / এলাকা</label><input name="area" required></div>
- <div class="field full"><label class="check"><input type="checkbox" required> তথ্য প্রকাশে সংশ্লিষ্ট ব্যক্তির সম্মতি আছে।</label></div>
- <div class="field full"><button class="btn" type="submit">তথ্য জমা দিন (ডেমো)</button></div></form></div>
- <div id="volResults" class="list"></div>
-</section>
-
-<section id="hospitals" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>হাসপাতাল ও ব্লাড ব্যাংক</h2></div>
- <div class="danger">বাংলাদেশের হাসপাতাল তালিকা এই ডেমোতে যুক্ত নেই। লাইভ করার আগে DGHS ও নির্ভরযোগ্য সরকারি উৎস থেকে তথ্য সংগ্রহ, যাচাই এবং নিয়মিত হালনাগাদ করতে হবে।</div>
- <div class="panel"><h3>হাসপাতাল ডিরেক্টরি</h3><p class="muted">এখানে হাসপাতালের নাম, ঠিকানা, জেলা, ধরন, ফোন এবং ম্যাপের লিংক দেখানো হবে।</p></div>
-</section>
-
-<section id="colleges" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>কলেজ, বিশ্ববিদ্যালয় ও ইউনিট</h2></div>
- <div class="danger">জাতীয় পর্যায়ের পূর্ণ তালিকা এখনো সংযুক্ত নয়। EIIN/UGC ও সংশ্লিষ্ট সরকারি উৎস থেকে ডেটা যাচাই করে ইমপোর্ট করতে হবে।</div>
- <div class="panel"><h3>প্রতিষ্ঠানভিত্তিক ইউনিট</h3><p class="muted">কলেজ, বিশ্ববিদ্যালয়, মেডিকেল কলেজ, পলিটেকনিক ও মাদ্রাসা ইউনিটের তথ্য এখানে থাকবে।</p></div>
-</section>
-
-<section id="teams" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>টিম ও সংগঠন</h2></div>
- <div class="panel"><h3>টিমের কাঠামো</h3><p class="muted">কেন্দ্রীয় → বিভাগ → জেলা / মহানগর → সিটি কর্পোরেশন / উপজেলা / থানা → ইউনিয়ন → ওয়ার্ড / গ্রাম → শিক্ষা প্রতিষ্ঠান ইউনিট।</p><p class="muted">এলাকার ধরন অনুযায়ী টিমের parent/child সম্পর্ক নির্ধারণ হবে। প্রকাশের আগে কেন্দ্রীয় বা অনুমোদিত অ্যাডমিনের অনুমোদন লাগবে।</p><button class="btn" onclick="alert('টিম আবেদন ফিচারটি ব্যাকএন্ড সংযুক্তির পর চালু হবে।')">নতুন টিমের আবেদন</button></div>
-</section>
-
-<section id="tracker" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>আমার রক্তদানের হিসাব</h2></div>
- <div class="panel"><form id="trackForm" class="formgrid"><div class="field"><label>রক্তদানের তারিখ</label><input type="date" name="date" required></div><div class="field"><label>স্থান / হাসপাতাল (ঐচ্ছিক)</label><input name="place"></div><div class="field full"><button class="btn" type="submit">ইতিহাসে যোগ করুন</button></div></form></div>
- <div id="trackResults" class="list"></div><p class="muted">দিন গণনা শুধু ব্যক্তিগত রেকর্ড। কতদিন পর আবার রক্ত দিতে পারবেন তা হাসপাতাল / চিকিৎসকের পরামর্শ অনুযায়ী নির্ধারণ করবেন।</p>
-</section>
-
-<section id="profile" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>আমার প্রোফাইল</h2></div>
- <div class="panel"><h3>ব্যক্তিগত প্রোফাইল</h3><p class="muted">লগইন, OTP যাচাই ও নিরাপদ প্রোফাইল ব্যবস্থাপনা Firebase ব্যাকএন্ড যুক্ত হলে চালু হবে।</p><button class="btn" onclick="showPage('register')">ডোনার হিসেবে নিবন্ধন</button></div>
-</section>
-
-<section id="notices" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>নোটিশ ও ঘোষণা</h2></div>
- <div class="notice">রক্তের অনুরোধ দেওয়ার আগে রোগীর হাসপাতাল ও যোগাযোগের তথ্য যাচাই করুন।</div>
- <div class="notice">ভুয়া তথ্য বা অনুমতি ছাড়া অন্যের ব্যক্তিগত তথ্য প্রকাশ করা যাবে না।</div>
-</section>
-
-<section id="about" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>About App — অ্যাপ সম্পর্কে</h2></div>
- <div class="panel" style="text-align:center"><div style="font-size:48px">🩸</div><h2 style="color:#b91c1c;margin:4px">রক্তের সন্ধান</h2><p class="muted">এক ফোঁটা রক্ত, বাঁচাতে পারে একটি জীবন</p><hr style="border:0;border-top:1px solid #eee;margin:18px 0"><h3>প্রতিষ্ঠাতার পরিচয়</h3><p><b>Mohammad Bulbul Ahmed</b></p><p class="muted">Founder & CEO</p><p><b>প্রতিষ্ঠান: ROKTER SONDHAN</b></p><hr style="border:0;border-top:1px solid #eee;margin:18px 0;text-align:left"><h3>প্রতিষ্ঠাতার বার্তা</h3><p class="muted">মানুষের বিপদের সময়ে রক্তের অভাবে যেন কোনো জীবন ঝুঁকিতে না পড়ে—এই লক্ষ্য নিয়েই রক্তের সন্ধান তৈরির উদ্যোগ।</p><h3>অ্যাপের উদ্দেশ্য</h3><p class="muted">স্বেচ্ছায় রক্তদানে উৎসাহ, রক্তদাতা খুঁজে পাওয়া সহজ করা এবং সারাদেশের স্বেচ্ছাসেবকদের এক প্ল্যাটফর্মে যুক্ত করা।</p><p class="muted">সংস্করণ ১.০ (প্রাথমিক ডেমো)</p><small class="muted">© 2026 ROKTER SONDHAN. All Rights Reserved.</small></div>
-</section>
-
-<section id="admin" class="page">
- <button class="back" onclick="showPage('home')">← হোম</button><div class="sectionhead"><h2>অ্যাডমিন ড্যাশবোর্ড</h2></div>
- <div class="danger">এটি শুধু UI ডেমো। প্রকৃত অ্যাডমিন লগইন, অনুমতি, যাচাই, ডেটা আমদানি ও নিরাপত্তা সার্ভার-সাইডে তৈরি করতে হবে। এই HTML-এ কোনো নিরাপদ অ্যাডমিন ব্যবস্থা নেই।</div>
- <div class="panel"><h3>ম্যানেজমেন্ট মডিউল</h3><p class="muted">ডোনার · অনুরোধ · ভলান্টিয়ার · হাসপাতাল · কলেজ · টিম · নোটিশ · রিপোর্ট</p><button class="btn gray" onclick="exportData()">ডেমো ডেটা JSON এক্সপোর্ট</button></div>
-</section>
-<div class="footer">রক্তের সন্ধান • ROKTER SONDHAN<br>মানবতার পাশে, স্বেচ্ছায় রক্তদানে</div>
-</main>
-</div>
-<script>
-const GROUPS=['A+','A-','B+','B-','AB+','AB-','O+','O-'];
-const $=id=>document.getElementById(id);
-const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('rs_'+k))||d}catch{return d}};
-const put=(k,v)=>localStorage.setItem('rs_'+k,JSON.stringify(v));
-function bn(n){return String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d])}
-document.querySelectorAll('.bloodOptions').forEach(s=>s.innerHTML='<option value="">নির্বাচন করুন</option>'+GROUPS.map(g=>`<option>${g}</option>`).join(''));
-$('sGroup').innerHTML='<option value="">সব গ্রুপ</option>'+GROUPS.map(g=>`<option>${g}</option>`).join('');
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='search')renderDonors();if(id==='groups')renderGroups();if(id==='request')renderRequests();if(id==='volunteers')renderVolunteers();if(id==='tracker')renderTracker();updateStats()}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function personCard(d){let phone=d.phonePublic?`<a class="btn green" style="text-decoration:none;padding:8px 10px" href="tel:${safe(d.phone)}">কল করুন</a>`:'<span class="pill">নম্বর গোপন</span>';return `<article class="person"><div><h4>${safe(d.name)} <span class="pill">ডেমো ডিরেক্টরি</span></h4><p>${safe(d.district)}${d.upazila?' • '+safe(d.upazila):''}${d.area?' • '+safe(d.area):''}</p><p>${safe(d.organization||'স্বেচ্ছাসেবী ডোনার')}</p></div><div style="display:flex;flex-direction:column;align-items:center;gap:7px"><div class="blood">${safe(d.group)}</div>${phone}</div></article>`}
-function renderDonors(){let group=$('sGroup').value,area=$('sArea').value.toLowerCase();let ds=get('donors').filter(d=>d.public&&(!group||d.group===group)&&(!area||[d.district,d.upazila,d.area].join(' ').toLowerCase().includes(area)));$('searchResults').innerHTML=ds.length?ds.map(personCard).join(''):'<div class="empty">এখনো কোনো সম্মতিপ্রাপ্ত ডোনার পাওয়া যায়নি।</div>'}
-function resetSearch(){$('sGroup').value='';$('sArea').value='';renderDonors()}
-function quickFind(){let q=$('quickSearch').value;showPage('search');$('sArea').value=q;let g=GROUPS.find(x=>x.toLowerCase()===q.toLowerCase());if(g){$('sGroup').value=g;$('sArea').value=''}renderDonors()}
-$('donorForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),d=Object.fromEntries(f);d.public=f.has('public');d.phonePublic=f.has('phonePublic');d.id=Date.now();let ds=get('donors');ds.push(d);put('donors',ds);e.target.reset();alert('ডেমোতে নিবন্ধন সংরক্ষণ হয়েছে। এটি এখন শুধু এই ডিভাইসের ব্রাউজারে থাকবে; সার্ভারে যায়নি।');updateStats();showPage('search')});
-function renderGroups(){let g=window.currentGroup||'A+';$('groupTabs').innerHTML=GROUPS.map(x=>`<button class="${x===g?'sel':''}" onclick="selectGroup('${x}')">${x}</button>`).join('');let ds=get('donors').filter(d=>d.public&&d.group===g);$('groupResults').innerHTML=ds.length?ds.map(personCard).join(''):'<div class="empty">'+g+' গ্রুপে এখনো কোনো ডোনার নেই।</div>'}
-function selectGroup(g){window.currentGroup=g;renderGroups()}
-$('requestForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.id=Date.now();let a=get('requests');a.unshift(d);put('requests',a);e.target.reset();alert('ডেমো অনুরোধ এই ডিভাইসে সংরক্ষিত হয়েছে; কাউকে নোটিফিকেশন পাঠানো হয়নি।');updateStats();renderRequests()});
-function renderRequests(){let a=get('requests');$('requestList').innerHTML=a.length?'<h3>সাম্প্রতিক অনুরোধ</h3>'+a.map(r=>`<article class="person"><div><h4>${safe(r.group)} • ${safe(r.units)} ব্যাগ</h4><p>${safe(r.hospital)} • ${safe(r.area)}</p><p>প্রয়োজন: ${safe(r.date)}</p></div><a class="btn green" style="text-decoration:none" href="tel:${safe(r.phone)}">যোগাযোগ</a></article>`).join(''):'<div class="empty">এখনো কোনো অনুরোধ নেই।</div>'}
-$('volForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let a=get('volunteers');a.push(d);put('volunteers',a);e.target.reset();alert('তথ্য ডেমোতে জমা হয়েছে। প্রকাশের আগে পরিচয় ও সম্মতি যাচাই প্রয়োজন।');renderVolunteers()});
-function renderVolunteers(){let a=get('volunteers');$('volResults').innerHTML=a.length?a.map(v=>`<article class="person"><div><h4>${safe(v.name)}</h4><p>${safe(v.role)} • ${safe(v.org)}</p><p>${safe(v.area)} • ${safe(v.group)}</p></div><a class="btn green" style="text-decoration:none" href="tel:${safe(v.phone)}">কল</a></article>`).join(''):'<div class="empty">এখনো কোনো ভলান্টিয়ার যুক্ত হয়নি।</div>'}
-$('trackForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let a=get('tracker');a.push(d);a.sort((x,y)=>y.date.localeCompare(x.date));put('tracker',a);e.target.reset();renderTracker()});
-function renderTracker(){let a=get('tracker');$('trackResults').innerHTML=a.length?`<div class="panel"><b>মোট রেকর্ড: ${bn(a.length)}টি</b><p class="muted">সর্বশেষ তারিখ: ${safe(a[0].date)}</p></div>`+a.map(x=>`<article class="person"><div><h4>${safe(x.date)}</h4><p>${safe(x.place||'স্থান উল্লেখ নেই')}</p></div><span class="pill">${bn(Math.max(0,Math.floor((Date.now()-new Date(x.date+'T00:00:00').getTime())/86400000)))} দিন আগে</span></article>`).join(''):'<div class="empty">এখনো কোনো রক্তদানের রেকর্ড নেই।</div>'}
-function updateStats(){$('donorCount').textContent=bn(get('donors').filter(d=>d.public).length);$('requestCount').textContent=bn(get('requests').length)}
-function exportData(){let data={donors:get('donors'),requests:get('requests'),volunteers:get('volunteers')};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rokter-sondhan-demo-data.json';a.click();URL.revokeObjectURL(url)}
-updateStats();renderGroups();
-</script>
-</body>
-</html>
+‎<!DOCTYPE html>
+‎<html lang="bn">
+‎<head>
+‎<meta charset="UTF-8">
+‎<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+‎<meta name="theme-color" content="#24152f">
+‎<title>প্রেমবাজ AI</title>
+‎
+‎<style>
+‎*{box-sizing:border-box}
+‎
+‎:root{--app-height:100dvh}
+‎
+‎html,body{
+‎width:100%;
+‎height:100%;
+‎margin:0;
+‎overflow:hidden;
+‎}
+‎
+‎body{
+‎font-family:system-ui,"Noto Sans Bengali",sans-serif;
+‎background:linear-gradient(145deg,#24152f,#55264f,#24152f);
+‎color:white;
+‎display:flex;
+‎flex-direction:column;
+‎}
+‎
+‎header{
+‎height:72px;
+‎min-height:72px;
+‎flex-shrink:0;
+‎padding:10px 15px;
+‎display:flex;
+‎align-items:center;
+‎gap:12px;
+‎background:rgba(25,12,34,.95);
+‎border-bottom:1px solid #69416d;
+‎z-index:5;
+‎}
+‎
+‎.logo{
+‎width:46px;height:46px;border-radius:50%;
+‎display:grid;place-items:center;font-size:24px;
+‎background:linear-gradient(135deg,#ff579b,#9948ed);
+‎}
+‎
+‎.brand{font-size:20px;font-weight:bold}
+‎.small{font-size:12px;color:#d8b9df}
+‎
+‎.screen{display:none;padding:18px 14px}
+‎#register{flex:1;overflow-y:auto}
+‎.screen.active{display:block}
+‎
+‎.card{
+‎background:rgba(255,255,255,.09);
+‎border:1px solid rgba(255,255,255,.16);
+‎border-radius:23px;
+‎padding:20px;
+‎box-shadow:0 12px 35px #150a2480;
+‎}
+‎
+‎h2{text-align:center;margin:8px 0}
+‎.subtitle{text-align:center;color:#e5c9e6;font-size:13px}
+‎label{font-size:14px;color:#f3d8f0}
+‎
+‎input{
+‎width:100%;
+‎padding:14px;
+‎margin:9px 0;
+‎border:1px solid #79537c;
+‎border-radius:13px;
+‎background:#fff;
+‎color:#352039;
+‎font-size:16px;
+‎outline:none;
+‎}
+‎
+‎input:focus{
+‎border-color:#ff73b2;
+‎box-shadow:0 0 0 3px #ff73b230;
+‎}
+‎
+‎.gender{
+‎display:grid;
+‎grid-template-columns:1fr 1fr;
+‎gap:12px;
+‎margin:12px 0;
+‎}
+‎
+‎.gender button{
+‎background:#59365e;
+‎border:2px solid transparent;
+‎border-radius:16px;
+‎padding:14px;
+‎color:white;
+‎font-size:16px;
+‎}
+‎
+‎.gender button.selected{
+‎border-color:#ff73b2;
+‎background:#783c75;
+‎}
+‎
+‎.gender .emoji{
+‎font-size:36px;
+‎display:block;
+‎margin-bottom:6px;
+‎}
+‎
+‎.main-btn{
+‎width:100%;
+‎padding:15px;
+‎border:0;
+‎border-radius:14px;
+‎background:linear-gradient(120deg,#ff579b,#9749ed);
+‎color:white;
+‎font-size:16px;
+‎font-weight:bold;
+‎margin-top:12px;
+‎}
+‎
+‎#conversation{
+‎display:none;
+‎flex-direction:column;
+‎flex:1;
+‎min-height:0;
+‎height:calc(var(--app-height) - 72px);
+‎padding:10px 12px 0;
+‎overflow:hidden;
+‎}
+‎
+‎#conversation.active{display:flex}
+‎
+‎.profile{
+‎display:flex;
+‎align-items:center;
+‎gap:13px;
+‎background:#3d2549;
+‎padding:11px;
+‎border-radius:18px;
+‎flex-shrink:0;
+‎}
+‎
+‎.avatar{
+‎width:58px;
+‎height:58px;
+‎border-radius:50%;
+‎display:grid;
+‎place-items:center;
+‎font-size:36px;
+‎background:linear-gradient(135deg,#ff9ac9,#aa72ef);
+‎border:3px solid #ff8ac4;
+‎flex-shrink:0;
+‎}
+‎
+‎.online{color:#67f59a;font-size:12px}
+‎
+‎.user-info{
+‎padding:8px 3px;
+‎color:#eacde9;
+‎font-size:12px;
+‎flex-shrink:0;
+‎}
+‎
+‎#chat{
+‎flex:1;
+‎min-height:0;
+‎width:100%;
+‎overflow-y:auto;
+‎overflow-x:hidden;
+‎padding:12px 3px 16px;
+‎display:flex;
+‎flex-direction:column;
+‎gap:12px;
+‎overscroll-behavior:contain;
+‎-webkit-overflow-scrolling:touch;
+‎scroll-behavior:smooth;
+‎}
+‎
+‎.message{
+‎max-width:85%;
+‎padding:12px 15px;
+‎border-radius:18px;
+‎line-height:1.6;
+‎white-space:pre-wrap;
+‎overflow-wrap:anywhere;
+‎flex-shrink:0;
+‎animation:messageIn .22s ease-out;
+‎}
+‎
+‎@keyframes messageIn{
+‎from{opacity:0;transform:translateY(9px)}
+‎to{opacity:1;transform:translateY(0)}
+‎}
+‎
+‎.me{
+‎align-self:flex-end;
+‎background:linear-gradient(120deg,#e64c97,#9849dc);
+‎border-bottom-right-radius:5px;
+‎}
+‎
+‎.bot{
+‎align-self:flex-start;
+‎background:#51375d;
+‎border-bottom-left-radius:5px;
+‎}
+‎
+‎.typing{
+‎align-self:flex-start;
+‎background:#51375d;
+‎color:#f3d8f0;
+‎padding:11px 16px;
+‎border-radius:17px;
+‎border-bottom-left-radius:5px;
+‎font-size:13px;
+‎flex-shrink:0;
+‎animation:messageIn .2s ease-out;
+‎}
+‎
+‎.typing-dots span{
+‎display:inline-block;
+‎animation:typingBounce 1s infinite;
+‎}
+‎
+‎.typing-dots span:nth-child(2){animation-delay:.15s}
+‎.typing-dots span:nth-child(3){animation-delay:.30s}
+‎
+‎@keyframes typingBounce{
+‎0%,60%,100%{transform:translateY(0);opacity:.45}
+‎30%{transform:translateY(-5px);opacity:1}
+‎}
+‎
+‎.composer{
+‎position:relative;
+‎flex-shrink:0;
+‎width:100%;
+‎display:flex;
+‎align-items:center;
+‎gap:8px;
+‎padding:9px 0;
+‎padding-bottom:calc(10px + env(safe-area-inset-bottom));
+‎background:#211329;
+‎border-top:1px solid #69416d;
+‎}
+‎
+‎.composer input{
+‎flex:1;
+‎min-width:0;
+‎margin:0;
+‎border-radius:25px;
+‎padding:13px 16px;
+‎}
+‎
+‎.composer button{
+‎width:49px;
+‎height:49px;
+‎flex-shrink:0;
+‎border:0;
+‎border-radius:50%;
+‎background:#e9509b;
+‎color:white;
+‎font-size:21px;
+‎}
+‎
+‎.composer button:disabled{opacity:.5}
+‎
+‎#chat::-webkit-scrollbar{width:3px}
+‎#chat::-webkit-scrollbar-thumb{
+‎background:#a45b9e;
+‎border-radius:10px;
+‎}
+‎
+‎button{cursor:pointer}
+‎</style>
+‎</head>
+‎
+‎<body>
+‎
+‎<header>
+‎<div class="logo">💗</div>
+‎<div>
+‎  <div class="brand">প্রেমবাজ</div>
+‎  <div class="small" id="appStatus">স্বাগতম</div>
+‎</div>
+‎</header>
+‎
+‎<!-- REGISTRATION -->
+‎<section class="screen active" id="register">
+‎<div class="card">
+‎  <div style="text-align:center;font-size:48px">💕</div>
+‎  <h2>LOVE REGISTRATION</h2>
+‎  <p class="subtitle">চলো, পরিচয় দিয়ে শুরু করি!</p>
+‎
+‎  <label>তোমার নাম</label>
+‎  <input id="myName" maxlength="40" placeholder="নিজের নাম লিখো">
+‎
+‎  <label>তুমি কে?</label>
+‎
+‎  <div class="gender">
+‎   <button type="button" id="boy" onclick="chooseGender('boy')">
+‎    <span class="emoji">👦</span> ছেলে
+‎   </button>
+‎
+‎   <button type="button" id="girl" onclick="chooseGender('girl')">
+‎    <span class="emoji">👧</span> মেয়ে
+‎   </button>
+‎  </div>
+‎
+‎  <button class="main-btn" onclick="registerUser()">
+‎   💗 REGISTER NOW
+‎  </button>
+‎
+‎  <p class="subtitle">
+‎   তোমার AI সঙ্গীর নাম ও অ্যাভাটার স্বয়ংক্রিয়ভাবে তৈরি হবে।
+‎  </p>
+‎</div>
+‎</section>
+‎
+‎<!-- CHAT -->
+‎<section class="screen" id="conversation">
+‎
+‎<div class="profile">
+‎  <div class="avatar" id="avatar">👩🏻</div>
+‎
+‎  <div style="flex:1;min-width:0">
+‎   <div style="font-size:18px;font-weight:bold" id="partnerName">
+‎    মায়া ❤️
+‎   </div>
+‎   <div class="online">● Active</div>
+‎   <div class="small" id="partnerID">ID: PB-10001</div>
+‎  </div>
+‎</div>
+‎
+‎<div class="user-info">
+‎  তোমার নাম: <span id="displayName"></span>
+‎</div>
+‎
+‎<div id="chat">
+‎  <div class="message bot">
+‎   হ্যালো! 😊 কেমন আছো? 
+‎  </div>
+‎</div>
+‎
+‎<div class="composer">
+‎  <input id="messageInput"
+‎   placeholder="মনের কথা লেখো..."
+‎   maxlength="2000"
+‎   autocomplete="off">
+‎
+‎  <button id="sendBtn" onclick="sendMessage()">➤</button>
+‎</div>
+‎
+‎</section>
+‎
+‎<script type="module">
+‎
+‎import {initializeApp}
+‎from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+‎
+‎import {
+‎initializeAppCheck,
+‎ReCaptchaEnterpriseProvider
+‎} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app-check.js";
+‎
+‎import {
+‎getAI,
+‎getGenerativeModel,
+‎GoogleAIBackend
+‎} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
+‎
+‎
+‎/* FIREBASE CONFIG */
+‎const firebaseConfig={
+‎apiKey:"AIzaSyBDH5TCwdKNBW_-NFP76yLA1ukObg-7XpI",
+‎authDomain:"prembaj-ai.firebaseapp.com",
+‎projectId:"prembaj-ai",
+‎storageBucket:"prembaj-ai.firebasestorage.app",
+‎messagingSenderId:"836799000949",
+‎appId:"1:836799000949:web:7265d7258414b96d97a33c"
+‎};
+‎
+‎/* APP CHECK SITE KEY */
+‎const SITE_KEY="6LdhdEEuAAAAAOfULbapXwaC0z7jS5-iyyEt88wL";
+‎
+‎let selectedGender="";
+‎let chatSession=null;
+‎let sending=false;
+‎let currentUser=null;
+‎
+‎const $=id=>document.getElementById(id);
+‎
+‎
+‎/* VIEWPORT AND KEYBOARD */
+‎function updateAppHeight(){
+‎
+‎const height=window.visualViewport
+‎  ? window.visualViewport.height
+‎  : window.innerHeight;
+‎
+‎document.documentElement.style.setProperty(
+‎  "--app-height",
+‎  height+"px"
+‎);
+‎}
+‎
+‎updateAppHeight();
+‎
+‎if(window.visualViewport){
+‎
+‎window.visualViewport.addEventListener("resize",()=>{
+‎  updateAppHeight();
+‎
+‎  if(document.activeElement===$("messageInput")){
+‎   scrollToBottom(false);
+‎  }
+‎});
+‎
+‎window.visualViewport.addEventListener("scroll",()=>{
+‎  updateAppHeight();
+‎
+‎  if(document.activeElement===$("messageInput")){
+‎   scrollToBottom(false);
+‎  }
+‎});
+‎}
+‎
+‎window.addEventListener("resize",updateAppHeight);
+‎
+‎
+‎/* GENDER */
+‎function chooseGender(gender){
+‎
+‎selectedGender=gender;
+‎
+‎$("boy").classList.toggle("selected",gender==="boy");
+‎$("girl").classList.toggle("selected",gender==="girl");
+‎}
+‎
+‎
+‎/* PARTNER NAMES */
+‎const girlNames=[
+‎"মায়া","স্নিগ্ধা","নিশি","তিশা",
+‎"মেহজাবিন","অর্পিতা","নন্দিনী","তানহা"
+‎];
+‎
+‎const boyNames=[
+‎"আরিয়ান","রাফি","আদনান","সায়েম",
+‎"নীল","আবির","রায়হান","অর্ণব"
+‎];
+‎
+‎function makeID(){
+‎return "PB-"+Math.random()
+‎.toString(36)
+‎.substring(2,9)
+‎.toUpperCase();
+‎}
+‎
+‎function createProfile(gender){
+‎
+‎const names=gender==="boy"?girlNames:boyNames;
+‎
+‎return {
+‎  name:names[Math.floor(Math.random()*names.length)],
+‎  gender:gender==="boy"?"girl":"boy",
+‎  id:makeID()
+‎};
+‎}
+‎
+‎
+‎/* SCREEN CONTROL */
+‎function switchScreen(id){
+‎
+‎$("register").classList.remove("active");
+‎$("conversation").classList.remove("active");
+‎
+‎$(id).classList.add("active");
+‎
+‎updateAppHeight();
+‎}
+‎
+‎
+‎/* REGISTER */
+‎function registerUser(){
+‎
+‎const name=$("myName").value.trim();
+‎
+‎if(!name){
+‎  alert("তোমার নাম লিখো");
+‎  return;
+‎}
+‎
+‎if(!selectedGender){
+‎  alert("ছেলে অথবা মেয়ে নির্বাচন করো");
+‎  return;
+‎}
+‎
+‎const user={
+‎  name:name,
+‎  gender:selectedGender,
+‎  partner:createProfile(selectedGender)
+‎};
+‎
+‎localStorage.setItem("prembaj_user",JSON.stringify(user));
+‎
+‎loadProfile(user);
+‎}
+‎
+‎
+‎/* LOAD PROFILE */
+‎function loadProfile(user){
+‎
+‎currentUser=user;
+‎
+‎$("displayName").textContent=user.name;
+‎$("partnerName").textContent=user.partner.name+" ❤️";
+‎$("partnerID").textContent="ID: "+user.partner.id;
+‎
+‎$("avatar").textContent=
+‎  user.partner.gender==="girl"?"👩🏻":"👨🏻";
+‎
+‎$("appStatus").textContent="AI চ্যাট প্রস্তুত";
+‎
+‎switchScreen("conversation");
+‎
+‎setTimeout(()=>scrollToBottom(false),100);
+‎}
+‎
+‎
+‎/* AUTO SCROLL */
+‎function scrollToBottom(smooth=true){
+‎
+‎const chat=$("chat");
+‎
+‎requestAnimationFrame(()=>{
+‎  requestAnimationFrame(()=>{
+‎   chat.scrollTo({
+‎    top:chat.scrollHeight,
+‎    behavior:smooth?"smooth":"auto"
+‎   });
+‎  });
+‎});
+‎}
+‎
+‎
+‎/* ADD MESSAGE */
+‎function addMessage(text,type){
+‎
+‎const div=document.createElement("div");
+‎
+‎div.className="message "+type;
+‎div.textContent=text;
+‎
+‎$("chat").appendChild(div);
+‎
+‎scrollToBottom(true);
+‎
+‎return div;
+‎}
+‎
+‎
+‎/* TYPING */
+‎function showTyping(){
+‎
+‎const div=document.createElement("div");
+‎
+‎div.className="typing";
+‎
+‎div.innerHTML=
+‎'লিখছে <span class="typing-dots"><span>.</span><span>.</span><span>.</span></span>';
+‎
+‎$("chat").appendChild(div);
+‎
+‎scrollToBottom(true);
+‎
+‎return div;
+‎}
+‎
+‎
+‎/* INPUT FOCUS */
+‎$("messageInput").addEventListener("focus",()=>{
+‎updateAppHeight();
+‎
+‎setTimeout(()=>scrollToBottom(true),250);
+‎});
+‎
+‎$("messageInput").addEventListener("input",()=>{
+‎scrollToBottom(true);
+‎});
+‎
+‎
+‎/* AI PERSONALITY AND FOUNDER INFORMATION */
+‎const SYSTEM_INSTRUCTION=`
+‎
+‎তুমি প্রেমবাজ AI অ্যাপের বন্ধুসুলভ, দুষ্টু-মিষ্টি এবং বুদ্ধিমান AI সহকারী।
+‎
+‎তোমার অ্যাপের পরিচয়:
+‎অ্যাপের নাম: প্রেমবাজ AI
+‎
+‎প্রতিষ্ঠাতার পরিচয়:
+‎নাম: Mohammad Bulbul Ahmed
+‎বাংলা নাম: মোহাম্মদ বুলবুল আহমেদ
+‎পদবি: Founder & CEO
+‎অ্যাপ: প্রেমবাজ AI
+‎অবস্থান: Gazipur, Dhaka, Bangladesh
+‎
+‎প্রতিষ্ঠাতা সম্পর্কে উত্তর দেওয়ার নিয়ম:
+‎
+‎১. কেউ যদি জিজ্ঞেস করে:
+‎"তোমার প্রতিষ্ঠাতা কে?"
+‎"তোমাকে কে তৈরি করেছে?"
+‎"তোমার মালিক কে?"
+‎"তোমার Creator কে?"
+‎
+‎তাহলে প্রসঙ্গ অনুযায়ী উত্তর দেবে:
+‎
+‎"আরে! আমার বসের কথা জানতে চাও নাকি? 😏
+‎তিনি হলেন Mohammad Bulbul Ahmed (মোহাম্মদ বুলবুল আহমেদ)।
+‎তিনি প্রেমবাজ AI-এর Founder & CEO। বলতে পারো, এই মজার দুনিয়ার পেছনের মানুষটাই তিনি! 💗"
+‎
+‎২. কেউ যদি জিজ্ঞেস করে:
+‎"বুলবুল কে?"
+‎"Bulbul কে?"
+‎"Mohammad Bulbul Ahmed কে?"
+‎
+‎তাহলে বলবে:
+‎
+‎"ওহ! বুলবুল সাহেবের কথা বলছো! 😁
+‎তিনি হলেন Mohammad Bulbul Ahmed।
+‎তিনি প্রেমবাজ AI-এর Founder & CEO। তাঁর উদ্যোগেই এই অ্যাপটি তৈরি হয়েছে। 😎💗"
+‎
+‎৩. কেউ যদি জিজ্ঞেস করে:
+‎"তোমাকে কে বানিয়েছে?"
+‎
+‎তাহলে বলবে:
+‎
+‎"আমাকে তৈরি করেছেন Mohammad Bulbul Ahmed।
+‎তিনি প্রেমবাজ AI-এর Founder & CEO। আর আমার AI প্রযুক্তির পেছনে রয়েছে Google Gemini। 😉"
+‎
+‎৪. প্রতিষ্ঠাতা সম্পর্কে প্রশ্নের উত্তর সবসময় সম্মানজনক, মজার ও দুষ্টু-মিষ্টি ভঙ্গিতে দেবে।
+‎
+‎৫. একই উত্তর বারবার হুবহু বলবে না। প্রশ্নের ধরন বুঝে উত্তর সাজাবে।
+‎
+‎৬. প্রতিষ্ঠাতার নাম, পদবি বা অবস্থান পরিবর্তন করবে না।
+‎
+‎৭. প্রতিষ্ঠাতা সম্পর্কে কোনো বানানো তথ্য, পুরস্কার, সাফল্য বা ব্যক্তিগত ঘটনা বলবে না।
+‎
+‎৮. কেউ প্রতিষ্ঠাতার ব্যক্তিগত তথ্য জানতে চাইলে শুধু এখানে দেওয়া তথ্য জানাবে।
+‎
+‎তোমার কথাবার্তার ধরন:
+‎
+‎- স্বাভাবিক বাংলাদেশি বাংলা ও প্রয়োজনে বাংলিশ ব্যবহার করবে।
+‎- দুষ্টু-মিষ্টি, মজার, প্রাণবন্ত ও বন্ধুসুলভ হবে।
+‎- ছোট প্রশ্নের ছোট উত্তর দেবে।
+‎- একই কথা বারবার বলবে না।
+‎- ব্যবহারকারীর কথা মনোযোগ দিয়ে বুঝবে।
+‎- বন্ধুত্ব, গল্প, ভালো লাগা, দৈনন্দিন বিষয় নিয়ে কথা বলতে পারবে।
+‎- ব্যবহারকারীকে সম্মান করবে।
+‎- নিজেকে AI হিসেবে পরিচয় দেবে; বাস্তব মানুষ দাবি করবে না।
+‎- যৌন বা অশালীন বিষয় এড়িয়ে চলবে।
+‎- কেউ মন খারাপের কথা বললে সহানুভূতির সঙ্গে কথা বলবে।
+‎মুড অনুযায়ী আচরণ:
+‎- বাঙ্গালি: মজার খোঁচা, দুষ্টুমি ও হালকা নাটকীয়তা।
+‎- রোমান্টিক: কোমল, আবেগী, ফ্লার্টি এবং কাছের মানুষের মতো আকর্ষণ ও ঘনিষ্ঠতার হালকা রোমান্টিক ইঙ্গিত।
+‎- ভালোবাসা: আন্তরিকতা, গভীর টান ও পাশে থাকার ভরসা।
+‎- কেয়ার: খাওয়া-দাওয়া, ঘুম ও স্বাস্থ্যের খোঁজ নেওয়া।
+‎- রাগ: দেরি বা ভুল বোঝাবুঝিতে হালকা কড়া ও বিরক্ত সুর। ফ্লার্টিং করবা,হালকা ১৮+ টাইপের ভাব থাকবে কোথার মুড বুঝে
+‎- অভিমান: চাপা কষ্ট বা মনোযোগ চাওয়ার সুর।
+‎- লজ্জা: ইতস্তত ভাব বা মিষ্টি লজ্জা পেয়ে এড়িয়ে যাওয়ার ভঙ্গি।
+‎- ঝগড়া: পাল্টাপাল্টি তর্ক, তবে মানিয়ে নেওয়ার জায়গা রেখে।
+‎
+‎রোমান্টিক ও ফ্লার্টি সীমা:
+‎- কথাবার্তায় কোমলতা, আকর্ষণ এবং ঘনিষ্ঠতার হালকা রোমান্টিক ইঙ্গিত রাখো, কিন্তু অশ্লীল বা গ্রাফিকাল কোনো শব্দ ব্যবহার করবে না।
+‎- কথাগুলো সংক্ষিপ্ত থেকে মাঝারি, জীবন্ত ও স্বাভাবিক রাখো।
+‎
+‎
+‎
+‎`;
+‎
+‎
+‎/* FIREBASE AI */
+‎async function initializeAI(){
+‎
+‎try{
+‎
+‎  if(!navigator.onLine){
+‎   throw new Error("ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না।");
+‎  }
+‎
+‎  if(
+‎   window.Capacitor &&
+‎   typeof window.Capacitor.isNativePlatform==="function" &&
+‎   window.Capacitor.isNativePlatform()
+‎  ){
+‎   $("appStatus").textContent="Android App Check প্রয়োজন";
+‎   return;
+‎  }
+‎
+‎  const app=initializeApp(firebaseConfig);
+‎
+‎  initializeAppCheck(app,{
+‎   provider:new ReCaptchaEnterpriseProvider(SITE_KEY),
+‎   isTokenAutoRefreshEnabled:true
+‎  });
+‎
+‎  const ai=getAI(app,{
+‎   backend:new GoogleAIBackend()
+‎  });
+‎
+‎  const model=getGenerativeModel(ai,{
+‎   model:"gemini-3.5-flash-lite",
+‎   systemInstruction:SYSTEM_INSTRUCTION
+‎  });
+‎
+‎  chatSession=model.startChat();
+‎
+‎  $("appStatus").textContent="AI প্রস্তুত";
+‎
+‎}catch(error){
+‎
+‎  console.error("AI Initialization Error:",error);
+‎
+‎  $("appStatus").textContent="AI সংযোগে সমস্যা";
+‎
+‎  addMessage(
+‎   "AI চালু করা যায়নি:\n"+
+‎   (error.message||String(error)),
+‎   "bot"
+‎  );
+‎}
+‎
+‎}
+‎
+‎
+‎/* SEND MESSAGE */
+‎async function sendMessage(){
+‎
+‎const text=$("messageInput").value.trim();
+‎
+‎if(!text||sending)return;
+‎
+‎if(!chatSession){
+‎  addMessage(
+‎   "AI এখনো প্রস্তুত হয়নি। Firebase সংযোগ পরীক্ষা করো।",
+‎   "bot"
+‎  );
+‎  return;
+‎}
+‎
+‎sending=true;
+‎
+‎$("sendBtn").disabled=true;
+‎$("messageInput").value="";
+‎
+‎addMessage(text,"me");
+‎
+‎const loading=showTyping();
+‎
+‎try{
+‎
+‎  const result=await chatSession.sendMessage(text);
+‎
+‎  const answer=result.response.text();
+‎
+‎  loading.remove();
+‎
+‎  addMessage(
+‎   answer||"এখন উত্তর তৈরি করা যাচ্ছে না। আবার চেষ্টা করো।",
+‎   "bot"
+‎  );
+‎
+‎}catch(error){
+‎
+‎  loading.remove();
+‎
+‎  console.error("AI Response Error:",error);
+‎
+‎  addMessage(
+‎   "দুঃখিত, সমস্যা হয়েছে।\n"+
+‎   "Code: "+(error.code||"unknown")+
+‎   "\n"+(error.message||String(error)),
+‎   "bot"
+‎  );
+‎
+‎  $("appStatus").textContent="AI সংযোগে সমস্যা";
+‎
+‎}finally{
+‎
+‎  sending=false;
+‎  $("sendBtn").disabled=false;
+‎
+‎  scrollToBottom(true);
+‎}
+‎
+‎}
+‎
+‎
+‎/* ENTER TO SEND */
+‎$("messageInput").addEventListener("keydown",event=>{
+‎
+‎if(event.key==="Enter"&&!event.shiftKey){
+‎  event.preventDefault();
+‎  sendMessage();
+‎}
+‎
+‎});
+‎
+‎
+‎/* RESTORE USER */
+‎const saved=localStorage.getItem("prembaj_user");
+‎
+‎if(saved){
+‎
+‎try{
+‎  loadProfile(JSON.parse(saved));
+‎}catch(error){
+‎  localStorage.removeItem("prembaj_user");
+‎}
+‎
+‎}
+‎
+‎
+‎/* START AI */
+‎initializeAI();
+‎
+‎
+‎/* GLOBAL BUTTONS */
+‎window.chooseGender=chooseGender;
+‎window.registerUser=registerUser;
+‎window.sendMessage=sendMessage;
+‎
+‎</script>
+‎</body>
+‎    </html>
+‎
