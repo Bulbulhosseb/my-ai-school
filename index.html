@@ -838,6 +838,29 @@ window.sendMessage=sendMessage;
 /* START AI */
 initializeAI();
 
-</script>
+</script> 
+  <!-- MAYA AI HISTORY PANEL -->
+
+<div id="historyPanel" class="history-panel">
+
+  <div class="history-header">
+    <h2>💜 Maya History</h2>
+
+    <button onclick="closeHistory()">✕</button>
+  </div>
+
+  <button class="main-btn" onclick="createNewChat()">
+    ＋ New Chat
+  </button>
+
+  <input
+    id="historySearch"
+    placeholder="পুরোনো চ্যাট খুঁজুন..."
+    oninput="renderHistory()"
+  >
+
+  <div id="historyList"></div>
+
+</div>
 </body>
 </html>
