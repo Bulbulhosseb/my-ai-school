@@ -223,6 +223,75 @@ box-shadow:0 4px 18px #bd49db55
 background:#b86be9;border-radius:10px
 }
 button{cursor:pointer}
+  /* MAYA AI HISTORY PANEL */
+
+.history-panel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(145deg, #160d2d, #302052);
+  color: #fff;
+  padding: 22px;
+  overflow-y: auto;
+  font-family: inherit;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.history-header h2 {
+  font-size: 22px;
+  color: #e3caff;
+}
+
+.history-header button {
+  background: #49316c;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 18px;
+}
+
+.history-panel .main-btn {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #a879ff, #7042c5);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#historySearch {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #72559c;
+  border-radius: 12px;
+  background: #26183e;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+#historySearch::placeholder {
+  color: #b9a8d0;
+}
+
+#historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 </style>
 
 <script type="importmap">
