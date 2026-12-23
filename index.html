@@ -866,7 +866,53 @@ addMessage(
 }
 
 }
+/* MAYA HISTORY FUNCTIONS */
 
+function openHistory(){
+  renderHistory();
+  $("historyPanel").style.display="block";
+}
+
+function closeHistory(){
+  $("historyPanel").style.display="none";
+}
+
+function renderHistory(){
+  const list=$("historyList");
+  const search=$("historySearch").value.toLowerCase();
+
+  list.innerHTML="";
+
+  const filtered=mayaChats.filter(chat=>
+    (chat.title||"").toLowerCase().includes(search) ||
+    chat.messages.some(message=>
+      (message.text||"").toLowerCase().includes(search)
+    )
+  );
+
+  filtered.forEach(chat=>{
+    const item=document.createElement("button");
+
+    item.textContent=chat.title||"নতুন কথোপকথন";
+    item.style.cssText=
+      "width:100%;padding:15px;border:0;border-radius:12px;background:#49316c;color:white;text-align:left;font-size:15px;";
+
+    item.onclick=()=>openSavedChat(chat.id);
+
+    list.appendChild(item);
+  });
+}
+
+function createNewChat(){
+  $("chat").innerHTML="";
+  createChatRecord();
+
+  if(mayaModel){
+    chatSession=mayaModel.startChat();
+  }
+
+  closeHistory();
+}
 /* SEND MESSAGE */
 async function sendMessage(){
 
