@@ -907,7 +907,38 @@ function renderHistory(){
     list.appendChild(item);
   });
 }
+/* OPEN SAVED CHAT */
+function openSavedChat(id){
 
+  const chat=mayaChats.find(c=>c.id===id);
+  if(!chat)return;
+
+  activeChatId=chat.id;
+  $("chat").innerHTML="";
+
+  chat.messages.forEach(message=>{
+    const div=document.createElement("div");
+    div.className="message "+message.type;
+    div.textContent=message.text;
+    $("chat").appendChild(div);
+  });
+
+  if(mayaModel){
+    const history=chat.messages
+      .filter(m=>m.type==="me" || m.type==="bot")
+      .map(m=>({
+        role:m.type==="me" ? "user" : "model",
+        parts:[{text:m.text}]
+      }));
+
+    chatSession=mayaModel.startChat({
+      history:history
+    });
+  }
+
+  closeHistory();
+  scrollToBottom(false);
+}
 function createNewChat(){
   $("chat").innerHTML="";
   createChatRecord();
