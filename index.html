@@ -840,11 +840,17 @@ isTokenAutoRefreshEnabled:true
 const ai=getAI(firebaseApp,{
 backend:new GoogleAIBackend()
 });
-
-const model=getGenerativeModel(ai,{
+mayaModel=getGenerativeModel(ai,{
 model:"gemini-3.5-flash-lite",
 systemInstruction:SYSTEM_INSTRUCTION
 });
+
+/* CREATE CHAT SESSION */
+if(!activeChatId){
+  createChatRecord();
+}
+
+chatSession=mayaModel.startChat();
 
 /* CREATE CHAT SESSION */
 chatSession=model.startChat();
