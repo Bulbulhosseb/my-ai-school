@@ -379,13 +379,29 @@ button{cursor:pointer}
 </div>
 <div style="font-size:21px;opacity:.8">💜</div>
 </div>
-<!-- MAYA CALL BUTTON -->
+<!-- MAYA CALL ICON -->
 <button
   id="mayaCallBtn"
-  onclick="startMayaCall()"
-  style="width:100%;padding:13px;margin:8px 0;background:linear-gradient(135deg,#a879ff,#7042c5);color:white;border:0;border-radius:14px;font-size:16px;font-weight:bold;"
+  onclick="window.startMayaCall()"
+  title="Maya-কে কল করো"
+  aria-label="Maya-কে কল করো"
+  style="
+    width:42px;
+    height:42px;
+    min-width:42px;
+    border:0;
+    border-radius:50%;
+    background:linear-gradient(135deg,#a879ff,#7042c5);
+    color:white;
+    font-size:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 3px 12px rgba(112,66,197,.3);
+  "
 >
-  📞 Maya-কে কল করো
+  📞
 </button>
 
 <!-- MAYA CALL SCREEN -->
