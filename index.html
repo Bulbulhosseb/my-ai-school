@@ -665,20 +665,31 @@ setTimeout(()=>scrollToBottom(false),100);
 }
 /* ADD MESSAGE */
 function addMessage(text,type){
+
 const div=document.createElement("div");
 div.className="message "+type;
 div.textContent=text;
 $("chat").appendChild(div);
 
 if(activeChatId && (type==="me" || type==="bot")){
+
 const chat=mayaChats.find(c=>c.id===activeChatId);
 
 if(chat){
+
 chat.messages.push({
 type:type,
 text:text,
 time:Date.now()
 });
+
+/* AUTO CHAT TITLE */
+if(chat.title==="নতুন কথোপকথন" && type==="me"){
+chat.title=text.substring(0,35);
+}
+
+/* UPDATE CHAT TIME */
+chat.updatedAt=Date.now();
 
 saveMayaChats();
 }
