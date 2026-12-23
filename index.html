@@ -1151,7 +1151,100 @@ loadProfile(JSON.parse(saved));
 localStorage.removeItem("prembaj_user");
 }
 }
+/* MAYA VOICE CALL */
 
+let mayaCallActive = false;
+let mayaMuted = false;
+let mayaRecognition = null;
+
+function startMayaCall(){
+
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+    alert("তোমার ব্রাউজারে Voice Recognition সাপোর্ট নেই।");
+    return;
+  }
+
+  mayaCallActive = true;
+  mayaMuted = false;
+
+  $("mayaCallScreen").style.display = "block";
+  $("mayaCallStatus").textContent = "মাইক্রোফোন চালু হচ্ছে...";
+
+  mayaRecognition = new SpeechRecognition();
+  mayaRecognition.lang = "bn-BD";
+  mayaRecognition.continuous = false;
+  mayaRecognition.interimResults = false;
+
+  mayaRecognition.onresult = async function(event){
+
+    const spokenText =
+      event.results[0][0].transcript;
+
+    $("messageInput").value = spokenText;
+
+    $("mayaCallStatus").textContent =
+      "তোমার কথা Maya-কে পাঠানো হচ্ছে...";
+
+    await sendMessage();
+  };
+
+  mayaRecognition.onerror = function(){
+    $("mayaCallStatus").textContent =
+      "মাইক্রোফোনে সমস্যা হয়েছে।";
+  };
+
+  mayaRecognition.onend = function(){
+    if(mayaCallActive && !mayaMuted){
+      $("mayaCallStatus").textContent =
+        "আবার কথা বলার জন্য প্রস্তুত...";
+    }
+  };
+
+  mayaRecognition.start();
+}
+
+function toggleMayaMute(){
+
+  mayaMuted = !mayaMuted;
+
+  if(mayaMuted){
+
+    if(mayaRecognition){
+      mayaRecognition.stop();
+    }
+
+    $("mayaMuteBtn").textContent = "🔇";
+    $("mayaCallStatus").textContent = "মাইক্রোফোন বন্ধ";
+
+  }else{
+
+    $("mayaMuteBtn").textContent = "🎙️";
+
+    if(mayaRecognition){
+      mayaRecognition.start();
+    }
+  }
+}
+
+function endMayaCall(){
+
+  mayaCallActive = false;
+
+  if(mayaRecognition){
+    mayaRecognition.stop();
+    mayaRecognition = null;
+  }
+
+  speechSynthesis.cancel();
+
+  $("mayaCallScreen").style.display = "none";
+}
+
+/* END MAYA VOICE CALL */
 /* GLOBAL BUTTONS */
 window.chooseGender=chooseGender;
 window.registerUser=registerUser;
