@@ -932,7 +932,21 @@ event.preventDefault();
 sendMessage();
 }
 });
+/* LOAD MAYA CHAT HISTORY */
+try{
+  const savedChats=localStorage.getItem(MAYA_STORAGE_KEY);
 
+  if(savedChats){
+    mayaChats=JSON.parse(savedChats);
+
+    if(!Array.isArray(mayaChats)){
+      mayaChats=[];
+    }
+  }
+}catch(error){
+  console.error("Chat History Load Error:",error);
+  mayaChats=[];
+}
 /* RESTORE USER */
 const saved=localStorage.getItem("prembaj_user");
 
