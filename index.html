@@ -669,8 +669,35 @@ function addMessage(text,type){
 const div=document.createElement("div");
 div.className="message "+type;
 div.textContent=text;
+
 $("chat").appendChild(div);
 
+/* COPY BUTTON */
+const copyBtn=document.createElement("button");
+
+copyBtn.textContent="📋 Copy";
+
+copyBtn.style.cssText=
+"display:block;margin-top:8px;padding:6px 12px;border:0;border-radius:8px;background:#49316c;color:white;font-size:13px;";
+
+copyBtn.onclick=async()=>{
+try{
+await navigator.clipboard.writeText(text);
+
+copyBtn.textContent="✓ Copied";
+
+setTimeout(()=>{
+copyBtn.textContent="📋 Copy";
+},2000);
+
+}catch(error){
+copyBtn.textContent="Copy failed";
+}
+};
+
+div.appendChild(copyBtn);
+
+/* SAVE CHAT */
 if(activeChatId && (type==="me" || type==="bot")){
 
 const chat=mayaChats.find(c=>c.id===activeChatId);
@@ -683,12 +710,10 @@ text:text,
 time:Date.now()
 });
 
-/* AUTO CHAT TITLE */
 if(chat.title==="নতুন কথোপকথন" && type==="me"){
 chat.title=text.substring(0,35);
 }
 
-/* UPDATE CHAT TIME */
 chat.updatedAt=Date.now();
 
 saveMayaChats();
