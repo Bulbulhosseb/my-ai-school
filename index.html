@@ -860,13 +860,28 @@ mayaModel=getGenerativeModel(ai,{
 model:"gemini-3.5-flash-lite",
 systemInstruction:SYSTEM_INSTRUCTION
 });
+/* RESTORE LAST CHAT */
+if(mayaChats.length>0){
 
-/* CREATE CHAT SESSION */
-if(!activeChatId){
+  activeChatId=mayaChats[0].id;
+
+  const lastChat=mayaChats[0];
+
+  const history=lastChat.messages
+    .filter(m=>m.type==="me" || m.type==="bot")
+    .map(m=>({
+      role:m.type==="me" ? "user" : "model",
+      parts:[{text:m.text}]
+    }));
+
+  chatSession=mayaModel.startChat();
+
+}else{
+
   createChatRecord();
-}
+  chatSession=mayaModel.startChat();
 
-chatSession=mayaModel.startChat();
+}
 
 console.log("AI initialized successfully");
 
