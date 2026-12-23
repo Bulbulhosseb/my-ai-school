@@ -371,13 +371,21 @@ button{cursor:pointer}
 <section class="screen" id="conversation">
 
 <div class="profile">
-<div class="avatar" id="avatar">👩🏻</div>
-<div style="flex:1;min-width:0">
-<div class="profile-name" id="partnerName">মায়া ❤️</div>
-<div class="online">● Active</div>
-<div class="small" id="partnerID">ID: PB-10001</div>
-</div>
-<div style="font-size:21px;opacity:.8">💜</div>
+  <div class="avatar" id="avatar">👩🏻</div>
+
+  <div style="flex:1;min-width:0">
+    <div class="profile-name" id="partnerName">মায়া ❤️</div>
+    <div class="online">● Active</div>
+    <div class="small" id="partnerID">ID: PB-10001</div>
+  </div>
+
+  <button
+    id="mayaCallBtn"
+    onclick="window.startMayaCall()"
+    style="width:42px;height:42px;min-width:42px;border:0;border-radius:50%;background:linear-gradient(135deg,#a879ff,#7042c5);color:white;font-size:20px;display:flex;align-items:center;justify-content:center;"
+  >📞</button>
+
+  <div style="font-size:21px;opacity:.8">💜</div>
 </div>
 <!-- MAYA CALL ICON -->
 <button
