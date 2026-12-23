@@ -405,6 +405,34 @@ let currentUser=null;
 let firebaseApp=null;
 
 const $=id=>document.getElementById(id);
+  /* MAYA CHAT HISTORY */
+let mayaModel=null;
+let activeChatId=null;
+let mayaChats=[];
+
+const MAYA_STORAGE_KEY="maya_ai_chat_history_v1";
+
+function saveMayaChats(){
+  localStorage.setItem(
+    MAYA_STORAGE_KEY,
+    JSON.stringify(mayaChats)
+  );
+}
+
+function createChatRecord(){
+  const chat={
+    id:"maya_"+Date.now(),
+    title:"নতুন কথোপকথন",
+    messages:[],
+    updatedAt:Date.now()
+  };
+
+  mayaChats.unshift(chat);
+  activeChatId=chat.id;
+
+  saveMayaChats();
+  return chat;
+}
 
 /* 3D PARTICLE ANIMATION */
 (function(){
