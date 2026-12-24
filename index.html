@@ -505,7 +505,15 @@ function createChatRecord(){
 (function(){
 
 const canvas=$("space");
+
+if(!canvas){
+  console.warn("Canvas space not found");
+  return;
+}
+
 const ctx=canvas.getContext("2d");
+
+if(!ctx) return;
 
 let w=0,h=0,particles=[];
 let pointer={x:0,y:0};
